@@ -1318,6 +1318,44 @@ body.dark-mode .modal-sold-pill{background:rgba(245,158,11,0.14);border-color:rg
 .wa-preview-label{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;margin-bottom:4px}
 .wa-preview-text{font-size:12px;color:#555;line-height:1.5;margin:0}
 .wa-btn{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(34,197,94,.28)}
+.map-cond-step{animation:fadeInUp .2s ease}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.map-cond-hero{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid #ddd6fe;border-radius:12px;padding:12px 13px;margin-bottom:12px}
+.map-cond-hero-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.map-cond-step-pill{font-size:10px;font-weight:800;background:#7c3aed;color:#fff;padding:2px 8px;border-radius:999px;letter-spacing:.3px;flex-shrink:0}
+.map-cond-hero-title{font-size:13.5px;font-weight:800;color:#2e1065;margin:0}
+.map-cond-hero-desc{font-size:11.5px;color:#5b21b6;line-height:1.45;margin:0}
+.map-cond-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.map-cond-mode-card{border:1.5px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:10px 9px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;transition:all .18s ease;position:relative}
+.map-cond-mode-card:hover{border-color:#a78bfa;background:#fff}
+.map-cond-mode-card.active{border-color:#7c3aed;background:#f5f3ff;box-shadow:0 3px 10px rgba(124,58,237,.14)}
+.map-cond-mode-card.active.wa-mode{border-color:#22c55e;background:#f0fdf4;box-shadow:0 3px 10px rgba(34,197,94,.14)}
+.map-cond-mode-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.map-cond-mode-icon{font-size:18px;line-height:1}
+.map-cond-mode-check{width:17px;height:17px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;color:transparent;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.map-cond-mode-card.active .map-cond-mode-check{border-color:#7c3aed;background:#7c3aed;color:#fff}
+.map-cond-mode-card.active.wa-mode .map-cond-mode-check{border-color:#22c55e;background:#22c55e;color:#fff}
+.map-cond-mode-title{font-size:12px;font-weight:800;color:#1e293b;line-height:1.25}
+.map-cond-mode-sub{font-size:10.5px;color:#64748b;line-height:1.3}
+.map-cond-upload-box{border:2px dashed #a78bfa;background:#faf5ff;border-radius:12px;padding:14px 12px;text-align:center;cursor:pointer;transition:all .18s ease}
+.map-cond-upload-box:hover{background:#f3e8ff;border-color:#7c3aed}
+.map-cond-upload-title{font-size:12.5px;font-weight:800;color:#5b21b6;margin-top:4px}
+.map-cond-upload-sub{font-size:10.5px;color:#7c3aed;margin-top:2px}
+.map-cond-thumb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.map-cond-thumb-item{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:1.5px solid #ddd6fe;background:#f8fafc}
+.map-cond-thumb-item img{width:100%;height:100%;object-fit:cover;cursor:pointer;display:block}
+.map-cond-thumb-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(15,23,42,.78);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
+.map-cond-wa-hint{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;font-size:11.5px;color:#166534;line-height:1.45;display:flex;gap:8px;align-items:flex-start}
+.map-cond-note-wrap{margin-top:10px}
+.map-cond-note-input{width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;border-radius:10px;padding:9px 11px;font-size:12px;color:#1e293b;background:#fff;outline:none;font-family:inherit}
+.map-cond-note-input:focus{border-color:#7c3aed}
+.map-cond-back-btn{margin-top:8px;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer}
+.map-cond-back-btn:hover{background:#f8fafc;color:#1e293b}
+.order-map-photos-wrap{margin:6px 0 8px;padding:7px 9px;border-radius:9px;background:#f5f3ff;border:1px solid #ddd6fe}
+.order-map-photos-head{font-size:10.5px;font-weight:800;color:#5b21b6;margin-bottom:5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.order-map-photos-row{display:flex;gap:6px;flex-wrap:wrap}
+.order-map-photo-thumb{width:50px;height:50px;border-radius:7px;object-fit:cover;border:1.5px solid #c4b5fd;cursor:pointer;background:#fff}
+.order-map-wa-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#15803d;background:#dcfce7;border:1px solid #86efac;padding:3px 8px;border-radius:7px;margin:4px 0 6px}
 
 .cart-overlay{position:fixed;inset:0;background:rgba(15,23,42,.62);display:none;z-index:110}
 .cart-overlay.open{display:block}
@@ -6068,7 +6106,8 @@ body.dark-mode .genshin-region-banner.unavailable{
 <button class="modal-close" onclick="closeModal()">×</button>
 </div>
 <div class="modal-product" id="modalProduct"></div>
-<div class="modal-body">
+<div class="modal-body" id="modalBodyScrollWrap">
+<div id="modalCheckoutStep1Wrap">
 <!-- INPUT DATA UID & SERVER KHUSUS TOP UP (LANGKAH 1 - PALING ATAS) -->
 <div class="checkout-topup-uid-box" id="modalTopupUidBox" style="display:none;margin-top:0;margin-bottom:14px">
   <div class="topup-step-head">
@@ -6143,7 +6182,60 @@ body.dark-mode .genshin-region-banner.unavailable{
 
   <div class="wa-preview-label" id="waPreviewLabel">Pesan WhatsApp</div>
   <p class="wa-preview-text" id="waText"></p>
-  <button class="wa-btn" id="waBtn" onclick="sendWA()">💬 Kirim ke WhatsApp</button>
+  <button class="wa-btn" id="waBtn" onclick="sendWA()">➡️ Lanjut (Foto Kondisi Map)</button>
+</div>
+</div>
+
+<!-- LANGKAH 2 MODAL: MASUKKAN FOTO KONDISI MAP SEBELUM KE WHATSAPP -->
+<div class="map-cond-step" id="modalMapPhotoStep" style="display:none">
+  <div class="map-cond-hero">
+    <div class="map-cond-hero-head">
+      <span class="map-cond-step-pill">LANGKAH 2</span>
+      <h5 class="map-cond-hero-title" id="modalMapStepTitle">📸 Masukkan Foto Kondisi Map</h5>
+    </div>
+    <p class="map-cond-hero-desc" id="modalMapStepDesc">Upload foto kondisi map akun Anda sebelum diarahkan ke WhatsApp, atau pilih kirim foto langsung lewat WhatsApp.</p>
+  </div>
+
+  <div class="map-cond-mode-grid">
+    <button type="button" class="map-cond-mode-card active" id="modalMapModeWebBtn" onclick="setMapConditionMode('modal','web')">
+      <div class="map-cond-mode-top">
+        <span class="map-cond-mode-icon">📤</span>
+        <span class="map-cond-mode-check">✓</span>
+      </div>
+      <div class="map-cond-mode-title" id="modalMapModeWebTitle">Kirim via Web</div>
+      <div class="map-cond-mode-sub" id="modalMapModeWebDesc">Upload foto kondisi map langsung di sini</div>
+    </button>
+    <button type="button" class="map-cond-mode-card wa-mode" id="modalMapModeWaBtn" onclick="setMapConditionMode('modal','whatsapp')">
+      <div class="map-cond-mode-top">
+        <span class="map-cond-mode-icon">💬</span>
+        <span class="map-cond-mode-check">✓</span>
+      </div>
+      <div class="map-cond-mode-title" id="modalMapModeWaTitle">Lewat WhatsApp</div>
+      <div class="map-cond-mode-sub" id="modalMapModeWaDesc">Kirim foto langsung saat chat admin WA</div>
+    </button>
+  </div>
+
+  <div id="modalMapWebPanel">
+    <input type="file" id="modalMapPhotoFileInput" accept="image/*" multiple style="display:none" onchange="handleMapPhotoFilesSelect('modal', this)">
+    <div class="map-cond-upload-box" onclick="triggerMapPhotoUpload('modal')">
+      <div style="font-size:24px;line-height:1">🖼️</div>
+      <div class="map-cond-upload-title" id="modalMapUploadTitle">Pilih / Upload Foto Kondisi Map</div>
+      <div class="map-cond-upload-sub" id="modalMapUploadHint">Bisa pilih 1–3 foto dari galeri HP Anda</div>
+    </div>
+    <div class="map-cond-thumb-grid" id="modalMapPhotoThumbs" style="display:none"></div>
+  </div>
+
+  <div class="map-cond-wa-hint" id="modalMapWaPanel" style="display:none">
+    <span style="font-size:18px;flex-shrink:0">💬</span>
+    <span id="modalMapWaHintText">Anda memilih untuk mengirim foto kondisi map langsung melalui WhatsApp admin setelah ini. Silakan klik tombol di bawah untuk menuju chat WhatsApp.</span>
+  </div>
+
+  <div class="map-cond-note-wrap">
+    <input type="text" class="map-cond-note-input" id="modalMapNoteInput" maxlength="180" placeholder="Catatan kondisi map (opsional, misal: progress map 45%)" oninput="setMapConditionNote('modal', this.value)">
+  </div>
+
+  <button type="button" class="wa-btn" id="modalMapFinalWaBtn" onclick="confirmModalMapStepAndSendWA()" style="margin-top:12px">💬 Lanjut ke WhatsApp</button>
+  <button type="button" class="map-cond-back-btn" id="modalMapBackBtn" onclick="backToCheckoutStep1('modal')">← Kembali Ubah Pembayaran / Admin</button>
 </div>
 </div>
 </div>
@@ -6215,6 +6307,7 @@ body.dark-mode .genshin-region-banner.unavailable{
 <span class="cart-total-label" id="cartStepTotalLabel">Total</span>
 <span class="cart-total-price" id="cartTotalStep">Rp0</span>
 </div>
+<div id="cartCheckoutStep1Wrap">
 <!-- INPUT DATA UID & SERVER KHUSUS TOP UP DI KERANJANG (LANGKAH 1) -->
 <div class="checkout-topup-uid-box" id="cartTopupUidBox" style="display:none;margin-top:10px;margin-bottom:4px">
   <div class="topup-step-head">
@@ -6272,8 +6365,61 @@ body.dark-mode .genshin-region-banner.unavailable{
   </label>
 </div>
 
-<button class="cart-checkout" id="cartConfirmCheckoutBtn" style="margin-top:12px" onclick="checkoutCart()">✅ Konfirmasi & Kirim</button>
+<button class="cart-checkout" id="cartConfirmCheckoutBtn" style="margin-top:12px" onclick="checkoutCart()">➡️ Lanjut (Foto Kondisi Map)</button>
 <p class="cart-clear" id="cartBackToCartBtn" onclick="closeCartCheckoutStep()">← Kembali ke Keranjang</p>
+</div>
+
+<!-- LANGKAH 2 KERANJANG: MASUKKAN FOTO KONDISI MAP SEBELUM KE WHATSAPP -->
+<div class="map-cond-step" id="cartMapPhotoStep" style="display:none">
+  <div class="map-cond-hero">
+    <div class="map-cond-hero-head">
+      <span class="map-cond-step-pill">LANGKAH 2</span>
+      <h5 class="map-cond-hero-title" id="cartMapStepTitle">📸 Masukkan Foto Kondisi Map</h5>
+    </div>
+    <p class="map-cond-hero-desc" id="cartMapStepDesc">Upload foto kondisi map akun Anda sebelum diarahkan ke WhatsApp, atau pilih kirim foto langsung lewat WhatsApp.</p>
+  </div>
+
+  <div class="map-cond-mode-grid">
+    <button type="button" class="map-cond-mode-card active" id="cartMapModeWebBtn" onclick="setMapConditionMode('cart','web')">
+      <div class="map-cond-mode-top">
+        <span class="map-cond-mode-icon">📤</span>
+        <span class="map-cond-mode-check">✓</span>
+      </div>
+      <div class="map-cond-mode-title" id="cartMapModeWebTitle">Kirim via Web</div>
+      <div class="map-cond-mode-sub" id="cartMapModeWebDesc">Upload foto kondisi map langsung di sini</div>
+    </button>
+    <button type="button" class="map-cond-mode-card wa-mode" id="cartMapModeWaBtn" onclick="setMapConditionMode('cart','whatsapp')">
+      <div class="map-cond-mode-top">
+        <span class="map-cond-mode-icon">💬</span>
+        <span class="map-cond-mode-check">✓</span>
+      </div>
+      <div class="map-cond-mode-title" id="cartMapModeWaTitle">Lewat WhatsApp</div>
+      <div class="map-cond-mode-sub" id="cartMapModeWaDesc">Kirim foto langsung saat chat admin WA</div>
+    </button>
+  </div>
+
+  <div id="cartMapWebPanel">
+    <input type="file" id="cartMapPhotoFileInput" accept="image/*" multiple style="display:none" onchange="handleMapPhotoFilesSelect('cart', this)">
+    <div class="map-cond-upload-box" onclick="triggerMapPhotoUpload('cart')">
+      <div style="font-size:24px;line-height:1">🖼️</div>
+      <div class="map-cond-upload-title" id="cartMapUploadTitle">Pilih / Upload Foto Kondisi Map</div>
+      <div class="map-cond-upload-sub" id="cartMapUploadHint">Bisa pilih 1–3 foto dari galeri HP Anda</div>
+    </div>
+    <div class="map-cond-thumb-grid" id="cartMapPhotoThumbs" style="display:none"></div>
+  </div>
+
+  <div class="map-cond-wa-hint" id="cartMapWaPanel" style="display:none">
+    <span style="font-size:18px;flex-shrink:0">💬</span>
+    <span id="cartMapWaHintText">Anda memilih untuk mengirim foto kondisi map langsung melalui WhatsApp admin setelah ini. Silakan klik tombol di bawah untuk menuju chat WhatsApp.</span>
+  </div>
+
+  <div class="map-cond-note-wrap">
+    <input type="text" class="map-cond-note-input" id="cartMapNoteInput" maxlength="180" placeholder="Catatan kondisi map (opsional, misal: progress map 45%)" oninput="setMapConditionNote('cart', this.value)">
+  </div>
+
+  <button type="button" class="wa-btn" id="cartMapFinalWaBtn" onclick="confirmCartMapStepAndSendWA()" style="margin-top:12px">💬 Lanjut ke WhatsApp</button>
+  <button type="button" class="map-cond-back-btn" id="cartMapBackBtn" onclick="backToCheckoutStep1('cart')">← Kembali Ubah Pembayaran / Admin</button>
+</div>
 </div>
 </div>
 
@@ -12701,7 +12847,7 @@ const I18N = {
     cartCheckoutBtn: '💬 Checkout via WhatsApp',
     cartClear: 'Kosongkan Keranjang',
     cartBack: '← Kembali ke Keranjang',
-    cartConfirmOrder: '✅ Konfirmasi & Kirim',
+    cartConfirmOrder: '➡️ Lanjut (Foto Kondisi Map)',
     cartEmptyTitle: 'Keranjang Masih Kosong',
     cartEmptySub: 'Yuk pilih dan tambahkan layanan favoritmu dari katalog!',
     cartExploreBtn: '🎮 JELAJAHI KATALOG JOKI',
@@ -12714,7 +12860,7 @@ const I18N = {
     payMethodLabel: 'Metode Pembayaran',
     chatAdminLabel: 'Chat ke Admin',
     waPreviewLabel: 'Pesan WhatsApp',
-    waSendBtn: '💬 Kirim ke WhatsApp',
+    waSendBtn: '➡️ Lanjut (Foto Kondisi Map)',
     modalHeaderTitle: 'PILIH METODE PEMBAYARAN',
     viewFullPhoto: '🔍 Lihat Foto Ukuran Penuh',
     testiBadge: '⭐ REPUTASI & KEPUASAN PELANGGAN',
@@ -12944,7 +13090,27 @@ const I18N = {
     liveBannerTrackBtn: 'Buka Invoice & Status Live',
     checkoutPayDirectTitle: 'Bayar Langsung via {method}',
     checkoutPayExactLabel: 'Nominal Wajib Transfer (Sesuai Harga)',
-    checkoutPayNotSet: 'Nomor / Rekening {method} belum diisi Admin. Silakan pilih metode lain atau hubungi Admin.'
+    checkoutPayNotSet: 'Nomor / Rekening {method} belum diisi Admin. Silakan pilih metode lain atau hubungi Admin.',
+    mapPhotoStepHeader: 'FOTO KONDISI MAP',
+    mapPhotoStepTitle: '📸 Masukkan Foto Kondisi Map',
+    mapPhotoStepDesc: 'Upload foto kondisi map akun Anda sebelum diarahkan ke WhatsApp, atau pilih opsi kirim foto langsung lewat WhatsApp.',
+    mapModeWebTitle: 'Kirim via Web',
+    mapModeWebDesc: 'Upload foto kondisi map langsung di sini',
+    mapModeWaTitle: 'Lewat WhatsApp',
+    mapModeWaDesc: 'Kirim foto langsung saat chat admin WA',
+    mapUploadTitle: 'Pilih / Upload Foto Kondisi Map',
+    mapUploadHint: 'Bisa pilih 1–3 foto dari galeri HP Anda',
+    mapUploadNeedOneToast: '⚠️ Masukkan minimal 1 foto kondisi map lewat web, atau pilih opsi "Lewat WhatsApp"!',
+    mapUploadMaxToast: 'Maksimal 3 foto kondisi map per pesanan.',
+    mapWaHintText: 'Anda memilih untuk mengirim foto kondisi map langsung melalui WhatsApp admin setelah ini. Silakan klik tombol di bawah untuk menuju chat WhatsApp.',
+    mapNotePlaceholder: 'Catatan kondisi map (opsional, misal: progress map 45%)',
+    mapFinalWaBtn: '💬 Lanjut ke WhatsApp',
+    mapBackBtn: '← Kembali Ubah Pembayaran / Admin',
+    mapWaLineWeb: '📸 Foto kondisi map: Sudah dikirim lewat Web ({n} foto).',
+    mapWaLineWa: '📸 Foto kondisi map: Akan dikirim langsung lewat WhatsApp.',
+    mapWaLineNote: '📝 Catatan map: {note}',
+    mapPhotosOrderLabel: '🗺️ Foto Kondisi Map ({n})',
+    mapBadgeOrderWa: '💬 Foto kondisi map dikirim via WhatsApp'
   },
   MY: {
     langName: 'Bahasa Melayu',
@@ -12982,7 +13148,7 @@ const I18N = {
     cartCheckoutBtn: '💬 Checkout melalui WhatsApp',
     cartClear: 'Kosongkan Troli',
     cartBack: '← Kembali ke Troli',
-    cartConfirmOrder: '✅ Sahkan & Hantar',
+    cartConfirmOrder: '➡️ Seterusnya (Foto Keadaan Map)',
     cartEmptyTitle: 'Troli Masih Kosong',
     cartEmptySub: 'Jom pilih dan tambah perkhidmatan kegemaran anda dari katalog!',
     cartExploreBtn: '🎮 TEROKAI KATALOG JOKI',
@@ -12995,7 +13161,7 @@ const I18N = {
     payMethodLabel: 'Kaedah Pembayaran',
     chatAdminLabel: 'Sembang dengan Admin',
     waPreviewLabel: 'Mesej WhatsApp',
-    waSendBtn: '💬 Hantar ke WhatsApp',
+    waSendBtn: '➡️ Seterusnya (Foto Keadaan Map)',
     modalHeaderTitle: 'PILIH KAEDAH PEMBAYARAN',
     viewFullPhoto: '🔍 Lihat Foto Saiz Penuh',
     testiBadge: '⭐ REPUTASI & KEPUASAN PELANGGAN',
@@ -13226,7 +13392,27 @@ const I18N = {
     liveBannerTrackBtn: 'Buka Invois & Status Live',
     checkoutPayDirectTitle: 'Bayar Terus melalui {method}',
     checkoutPayExactLabel: 'Jumlah Tepat Perlu Dibayar',
-    checkoutPayNotSet: 'Nombor / Akaun {method} belum ditetapkan Admin. Sila pilih kaedah lain.'
+    checkoutPayNotSet: 'Nombor / Akaun {method} belum ditetapkan Admin. Sila pilih kaedah lain.',
+    mapPhotoStepHeader: 'FOTO KEADAAN MAP',
+    mapPhotoStepTitle: '📸 Masukkan Foto Keadaan Map',
+    mapPhotoStepDesc: 'Muat naik foto keadaan map akaun anda sebelum diarahkan ke WhatsApp, atau pilih hantar foto terus melalui WhatsApp.',
+    mapModeWebTitle: 'Hantar melalui Web',
+    mapModeWebDesc: 'Muat naik foto keadaan map terus di sini',
+    mapModeWaTitle: 'Melalui WhatsApp',
+    mapModeWaDesc: 'Hantar foto terus semasa sembang admin WA',
+    mapUploadTitle: 'Pilih / Muat Naik Foto Keadaan Map',
+    mapUploadHint: 'Boleh pilih 1–3 foto dari galeri anda',
+    mapUploadNeedOneToast: '⚠️ Sila muat naik sekurang-kurangnya 1 foto keadaan map, atau pilih pilihan "Melalui WhatsApp"!',
+    mapUploadMaxToast: 'Maksimum 3 foto keadaan map bagi setiap pesanan.',
+    mapWaHintText: 'Anda memilih untuk menghantar foto keadaan map terus melalui WhatsApp admin selepas ini. Klik butang di bawah untuk terus ke sembang WhatsApp.',
+    mapNotePlaceholder: 'Nota keadaan map (pilihan, cth: progress map 45%)',
+    mapFinalWaBtn: '💬 Teruskan ke WhatsApp',
+    mapBackBtn: '← Kembali Tukar Bayaran / Admin',
+    mapWaLineWeb: '📸 Foto keadaan map: Telah dimuat naik melalui Web ({n} foto).',
+    mapWaLineWa: '📸 Foto keadaan map: Akan dihantar terus melalui WhatsApp.',
+    mapWaLineNote: '📝 Nota map: {note}',
+    mapPhotosOrderLabel: '🗺️ Foto Keadaan Map ({n})',
+    mapBadgeOrderWa: '💬 Foto keadaan map dihantar melalui WhatsApp'
   },
   SG: {
     langName: 'English (Singapore)',
@@ -13264,7 +13450,7 @@ const I18N = {
     cartCheckoutBtn: '💬 Checkout via WhatsApp',
     cartClear: 'Empty Cart',
     cartBack: '← Back to Cart',
-    cartConfirmOrder: '✅ Confirm & Send',
+    cartConfirmOrder: '➡️ Next (Map Condition Photo)',
     cartEmptyTitle: 'Shopping Cart is Empty',
     cartEmptySub: 'Explore our catalog and add your favorite services now!',
     cartExploreBtn: '🎮 EXPLORE SERVICES CATALOG',
@@ -13277,7 +13463,7 @@ const I18N = {
     payMethodLabel: 'Payment Method',
     chatAdminLabel: 'Chat with Admin',
     waPreviewLabel: 'WhatsApp Message',
-    waSendBtn: '💬 Send to WhatsApp',
+    waSendBtn: '➡️ Next (Map Condition Photo)',
     modalHeaderTitle: 'SELECT PAYMENT METHOD',
     viewFullPhoto: '🔍 View Full Size Photo',
     testiBadge: '⭐ REPUTATION & SATISFACTION',
@@ -13508,7 +13694,27 @@ const I18N = {
     liveBannerTrackBtn: 'Open Live Invoice & Status',
     checkoutPayDirectTitle: 'Pay Directly via {method}',
     checkoutPayExactLabel: 'Exact Amount to Transfer',
-    checkoutPayNotSet: 'Admin has not configured {method} account yet. Please choose another method.'
+    checkoutPayNotSet: 'Admin has not configured {method} account yet. Please choose another method.',
+    mapPhotoStepHeader: 'MAP CONDITION PHOTO',
+    mapPhotoStepTitle: '📸 Upload Map Condition Photo',
+    mapPhotoStepDesc: 'Upload your map condition screenshot before proceeding to WhatsApp, or choose to send the photo directly in WhatsApp.',
+    mapModeWebTitle: 'Send via Web',
+    mapModeWebDesc: 'Upload map condition photo directly here',
+    mapModeWaTitle: 'Via WhatsApp',
+    mapModeWaDesc: 'Send photo directly inside admin WA chat',
+    mapUploadTitle: 'Select / Upload Map Condition Photo',
+    mapUploadHint: 'You can attach 1–3 photos from your gallery',
+    mapUploadNeedOneToast: '⚠️ Please upload at least 1 map condition photo, or pick the "Via WhatsApp" option!',
+    mapUploadMaxToast: 'Maximum 3 map condition photos per order.',
+    mapWaHintText: 'You chose to send your map condition photo directly in WhatsApp chat. Click the button below to continue to WhatsApp.',
+    mapNotePlaceholder: 'Map condition note (optional, e.g. exploration at 45%)',
+    mapFinalWaBtn: '💬 Continue to WhatsApp',
+    mapBackBtn: '← Back to Payment / Admin',
+    mapWaLineWeb: '📸 Map condition photo: Uploaded via Web ({n} photo(s)).',
+    mapWaLineWa: '📸 Map condition photo: Will be sent directly via WhatsApp.',
+    mapWaLineNote: '📝 Map note: {note}',
+    mapPhotosOrderLabel: '🗺️ Map Condition Photos ({n})',
+    mapBadgeOrderWa: '💬 Map condition photo sent via WhatsApp'
   }
 };
 
@@ -15187,7 +15393,10 @@ function updateLanguageUI(){
   // Single item modal checkout labels
   const isModalTopup = (typeof selectedProduct !== 'undefined' && selectedProduct && typeof getProductSideMode === 'function' && getProductSideMode(selectedProduct) === 'topup');
   const modalPayTitle = document.getElementById('modalPayTitle') || document.querySelector('#modalOverlay .modal-header h4');
-  if(modalPayTitle) modalPayTitle.textContent = isModalTopup ? t('modalTopupHeaderTitle') : t('modalHeaderTitle');
+  if(modalPayTitle){
+    const isModalMapStep2 = (typeof mapConditionCheckoutState !== 'undefined' && mapConditionCheckoutState.modal && mapConditionCheckoutState.modal.step === 2);
+    modalPayTitle.textContent = isModalMapStep2 ? (t('mapPhotoStepHeader') || 'FOTO KONDISI MAP') : (isModalTopup ? t('modalTopupHeaderTitle') : t('modalHeaderTitle'));
+  }
   const modalPayMethodLabel = document.getElementById('modalPayMethodLabel');
   if(modalPayMethodLabel) modalPayMethodLabel.textContent = t('payMethodLabel');
   const modalChatAdminLabel = document.getElementById('modalChatAdminLabel');
@@ -15196,6 +15405,7 @@ function updateLanguageUI(){
   if(waLabel) waLabel.textContent = t('waPreviewLabel');
   const waBtn = document.getElementById('waBtn');
   if(waBtn) waBtn.innerHTML = t('waSendBtn');
+  if(typeof syncMapConditionStepI18n === 'function') syncMapConditionStepI18n();
 
   const invHeaderTitle = document.getElementById('topupInvHeaderTitle');
   if(invHeaderTitle && t('invHeaderTitle')) invHeaderTitle.textContent = t('invHeaderTitle');
@@ -19966,6 +20176,9 @@ function createOrder(items, total, paymentMethod, adminName, extraMeta = null){
     topupContact: (extraMeta && extraMeta.topupContact) ? String(extraMeta.topupContact).trim() : '',
     customerPaidConfirmed: !!(extraMeta && extraMeta.customerPaidConfirmed),
     customerPaidAt: (extraMeta && extraMeta.customerPaidAt) || null,
+    mapPhotoMode: (extraMeta && extraMeta.mapPhotoMode) ? String(extraMeta.mapPhotoMode) : '',
+    mapConditionPhotos: (extraMeta && Array.isArray(extraMeta.mapConditionPhotos)) ? extraMeta.mapConditionPhotos.filter(Boolean).slice(0, 3) : [],
+    mapConditionNote: (extraMeta && extraMeta.mapConditionNote) ? String(extraMeta.mapConditionNote).trim() : '',
     status: 'pending',
     estimate: null,
     createdAt: Date.now(),
@@ -20232,6 +20445,7 @@ function renderMyOrders(){
       const invBtn = isTopupOrder
         ? `<button type="button" onclick="openTopupInvoiceModal('${o.id}', true)" class="admin-btn-sm" style="background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;padding:4px 10px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer">${t('invViewBtnCard') || '🧾 Lihat Invoice / Bayar'}</button>`
         : '';
+      const mapConditionHtml = (typeof renderOrderMapConditionBlock === 'function') ? renderOrderMapConditionBlock(o) : '';
       return `
       <div class="my-order-card" style="${isTopupOrder ? 'border-color:#bae6fd;' : ''}">
         <div style="margin-bottom:6px">
@@ -20241,6 +20455,7 @@ function renderMyOrders(){
           </div>
           <p class="my-order-total" style="font-size:14px;font-weight:800;color:${isTopupOrder ? '#0284c7' : '#7c3aed'};margin:0">${formatPrice(o.total)}</p>
           ${topupMetaLine}
+          ${mapConditionHtml}
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px dashed ${isTopupOrder ? '#bae6fd' : '#e9d5ff'}">
           <div>${statusBadge}</div>
@@ -24888,6 +25103,7 @@ function renderAdminOrders(){
       </div>
       <p class="my-order-items">${itemsText}</p>
       ${topupAdminLine}
+      ${(typeof renderOrderMapConditionBlock === 'function') ? renderOrderMapConditionBlock(o) : ''}
       <p style="font-size:11px;color:#888;margin:0 0 4px">${o.adminName || ''} · ${o.paymentMethod || ''} · ${dateStr}</p>
       <p class="my-order-total" style="${isTopupOrder ? 'color:#0284c7' : ''}">${formatPrice(o.total)}</p>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${statusBadge}${actions}</div>
@@ -25923,6 +26139,7 @@ function openCartCheckoutStep(){
     showToast(t('orderWaitFinishedNotice'));
     return;
   }
+  if(typeof resetMapConditionStep === 'function') resetMapConditionStep('cart');
   document.getElementById('cartTotalStep').textContent = document.getElementById('cartTotal').textContent;
   renderCartPaymentMethods();
   if(selectedCartPayment && typeof syncCartStepTotalForMethod === 'function'){
@@ -25944,6 +26161,7 @@ function openCartCheckoutStep(){
 }
 
 function closeCartCheckoutStep(){
+  if(typeof resetMapConditionStep === 'function') resetMapConditionStep('cart');
   document.getElementById('cartBody').style.display = 'block';
   if(cart.length > 0) document.getElementById('cartFooter').style.display = 'block';
   document.getElementById('cartCheckoutStep').style.display = 'none';
@@ -26095,6 +26313,85 @@ function checkoutCart(){
     return;
   }
 
+  // Untuk non-TopUp (Joki / Akun / Campuran): jangan langsung ke WhatsApp, arahkan ke Langkah 2 Foto Kondisi Map
+  if(typeof enterMapConditionStep === 'function'){
+    enterMapConditionStep('cart');
+    return;
+  }
+  confirmCartMapStepAndSendWA();
+}
+
+function confirmCartMapStepAndSendWA(){
+  normalizeCartItems();
+  if(cart.length===0) return;
+  const lockedRuleEntries = (typeof getLockedCartEntries === 'function') ? getLockedCartEntries() : [];
+  if(lockedRuleEntries.length > 0){
+    showToast(lockedRuleEntries[0].state.toast);
+    return;
+  }
+  const busyItems = cart.filter(item => isProductInUnfinishedOrder(item.id));
+  if(busyItems.length > 0){
+    showToast(t('orderWaitFinishedNotice'));
+    return;
+  }
+
+  const state = (typeof mapConditionCheckoutState !== 'undefined' && mapConditionCheckoutState.cart)
+    ? mapConditionCheckoutState.cart
+    : { mode: 'whatsapp', photos: [], note: '' };
+  if(state.mode === 'web' && (!Array.isArray(state.photos) || state.photos.length === 0)){
+    showToast(t('mapUploadNeedOneToast') || '⚠️ Masukkan minimal 1 foto kondisi map lewat web, atau pilih opsi "Lewat WhatsApp"!');
+    return;
+  }
+
+  const hasTopup = cart.some(item => {
+    const prod = products.find(p => p.id === item.id) || item;
+    return getProductSideMode(prod) === 'topup';
+  });
+  let topupUid = '';
+  let topupServer = '';
+  if(hasTopup){
+    const uidEl = document.getElementById('cartTopupUid');
+    const srvEl = document.getElementById('cartTopupServer');
+    topupUid = uidEl ? uidEl.value.trim() : '';
+    topupServer = srvEl ? srvEl.value : 'Asia';
+  }
+
+  const subtotal = cart.reduce((sum,item)=>sum+(item.price*1),0);
+  let totalDiscountAmount = 0;
+  let countrySubtotal = 0;
+  let countryTotal = 0;
+  const itemsText = cart.map(item=>{
+    const prod = products.find(p => p.id === item.id) || item;
+    const itemDisc = getDiscount(prod);
+    const itemSub = item.price * 1;
+    const itemDiscAmount = itemDisc > 0 ? Math.round(itemSub * itemDisc / 100) : 0;
+    totalDiscountAmount += itemDiscAmount;
+    const hasDisc = itemDisc > 0;
+    const origCountry = getCountryOriginalPrice(prod, currentSelectedCountry, false);
+    const discCountry = getCountryDiscountedPrice(prod, currentSelectedCountry, false);
+    countrySubtotal += origCountry;
+    countryTotal += (hasDisc ? discCountry : origCountry);
+    const locItemName = getProductName(item);
+    const priceDisplay = formatProductPrice(prod, hasDisc);
+    return `• ${locItemName} = ${priceDisplay}${hasDisc ? ` (${t('cartDiscount')} ${itemDisc}%)` : ''}`;
+  }).join('\n');
+  const baseTotal = Math.max(0, subtotal - totalDiscountAmount);
+  const methodDisplay = formatMethodCheckoutDisplay(baseTotal, 0, selectedCartPayment, null);
+  const total = methodDisplay.minAdjIdr;
+  const methodFeeIdr = Math.max(0, total - baseTotal);
+  const countryDiscAmount = Math.max(0, countrySubtotal - countryTotal);
+  const cCodeCart = currentSelectedCountry || 'ID';
+  const cCountryCart = (typeof getCountryConfig === 'function') ? getCountryConfig(cCodeCart) : { rate: 1 };
+  const extraCartForeign = (cCodeCart !== 'ID' && methodFeeIdr > 0 && cCountryCart && cCountryCart.rate > 0)
+    ? Math.max(0.01, Math.round((methodFeeIdr / cCountryCart.rate) * 100) / 100)
+    : methodFeeIdr;
+  const adjustedCountryTotal = (cCodeCart === 'ID') ? total : Math.round((countryTotal + extraCartForeign) * 100) / 100;
+
+  const mappedItems = cart.map(item => {
+    const pr = products.find(p => p.id === item.id) || item;
+    return {id: item.id, name: getProductName(item), qty:item.qty, price:item.price, cat: item.cat, serviceType: getProductSideMode(pr)};
+  });
+
   let text = `${t('waGreeting')}:\n\n${itemsText}\n\n`;
   if(hasTopup){
     text += `${t('waTopupUidLabel')}: ${topupUid}\n${t('waTopupServerLabel')}: ${topupServer}\n\n`;
@@ -26114,7 +26411,17 @@ function checkoutCart(){
   } else {
     text += `${t('cartTotal')}: ${formatCountryAmount(adjustedCountryTotal, cCodeCart)}\n`;
   }
-  text += `${t('payMethodLabel')}: ${selectedCartPayment}\n\n${t('waClosing')}`;
+  text += `${t('payMethodLabel')}: ${selectedCartPayment}\n`;
+  if(state.mode === 'web'){
+    text += `${t('mapWaLineWeb', { n: state.photos.length }) || ('📸 Foto kondisi map: Sudah dikirim lewat Web (' + state.photos.length + ' foto).')}\n`;
+  } else {
+    text += `${t('mapWaLineWa') || '📸 Foto kondisi map: Akan dikirim langsung lewat WhatsApp.'}\n`;
+  }
+  if(state.note && state.note.trim()){
+    text += `${t('mapWaLineNote', { note: state.note.trim() }) || ('📝 Catatan map: ' + state.note.trim())}\n`;
+  }
+  text += `\n${t('waClosing')}`;
+
   const url = getWaLink(text, selectedCartAdmin);
   const adminObj = WA_NUMBERS.find(a => a.number === selectedCartAdmin);
   createOrder(
@@ -26126,12 +26433,16 @@ function checkoutCart(){
       serviceType: hasTopup ? 'mixed' : 'joki',
       topupUid: hasTopup ? topupUid : '',
       topupServer: hasTopup ? topupServer : '',
-      displayPriceText: formatCountryAmount(adjustedCountryTotal, cCodeCart)
+      displayPriceText: formatCountryAmount(adjustedCountryTotal, cCodeCart),
+      mapPhotoMode: state.mode,
+      mapConditionPhotos: state.mode === 'web' ? state.photos.slice() : [],
+      mapConditionNote: state.note ? state.note.trim() : ''
     }
   );
   cart = [];
   selectedCartPayment = null;
   selectedCartAdmin = null;
+  if(typeof resetMapConditionStep === 'function') resetMapConditionStep('cart');
   saveCart();
   updateCartBadge();
   renderCart();
@@ -28895,6 +29206,302 @@ function buyFromProductImageViewer(){
   }
 }
 
+const mapConditionCheckoutState = {
+  modal: { step: 1, mode: 'web', photos: [], note: '' },
+  cart: { step: 1, mode: 'web', photos: [], note: '' }
+};
+
+function getMapConditionDomIds(scope){
+  const p = scope === 'cart' ? 'cart' : 'modal';
+  return {
+    step1Wrap: p === 'cart' ? 'cartCheckoutStep1Wrap' : 'modalCheckoutStep1Wrap',
+    step2Wrap: p + 'MapPhotoStep',
+    scrollWrap: p === 'cart' ? 'cartCheckoutStep' : 'modalBodyScrollWrap',
+    modeWebBtn: p + 'MapModeWebBtn',
+    modeWaBtn: p + 'MapModeWaBtn',
+    webPanel: p + 'MapWebPanel',
+    waPanel: p + 'MapWaPanel',
+    fileInput: p + 'MapPhotoFileInput',
+    thumbsWrap: p + 'MapPhotoThumbs',
+    noteInput: p + 'MapNoteInput',
+    finalBtn: p + 'MapFinalWaBtn',
+    backBtn: p + 'MapBackBtn',
+    stepTitle: p + 'MapStepTitle',
+    stepDesc: p + 'MapStepDesc',
+    modeWebTitle: p + 'MapModeWebTitle',
+    modeWebDesc: p + 'MapModeWebDesc',
+    modeWaTitle: p + 'MapModeWaTitle',
+    modeWaDesc: p + 'MapModeWaDesc',
+    uploadTitle: p + 'MapUploadTitle',
+    uploadHint: p + 'MapUploadHint',
+    waHintText: p + 'MapWaHintText'
+  };
+}
+
+function syncMapConditionStepI18n(){
+  ['modal', 'cart'].forEach(scope => {
+    const ids = getMapConditionDomIds(scope);
+    const el = id => document.getElementById(id);
+    if(el(ids.stepTitle) && t('mapPhotoStepTitle')) el(ids.stepTitle).textContent = t('mapPhotoStepTitle');
+    if(el(ids.stepDesc) && t('mapPhotoStepDesc')) el(ids.stepDesc).textContent = t('mapPhotoStepDesc');
+    if(el(ids.modeWebTitle) && t('mapModeWebTitle')) el(ids.modeWebTitle).textContent = t('mapModeWebTitle');
+    if(el(ids.modeWebDesc) && t('mapModeWebDesc')) el(ids.modeWebDesc).textContent = t('mapModeWebDesc');
+    if(el(ids.modeWaTitle) && t('mapModeWaTitle')) el(ids.modeWaTitle).textContent = t('mapModeWaTitle');
+    if(el(ids.modeWaDesc) && t('mapModeWaDesc')) el(ids.modeWaDesc).textContent = t('mapModeWaDesc');
+    if(el(ids.uploadTitle) && t('mapUploadTitle')) el(ids.uploadTitle).textContent = t('mapUploadTitle');
+    if(el(ids.uploadHint) && t('mapUploadHint')) el(ids.uploadHint).textContent = t('mapUploadHint');
+    if(el(ids.waHintText) && t('mapWaHintText')) el(ids.waHintText).textContent = t('mapWaHintText');
+    if(el(ids.noteInput) && t('mapNotePlaceholder')) el(ids.noteInput).placeholder = t('mapNotePlaceholder');
+    if(el(ids.finalBtn) && t('mapFinalWaBtn')) el(ids.finalBtn).textContent = t('mapFinalWaBtn');
+    if(el(ids.backBtn) && t('mapBackBtn')) el(ids.backBtn).textContent = t('mapBackBtn');
+  });
+}
+
+function setMapConditionMode(scope, mode){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const st = mapConditionCheckoutState[key];
+  st.mode = (mode === 'whatsapp') ? 'whatsapp' : 'web';
+  const ids = getMapConditionDomIds(key);
+  const webBtn = document.getElementById(ids.modeWebBtn);
+  const waBtn = document.getElementById(ids.modeWaBtn);
+  const webPanel = document.getElementById(ids.webPanel);
+  const waPanel = document.getElementById(ids.waPanel);
+  if(webBtn) webBtn.classList.toggle('active', st.mode === 'web');
+  if(waBtn) waBtn.classList.toggle('active', st.mode === 'whatsapp');
+  if(webPanel) webPanel.style.display = st.mode === 'web' ? 'block' : 'none';
+  if(waPanel) waPanel.style.display = st.mode === 'whatsapp' ? 'block' : 'none';
+}
+
+function setMapConditionNote(scope, value){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  mapConditionCheckoutState[key].note = String(value || '');
+}
+
+function resetMapConditionStep(scope){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  mapConditionCheckoutState[key] = { step: 1, mode: 'web', photos: [], note: '' };
+  const ids = getMapConditionDomIds(key);
+  const s1 = document.getElementById(ids.step1Wrap);
+  const s2 = document.getElementById(ids.step2Wrap);
+  const fi = document.getElementById(ids.fileInput);
+  const ni = document.getElementById(ids.noteInput);
+  if(s1) s1.style.display = 'block';
+  if(s2) s2.style.display = 'none';
+  if(fi) fi.value = '';
+  if(ni) ni.value = '';
+  setMapConditionMode(key, 'web');
+  renderMapPhotoThumbs(key);
+  if(key === 'modal'){
+    const mTitle = document.getElementById('modalPayTitle');
+    const isTopup = (typeof selectedProduct !== 'undefined' && selectedProduct && typeof getProductSideMode === 'function' && getProductSideMode(selectedProduct) === 'topup');
+    if(mTitle) mTitle.textContent = isTopup ? (t('modalTopupHeaderTitle') || '⚡ CHECKOUT TOP-UP INSTAN') : (t('modalHeaderTitle') || 'PILIH METODE PEMBAYARAN');
+  }
+}
+
+function enterMapConditionStep(scope){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const st = mapConditionCheckoutState[key];
+  st.step = 2;
+  syncMapConditionStepI18n();
+  const ids = getMapConditionDomIds(key);
+  const s1 = document.getElementById(ids.step1Wrap);
+  const s2 = document.getElementById(ids.step2Wrap);
+  if(s1) s1.style.display = 'none';
+  if(s2) s2.style.display = 'block';
+  setMapConditionMode(key, st.mode || 'web');
+  renderMapPhotoThumbs(key);
+  if(key === 'modal'){
+    const mTitle = document.getElementById('modalPayTitle');
+    if(mTitle) mTitle.textContent = t('mapPhotoStepHeader') || 'FOTO KONDISI MAP';
+  }
+  const scrollWrap = document.getElementById(ids.scrollWrap);
+  if(scrollWrap) scrollWrap.scrollTop = 0;
+}
+
+function backToCheckoutStep1(scope){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const st = mapConditionCheckoutState[key];
+  st.step = 1;
+  const ids = getMapConditionDomIds(key);
+  const s1 = document.getElementById(ids.step1Wrap);
+  const s2 = document.getElementById(ids.step2Wrap);
+  if(s1) s1.style.display = 'block';
+  if(s2) s2.style.display = 'none';
+  if(key === 'modal'){
+    const mTitle = document.getElementById('modalPayTitle');
+    if(mTitle) mTitle.textContent = t('modalHeaderTitle') || 'PILIH METODE PEMBAYARAN';
+  }
+  const scrollWrap = document.getElementById(ids.scrollWrap);
+  if(scrollWrap) scrollWrap.scrollTop = 0;
+}
+
+function triggerMapPhotoUpload(scope){
+  const ids = getMapConditionDomIds(scope);
+  const fi = document.getElementById(ids.fileInput);
+  if(fi) fi.click();
+}
+
+function compressMapConditionImageFile(file){
+  return new Promise((resolve, reject) => {
+    if(!file){ reject(new Error('empty')); return; }
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      const raw = String((ev && ev.target && ev.target.result) || '');
+      if(typeof Image === 'undefined' || typeof document === 'undefined'){
+        resolve(raw);
+        return;
+      }
+      const img = new Image();
+      img.onload = function(){
+        try {
+          const maxDim = 820;
+          let w = img.width || 800;
+          let h = img.height || 800;
+          if(w > maxDim || h > maxDim){
+            if(w >= h){
+              h = Math.max(1, Math.round(h * maxDim / w));
+              w = maxDim;
+            } else {
+              w = Math.max(1, Math.round(w * maxDim / h));
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = canvas.toDataURL('image/jpeg', 0.70);
+          if(out.length > 55000){
+            out = canvas.toDataURL('image/jpeg', 0.52);
+          }
+          resolve(out);
+        } catch(err){
+          resolve(raw);
+        }
+      };
+      img.onerror = function(){ resolve(raw); };
+      img.src = raw;
+    };
+    reader.onerror = function(err){ reject(err); };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleMapPhotoFilesSelect(scope, inputEl){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const files = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+  if(files.length === 0) return;
+  const st = mapConditionCheckoutState[key];
+  const remaining = Math.max(0, 3 - st.photos.length);
+  if(remaining <= 0){
+    showToast(t('mapUploadMaxToast') || 'Maksimal 3 foto kondisi map per pesanan.');
+    if(inputEl) inputEl.value = '';
+    return;
+  }
+  const picked = files.slice(0, remaining);
+  if(files.length > remaining){
+    showToast(t('mapUploadMaxToast') || 'Maksimal 3 foto kondisi map per pesanan.');
+  }
+  for(const f of picked){
+    if(f.type && !f.type.startsWith('image/')) continue;
+    try {
+      const dataUrl = await compressMapConditionImageFile(f);
+      if(dataUrl) st.photos.push(dataUrl);
+    } catch(e){}
+  }
+  if(inputEl) inputEl.value = '';
+  setMapConditionMode(key, 'web');
+  renderMapPhotoThumbs(key);
+}
+
+function removeMapConditionPhoto(scope, idx){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const st = mapConditionCheckoutState[key];
+  if(idx >= 0 && idx < st.photos.length){
+    st.photos.splice(idx, 1);
+  }
+  renderMapPhotoThumbs(key);
+}
+
+function previewLocalMapConditionPhoto(scope, idx, event){
+  if(event) event.stopPropagation();
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const st = mapConditionCheckoutState[key];
+  const src = st && st.photos ? st.photos[idx] : '';
+  if(!src) return;
+  if(typeof openProductImageViewer === 'function'){
+    openProductImageViewer(null, 0, event, src);
+    const title = document.getElementById('prodPhotoTitle');
+    const tag = document.getElementById('prodPhotoCatTag');
+    if(tag) tag.textContent = t('mapPhotoStepHeader') || 'KONDISI MAP';
+    if(title) title.textContent = `📸 Foto Kondisi Map (${idx + 1}/${st.photos.length})`;
+  }
+}
+
+function renderMapPhotoThumbs(scope){
+  const key = scope === 'cart' ? 'cart' : 'modal';
+  const st = mapConditionCheckoutState[key];
+  const ids = getMapConditionDomIds(key);
+  const wrap = document.getElementById(ids.thumbsWrap);
+  if(!wrap) return;
+  if(!Array.isArray(st.photos) || st.photos.length === 0){
+    wrap.style.display = 'none';
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.style.display = 'grid';
+  wrap.innerHTML = st.photos.map((src, i) => `
+    <div class="map-cond-thumb-item">
+      <img src="${src}" alt="Kondisi map ${i + 1}" onclick="previewLocalMapConditionPhoto('${key}', ${i}, event)">
+      <button type="button" class="map-cond-thumb-del" onclick="removeMapConditionPhoto('${key}', ${i})" title="Hapus foto">×</button>
+    </div>
+  `).join('');
+}
+
+function getOrderMapConditionPhotos(order){
+  if(!order || !order.mapConditionPhotos) return [];
+  if(Array.isArray(order.mapConditionPhotos)) return order.mapConditionPhotos.filter(Boolean);
+  if(typeof order.mapConditionPhotos === 'object') return Object.values(order.mapConditionPhotos).filter(Boolean);
+  return [];
+}
+
+function openOrderMapConditionPhoto(orderId, idx, event){
+  if(event) event.stopPropagation();
+  const ord = (typeof allOrders !== 'undefined' && allOrders) ? allOrders[orderId] : null;
+  const photos = getOrderMapConditionPhotos(ord);
+  const src = photos[idx];
+  if(!src) return;
+  openProductImageViewer(null, 0, event, src);
+  const tag = document.getElementById('prodPhotoCatTag');
+  const title = document.getElementById('prodPhotoTitle');
+  if(tag) tag.textContent = t('mapPhotoStepHeader') || 'KONDISI MAP';
+  if(title) title.textContent = `📸 Foto Kondisi Map (${idx + 1}/${photos.length})`;
+}
+
+function renderOrderMapConditionBlock(order){
+  if(!order) return '';
+  const photos = getOrderMapConditionPhotos(order);
+  const noteHtml = order.mapConditionNote
+    ? `<div style="font-size:10.5px;color:#475569;margin-top:4px;line-height:1.35">📝 ${escapeHtml(order.mapConditionNote)}</div>`
+    : '';
+  if(photos.length > 0){
+    const lbl = t('mapPhotosOrderLabel', { n: photos.length }) || `🗺️ Foto Kondisi Map (${photos.length})`;
+    return `
+      <div class="order-map-photos-wrap">
+        <div class="order-map-photos-head">${lbl}</div>
+        <div class="order-map-photos-row">
+          ${photos.map((src, idx) => `<img src="${src}" class="order-map-photo-thumb" alt="Map ${idx + 1}" onclick="openOrderMapConditionPhoto('${escapeHtml(order.id)}', ${idx}, event)">`).join('')}
+        </div>
+        ${noteHtml}
+      </div>`;
+  }
+  if(order.mapPhotoMode === 'whatsapp'){
+    return `<div class="order-map-wa-badge">${t('mapBadgeOrderWa') || '💬 Foto kondisi map dikirim via WhatsApp'}</div>${noteHtml}`;
+  }
+  return noteHtml ? `<div class="order-map-photos-wrap">${noteHtml}</div>` : '';
+}
+
 function openModal(id){
   const candProd = products.find(p=>p.id===id);
   if(!candProd) return;
@@ -28920,6 +29527,7 @@ function openModal(id){
   }
   selectedProduct = candProd;
   selectedPayment = null;
+  resetMapConditionStep('modal');
   const isTopup = getProductSideMode(selectedProduct) === 'topup';
   const discount = getDiscount(selectedProduct);
   const hasDisc = discount > 0;
@@ -29001,8 +29609,10 @@ function openModal(id){
   }
 }
 function closeModal(e){
-  if(!e||e.target===document.getElementById('modalOverlay'))
+  if(!e||e.target===document.getElementById('modalOverlay')){
     document.getElementById('modalOverlay').classList.remove('open');
+    resetMapConditionStep('modal');
+  }
 }
 function selectPay(el,method){
   document.querySelectorAll('#modalPayGrid .pay-option').forEach(opt=>opt.classList.remove('selected'));
@@ -29146,15 +29756,20 @@ function sendWA(){
     submitDirectTopupOrder();
     return;
   }
+  if(!selectedPayment){
+    showToast(t('selectPaymentFirst'));
+    return;
+  }
+  if(!selectedModalAdmin){
+    showToast(t('selectAdminFirst'));
+    return;
+  }
   const agree = document.getElementById('modalJokiAgreement');
   if(agree && !agree.checked){
     showToast(t('jokiAgreementRequired') || '⚠️ Harap centang dan setujui Peraturan Joki Norxstore untuk melanjutkan pesanan');
     if(agree.scrollIntoView){ agree.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     return;
   }
-  updateWA();
-  const text=document.getElementById('waBtn').dataset.text;
-  const url=getWaLink(text, selectedModalAdmin);
   if(selectedProduct){
     const activeOrder = getActiveOrderForProduct(selectedProduct.id);
     if(activeOrder){
@@ -29162,6 +29777,48 @@ function sendWA(){
       return;
     }
   }
+  updateWA();
+  // Jangan langsung arahkan ke WhatsApp! Arahkan ke Langkah 2 (Foto Kondisi Map) dulu
+  enterMapConditionStep('modal');
+}
+
+function confirmModalMapStepAndSendWA(){
+  if(selectedProduct){
+    const waLockState = (typeof getGameLockState === 'function') ? getGameLockState(selectedProduct) : { locked: false };
+    if(waLockState.locked){
+      showToast(waLockState.toast);
+      return;
+    }
+    const activeOrder = getActiveOrderForProduct(selectedProduct.id);
+    if(activeOrder){
+      showToast(t('orderWaitFinishedNotice'));
+      return;
+    }
+  }
+  if(!selectedPayment){
+    showToast(t('selectPaymentFirst'));
+    return;
+  }
+  if(!selectedModalAdmin){
+    showToast(t('selectAdminFirst'));
+    return;
+  }
+  const st = mapConditionCheckoutState.modal || { mode: 'whatsapp', photos: [], note: '' };
+  if(st.mode === 'web' && (!Array.isArray(st.photos) || st.photos.length === 0)){
+    showToast(t('mapUploadNeedOneToast') || '⚠️ Masukkan minimal 1 foto kondisi map lewat web, atau pilih opsi "Lewat WhatsApp"!');
+    return;
+  }
+  updateWA();
+  let text = document.getElementById('waBtn').dataset.text || '';
+  if(st.mode === 'web'){
+    text += `\n${t('mapWaLineWeb', { n: st.photos.length }) || ('📸 Foto kondisi map: Sudah dikirim lewat Web (' + st.photos.length + ' foto).')}`;
+  } else {
+    text += `\n${t('mapWaLineWa') || '📸 Foto kondisi map: Akan dikirim langsung lewat WhatsApp.'}`;
+  }
+  if(st.note && st.note.trim()){
+    text += `\n${t('mapWaLineNote', { note: st.note.trim() }) || ('📝 Catatan map: ' + st.note.trim())}`;
+  }
+  const url = getWaLink(text, selectedModalAdmin);
   if(selectedProduct && selectedProduct.isAccount){
     reserveAccount(selectedProduct.id);
     renderProducts();
@@ -29188,7 +29845,10 @@ function sendWA(){
         serviceType: 'joki',
         topupUid: '',
         topupServer: '',
-        displayPriceText: methodInfo.priceText
+        displayPriceText: methodInfo.priceText,
+        mapPhotoMode: st.mode,
+        mapConditionPhotos: st.mode === 'web' ? st.photos.slice() : [],
+        mapConditionNote: st.note ? st.note.trim() : ''
       }
     );
     renderMyOrders();
