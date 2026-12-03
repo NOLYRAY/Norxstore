@@ -1376,6 +1376,14 @@ body.dark-mode .modal-sold-pill{background:rgba(245,158,11,0.14);border-color:rg
 .my-order-items{font-size:12px;color:#555;margin:0 0 4px}
 .my-order-total{font-size:14px;font-weight:800;color:#1a1a1a;margin:0 0 8px}
 .order-status-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+.live-countdown-box{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1px solid #93c5fd;display:flex;flex-direction:column;gap:4px}
+.live-countdown-box.overdue{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fbbf24}
+.live-countdown-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.live-countdown-main{font-size:11.5px;font-weight:800;color:#1e3a8a;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:5px}
+.live-countdown-box.overdue .live-countdown-main{color:#b45309}
+.live-countdown-clock{font-size:10.5px;font-weight:700;color:#0369a1;background:rgba(255,255,255,.78);padding:2px 7px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.live-countdown-box.overdue .live-countdown-clock{color:#92400e}
+.live-countdown-target{font-size:10.5px;font-weight:600;color:#334155;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .cart-empty-icon{font-size:48px;margin-bottom:12px;display:block}
 .cart-item{display:flex;gap:12px;padding:12px;border:1px solid #e8e8e8;border-radius:10px;margin-bottom:10px;align-items:center;background:#fafafa;animation:cardEnter .3s ease backwards}
 .cart-item-thumb{width:40px;height:40px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
@@ -8722,20 +8730,24 @@ body.dark-mode .genshin-region-banner.unavailable{
         <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('30 Menit')">⏱️ 30 Menit</button>
         <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('1 Jam')">⏳ 1 Jam</button>
         <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('2 Jam')">⏳ 2 Jam</button>
-        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('3 Jam')">⌛ 3 Jam</button>
         <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('6 Jam')">⌛ 6 Jam</button>
-        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('12 Jam')">📅 12 Jam</button>
+        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('12 Jam')">⌛ 12 Jam</button>
         <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('1 Hari')">📅 1 Hari</button>
+        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('3 Hari')">📅 3 Hari</button>
+        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('5 Hari')">📅 5 Hari</button>
+        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('6 Hari')">📅 6 Hari</button>
+        <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('7 Hari')">📅 7 Hari</button>
         <button type="button" class="admin-btn-secondary" style="font-size:11px;padding:8px 4px;font-weight:700" onclick="selectQuickDuration('2-3 Hari')">📅 2-3 Hari</button>
       </div>
     </div>
 
     <!-- Input Kustom / Manual -->
-    <div style="margin-bottom:16px">
+    <div style="margin-bottom:12px">
       <label style="font-size:11px;font-weight:700;color:#475569;display:block;margin-bottom:4px">
         ✍️ Atau Ketik Estimasi Durasi Sendiri:
       </label>
-      <input type="text" id="orderDurationCustomInput" class="admin-input" placeholder="Contoh: 45 Menit, 1-2 Jam, 1 Minggu" style="font-size:12px;padding:10px 12px;margin:0;width:100%;box-sizing:border-box">
+      <input type="text" id="orderDurationCustomInput" class="admin-input" placeholder="Contoh: 45 Menit, 2 Jam, 5 Hari, 1 Minggu" style="font-size:12px;padding:10px 12px;margin:0;width:100%;box-sizing:border-box" oninput="updateOrderDurationModalPreview()">
+      <div id="orderDurationLivePreview" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11px;color:#1e3a8a;font-weight:700;line-height:1.45"></div>
     </div>
 
     <div style="display:flex;gap:8px">
@@ -10206,6 +10218,10 @@ function renderLiveHomepageOrderBanner(){
       : `<button type="button" class="live-order-primary-btn amber" onclick="openCart('orders')">📦 ${t('invViewOrdersBtn') || 'Lihat Pesanan Saya'}</button>`;
   }
 
+  const liveCountdownBannerHtml = (ord.status === 'processing' && typeof renderOrderLiveCountdownBox === 'function')
+    ? renderOrderLiveCountdownBox(ord)
+    : '';
+
   banner.style.display = 'block';
   banner.innerHTML = `
     <div class="live-order-top-row">
@@ -10218,6 +10234,7 @@ function renderLiveHomepageOrderBanner(){
     <div class="live-order-meta">
       <b>${escapeHtml(itemsText)}</b>${uidInfo} · <b style="color:#0284c7">${escapeHtml(priceText)}</b> (${escapeHtml(ord.paymentMethod || 'QRIS')})
     </div>
+    ${liveCountdownBannerHtml}
     ${warningHtml}
     <div class="live-order-actions">${actionHtml}</div>
   `;
@@ -12973,6 +12990,14 @@ const I18N = {
     orderBtnDelete: '🗑️ Hapus Riwayat',
     orderBtnRate: '⭐ Beri Bintang',
     orderAlreadyRated: '⭐ Sudah Dinilai',
+    countdownRemainingLabel: 'Sisa',
+    countdownDayUnit: 'hari',
+    countdownHourUnit: 'jam',
+    countdownMinUnit: 'menit',
+    countdownSecUnit: 'detik',
+    countdownWorldClockLabel: 'Jam',
+    countdownTargetLabel: 'Target Selesai',
+    countdownOverdueLabel: 'Lewat batas',
 
     // Footer keys
     footerPillar1Title: 'Pengiriman Instan & Cepat',
@@ -13274,6 +13299,14 @@ const I18N = {
     orderBtnDelete: '🗑️ Padam Sejarah',
     orderBtnRate: '⭐ Beri Penilaian',
     orderAlreadyRated: '⭐ Telah Dinilai',
+    countdownRemainingLabel: 'Baki',
+    countdownDayUnit: 'hari',
+    countdownHourUnit: 'jam',
+    countdownMinUnit: 'minit',
+    countdownSecUnit: 'saat',
+    countdownWorldClockLabel: 'Masa',
+    countdownTargetLabel: 'Jangkaan Siap',
+    countdownOverdueLabel: 'Melebihi had',
 
     // Footer keys for MY
     footerPillar1Title: 'Penghantaran Segera & Pantas',
@@ -13576,6 +13609,14 @@ const I18N = {
     orderBtnDelete: '🗑️ Delete History',
     orderBtnRate: '⭐ Rate Order',
     orderAlreadyRated: '⭐ Rated',
+    countdownRemainingLabel: 'Left',
+    countdownDayUnit: 'day(s)',
+    countdownHourUnit: 'hr',
+    countdownMinUnit: 'min',
+    countdownSecUnit: 'sec',
+    countdownWorldClockLabel: 'Clock',
+    countdownTargetLabel: 'Est. Finish',
+    countdownOverdueLabel: 'Past est.',
 
     // Footer keys for SG
     footerPillar1Title: 'Instant & Fast Delivery',
@@ -20418,8 +20459,9 @@ function renderMyOrders(){
         cancelAction = `<button onclick="cancelMyOrder('${o.id}', event)" class="admin-btn-sm" style="background:#ef4444;color:#fff;padding:4px 10px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer" title="${t('orderBtnCancel')}">${t('orderBtnCancel')}</button>`;
       }
       else if(o.status === 'processing'){
-        const estLabel = o.estimate ? ((currentSelectedCountry === 'SG') ? ' · Est. ' : ((currentSelectedCountry === 'MY') ? ' · Anggaran ' : ' · Estimasi ')) + o.estimate : '';
-        statusBadge = `<span class="order-status-badge" style="background:#dbeafe;color:#1e40af">${t('orderStatusProcessing')}${estLabel}</span>`;
+        const estShortLive = (typeof formatOrderShortRemainingLabel === 'function') ? formatOrderShortRemainingLabel(o) : '';
+        const estLabel = estShortLive ? (' · ' + estShortLive) : (o.estimate ? ((currentSelectedCountry === 'SG') ? ' · Est. ' : ((currentSelectedCountry === 'MY') ? ' · Anggaran ' : ' · Estimasi ')) + o.estimate : '');
+        statusBadge = `<span class="order-status-badge" style="background:#dbeafe;color:#1e40af" data-live-order-short="${escapeHtml(o.id)}">${t('orderStatusProcessing')}${estLabel}</span>`;
         cancelAction = `<button onclick="cancelMyOrder('${o.id}', event)" class="admin-btn-sm" style="background:#ef4444;color:#fff;padding:4px 10px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer" title="${t('orderBtnCancel')}">${t('orderBtnCancel')}</button>`;
       }
       else if(o.status === 'cancelled'){
@@ -20446,6 +20488,7 @@ function renderMyOrders(){
         ? `<button type="button" onclick="openTopupInvoiceModal('${o.id}', true)" class="admin-btn-sm" style="background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;padding:4px 10px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer">${t('invViewBtnCard') || '🧾 Lihat Invoice / Bayar'}</button>`
         : '';
       const mapConditionHtml = (typeof renderOrderMapConditionBlock === 'function') ? renderOrderMapConditionBlock(o) : '';
+      const countdownHtml = (o.status === 'processing' && typeof renderOrderLiveCountdownBox === 'function') ? renderOrderLiveCountdownBox(o) : '';
       return `
       <div class="my-order-card" style="${isTopupOrder ? 'border-color:#bae6fd;' : ''}">
         <div style="margin-bottom:6px">
@@ -20455,6 +20498,7 @@ function renderMyOrders(){
           </div>
           <p class="my-order-total" style="font-size:14px;font-weight:800;color:${isTopupOrder ? '#0284c7' : '#7c3aed'};margin:0">${formatPrice(o.total)}</p>
           ${topupMetaLine}
+          ${countdownHtml}
           ${mapConditionHtml}
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px dashed ${isTopupOrder ? '#bae6fd' : '#e9d5ff'}">
@@ -25106,6 +25150,7 @@ function renderAdminOrders(){
       ${(typeof renderOrderMapConditionBlock === 'function') ? renderOrderMapConditionBlock(o) : ''}
       <p style="font-size:11px;color:#888;margin:0 0 4px">${o.adminName || ''} · ${o.paymentMethod || ''} · ${dateStr}</p>
       <p class="my-order-total" style="${isTopupOrder ? 'color:#0284c7' : ''}">${formatPrice(o.total)}</p>
+      ${(o.status === 'processing' && typeof renderOrderLiveCountdownBox === 'function') ? renderOrderLiveCountdownBox(o) : ''}
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${statusBadge}${actions}</div>
     </div>`;
   }).join('');
@@ -25113,7 +25158,221 @@ function renderAdminOrders(){
   list.innerHTML = navHtml + headerNotice + cardsHtml;
 }
 
+// ==================== REAL-TIME ORDER DURATION COUNTDOWN & WORLD CLOCK ENGINE ====================
+function parseEstimateDurationMs(estStr){
+  if(!estStr) return 0;
+  const raw = String(estStr).toLowerCase().replace(/,/g, '.').trim();
+  if(!raw) return 0;
+  const UNIT_MS = {
+    detik: 1000, dtk: 1000, saat: 1000, sec: 1000, secs: 1000, second: 1000, seconds: 1000,
+    menit: 60000, mnt: 60000, minit: 60000, min: 60000, mins: 60000, minute: 60000, minutes: 60000,
+    jam: 3600000, j: 3600000, hour: 3600000, hours: 3600000, hr: 3600000, hrs: 3600000,
+    hari: 86400000, day: 86400000, days: 86400000,
+    minggu: 7 * 86400000, mgg: 7 * 86400000, week: 7 * 86400000, weeks: 7 * 86400000, wk: 7 * 86400000, wks: 7 * 86400000,
+    bulan: 30 * 86400000, bln: 30 * 86400000, month: 30 * 86400000, months: 30 * 86400000
+  };
+  let totalMs = 0;
+  const regex = /(\d+(?:\.\d+)?)\s*(?:[-–~]\s*(\d+(?:\.\d+)?))?\s*(detik|dtk|saat|seconds?|secs?|menit|minit|mnt|minutes?|mins?|min|jam|hours?|hrs?|hr|hari|days?|minggu|mgg|weeks?|wks?|bulan|bln|months?)\b/gi;
+  let match;
+  while((match = regex.exec(raw)) !== null){
+    const n1 = parseFloat(match[1]);
+    const n2 = match[2] ? parseFloat(match[2]) : NaN;
+    const val = (!isNaN(n2) && n2 > n1) ? n2 : n1;
+    const unitKey = String(match[3] || '').toLowerCase();
+    const mult = UNIT_MS[unitKey] || 0;
+    if(!isNaN(val) && val > 0 && mult > 0){
+      totalMs += Math.round(val * mult);
+    }
+  }
+  return totalMs;
+}
+
+function getOrderEstimateTiming(order, nowMs){
+  const now = typeof nowMs === 'number' ? nowMs : Date.now();
+  if(!order || typeof order !== 'object'){
+    return { valid: false, now, durationMs: 0, startAt: 0, endAt: 0, diffMs: 0, overdue: false };
+  }
+  const parsedMs = parseEstimateDurationMs(order.estimate || '');
+  const storedDur = Number(order.estimateDurationMs || 0);
+  const durationMs = storedDur > 0 ? storedDur : parsedMs;
+  const startAt = Number(order.durationUpdatedAt || order.approvedAt || order.createdAt || 0);
+  let endAt = Number(order.estimateEndAt || 0);
+  if(!(endAt > 0) && durationMs > 0 && startAt > 0){
+    endAt = startAt + durationMs;
+  }
+  if(!(endAt > 0)){
+    return { valid: false, now, durationMs: 0, startAt, endAt: 0, diffMs: 0, overdue: false };
+  }
+  const diffMs = endAt - now;
+  return {
+    valid: true,
+    now,
+    durationMs: durationMs > 0 ? durationMs : Math.max(0, endAt - startAt),
+    startAt,
+    endAt,
+    diffMs,
+    overdue: diffMs <= 0
+  };
+}
+
+function formatWorldDateTime(ts, includeSeconds){
+  const d = new Date(ts || Date.now());
+  const locale = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry === 'SG') ? 'en-SG' : 'id-ID';
+  try {
+    const opts = { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
+    if(includeSeconds) opts.second = '2-digit';
+    return d.toLocaleString(locale, opts).replace(/\./g, ':');
+  } catch(e){
+    const pad = n => String(n).padStart(2, '0');
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}${includeSeconds ? ':' + pad(d.getSeconds()) : ''}`;
+  }
+}
+
+function formatWorldClockOnly(nowMs){
+  const d = new Date(nowMs || Date.now());
+  const pad = n => String(n).padStart(2, '0');
+  const h = pad(d.getHours());
+  const m = pad(d.getMinutes());
+  const s = pad(d.getSeconds());
+  const tzOffsetMin = -d.getTimezoneOffset();
+  let tzTag = '';
+  if(tzOffsetMin === 420) tzTag = ' WIB';
+  else if(tzOffsetMin === 480) tzTag = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry === 'ID') ? ' WITA' : ' SGT/MYT';
+  else if(tzOffsetMin === 540) tzTag = ' WIT';
+  return `${h}:${m}:${s}${tzTag}`;
+}
+
+function formatCountdownDurationBreakdown(absMs, compact){
+  const totalSec = Math.max(0, Math.floor(absMs / 1000));
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const pad = n => String(n).padStart(2, '0');
+  const dUnit = (typeof t === 'function' && t('countdownDayUnit')) || 'hari';
+  const hUnit = (typeof t === 'function' && t('countdownHourUnit')) || 'jam';
+  const mUnit = (typeof t === 'function' && t('countdownMinUnit')) || 'menit';
+  const sUnit = (typeof t === 'function' && t('countdownSecUnit')) || 'detik';
+  if(compact){
+    if(days > 0) return `${days} ${dUnit} ${pad(hours)}j:${pad(mins)}m`;
+    if(hours > 0) return `${hours} ${hUnit} ${pad(mins)}m:${pad(secs)}d`;
+    return `${mins} ${mUnit} ${pad(secs)}d`;
+  }
+  if(days > 0){
+    return `${days} ${dUnit} · ${pad(hours)} ${hUnit} ${pad(mins)} ${mUnit} ${pad(secs)} ${sUnit}`;
+  }
+  if(hours > 0){
+    return `${pad(hours)} ${hUnit} ${pad(mins)} ${mUnit} ${pad(secs)} ${sUnit}`;
+  }
+  return `${pad(mins)} ${mUnit} ${pad(secs)} ${sUnit}`;
+}
+
+function formatOrderShortRemainingLabel(order, nowMs){
+  const timing = getOrderEstimateTiming(order, nowMs);
+  if(!timing.valid){
+    return (order && order.estimate) ? escapeHtml(order.estimate) : '';
+  }
+  if(timing.overdue){
+    const ovLbl = (typeof t === 'function' && t('countdownOverdueLabel')) || 'Lewat batas';
+    return `${ovLbl} (+${formatCountdownDurationBreakdown(Math.abs(timing.diffMs), true)})`;
+  }
+  const remLbl = (typeof t === 'function' && t('countdownRemainingLabel')) || 'Sisa';
+  return `${remLbl} ${formatCountdownDurationBreakdown(timing.diffMs, true)}`;
+}
+
+function renderOrderLiveCountdownBox(order){
+  if(!order || order.status !== 'processing') return '';
+  const now = Date.now();
+  const timing = getOrderEstimateTiming(order, now);
+  if(!timing.valid) return '';
+  const remLbl = (typeof t === 'function' && t('countdownRemainingLabel')) || 'Sisa';
+  const ovLbl = (typeof t === 'function' && t('countdownOverdueLabel')) || 'Lewat batas';
+  const clockLbl = (typeof t === 'function' && t('countdownWorldClockLabel')) || 'Jam';
+  const targetLbl = (typeof t === 'function' && t('countdownTargetLabel')) || 'Target Selesai';
+  const mainText = timing.overdue
+    ? `⏳ ${ovLbl} +${formatCountdownDurationBreakdown(Math.abs(timing.diffMs), false)}`
+    : `⏳ ${remLbl}: ${formatCountdownDurationBreakdown(timing.diffMs, false)}`;
+  const clockText = `🕒 ${clockLbl}: ${formatWorldClockOnly(now)}`;
+  const targetText = `🏁 ${targetLbl}: ${formatWorldDateTime(timing.endAt, false)}`;
+  return `
+    <div class="live-countdown-box ${timing.overdue ? 'overdue' : ''}" data-live-order-countdown="${escapeHtml(order.id)}">
+      <div class="live-countdown-top">
+        <span class="live-countdown-main" data-countdown-main>${mainText}</span>
+        <span class="live-countdown-clock" data-live-world-clock>${clockText}</span>
+      </div>
+      <div class="live-countdown-target" data-countdown-target>${targetText}</div>
+    </div>`;
+}
+
+function updateAllLiveOrderTimers(){
+  if(typeof document === 'undefined') return;
+  const now = Date.now();
+  const remLbl = (typeof t === 'function' && t('countdownRemainingLabel')) || 'Sisa';
+  const ovLbl = (typeof t === 'function' && t('countdownOverdueLabel')) || 'Lewat batas';
+  const clockLbl = (typeof t === 'function' && t('countdownWorldClockLabel')) || 'Jam';
+  const procBase = (typeof t === 'function' && t('orderStatusProcessing')) || '🔵 Sedang Diproses';
+
+  const boxes = document.querySelectorAll('[data-live-order-countdown]');
+  boxes.forEach(box => {
+    const ordId = box.getAttribute('data-live-order-countdown');
+    const ord = (typeof allOrders !== 'undefined' && allOrders && ordId) ? allOrders[ordId] : null;
+    if(!ord || ord.status !== 'processing') return;
+    const timing = getOrderEstimateTiming(ord, now);
+    if(!timing.valid) return;
+    box.classList.toggle('overdue', timing.overdue);
+    const mainEl = box.querySelector('[data-countdown-main]');
+    if(mainEl){
+      mainEl.textContent = timing.overdue
+        ? `⏳ ${ovLbl} +${formatCountdownDurationBreakdown(Math.abs(timing.diffMs), false)}`
+        : `⏳ ${remLbl}: ${formatCountdownDurationBreakdown(timing.diffMs, false)}`;
+    }
+  });
+
+  const clocks = document.querySelectorAll('[data-live-world-clock]');
+  if(clocks.length > 0){
+    const clockText = `🕒 ${clockLbl}: ${formatWorldClockOnly(now)}`;
+    clocks.forEach(el => { el.textContent = clockText; });
+  }
+
+  const shortBadges = document.querySelectorAll('[data-live-order-short]');
+  shortBadges.forEach(badge => {
+    const ordId = badge.getAttribute('data-live-order-short');
+    const ord = (typeof allOrders !== 'undefined' && allOrders && ordId) ? allOrders[ordId] : null;
+    if(!ord || ord.status !== 'processing') return;
+    const prefix = badge.getAttribute('data-badge-prefix') || procBase;
+    const shortStr = formatOrderShortRemainingLabel(ord, now);
+    badge.textContent = shortStr ? `${prefix} · ${shortStr}` : prefix;
+  });
+
+  const modal = document.getElementById('orderDurationModal');
+  if(modal && modal.classList && modal.classList.contains('open') && typeof updateOrderDurationModalPreview === 'function'){
+    updateOrderDurationModalPreview();
+  }
+}
+
 let currentDurationOrderId = null;
+
+function updateOrderDurationModalPreview(){
+  const prevEl = document.getElementById('orderDurationLivePreview');
+  if(!prevEl) return;
+  const customInput = document.getElementById('orderDurationCustomInput');
+  const rawVal = customInput ? customInput.value.trim() : '';
+  const durStr = rawVal || '1-2 Jam';
+  const now = Date.now();
+  const parsedMs = parseEstimateDurationMs(durStr);
+  if(parsedMs > 0){
+    const targetTs = now + parsedMs;
+    prevEl.style.background = '#eff6ff';
+    prevEl.style.borderColor = '#bfdbfe';
+    prevEl.style.color = '#1e3a8a';
+    prevEl.innerHTML = `🕒 Jam sekarang: <b>${formatWorldClockOnly(now)}</b><br>⏳ Countdown aktif: <b>${formatCountdownDurationBreakdown(parsedMs, false)}</b><br>🏁 Target selesai: <b>${formatWorldDateTime(targetTs, false)}</b>`;
+  } else {
+    prevEl.style.background = '#f8fafc';
+    prevEl.style.borderColor = '#cbd5e1';
+    prevEl.style.color = '#475569';
+    prevEl.innerHTML = `🕒 Jam sekarang: <b>${formatWorldClockOnly(now)}</b> · Ketik angka + satuan (contoh: <b>3 Hari</b>, <b>6 Hari</b>, <b>2 Jam</b>) untuk hitung mundur otomatis.`;
+  }
+}
 
 function openOrderDurationModal(orderId){
   const o = allOrders[orderId];
@@ -25123,20 +25382,24 @@ function openOrderDurationModal(orderId){
   const itemsText = o.items ? o.items.map(it => it.name + ' x' + it.qty).join(', ') : 'Layanan Norxstore';
   const custName = o.customerName || (o.customerEmail ? o.customerEmail : 'Tamu (Pelanggan)');
   const currentEst = o.estimate || '';
+  const timing = getOrderEstimateTiming(o, Date.now());
+  const remStr = timing.valid
+    ? (timing.overdue ? `Lewat batas (+${formatCountdownDurationBreakdown(Math.abs(timing.diffMs), true)})` : `Sisa ${formatCountdownDurationBreakdown(timing.diffMs, true)}`)
+    : (currentEst || 'Belum diatur');
 
   const summaryEl = document.getElementById('orderDurationSummary');
   if(summaryEl){
     summaryEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
         <div>
-          <div style="font-weight:700;color:#1e1b4b;font-size:13px">👤 ${custName}</div>
-          <div style="color:#6b21a8;font-weight:700;font-size:12px;margin-top:2px">${itemsText}</div>
+          <div style="font-weight:700;color:#1e1b4b;font-size:13px">👤 ${escapeHtml(custName)}</div>
+          <div style="color:#6b21a8;font-weight:700;font-size:12px;margin-top:2px">${escapeHtml(itemsText)}</div>
         </div>
         <span style="font-weight:800;color:#16a34a;font-size:12px">${formatPrice(o.total)}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;color:#64748b;font-size:11px;border-top:1px dashed #e2e8f0;padding-top:6px;margin-top:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:#64748b;font-size:11px;border-top:1px dashed #e2e8f0;padding-top:6px;margin-top:6px;gap:6px;flex-wrap:wrap">
         <span>Status: <strong style="color:${o.status === 'processing' ? '#2563eb' : '#d97706'}">${o.status === 'processing' ? '🔵 Sedang Diproses' : '🟡 Menunggu'}</strong></span>
-        <span>Durasi Saat Ini: <strong style="color:#1e1b4b">${currentEst || 'Belum diatur'}</strong></span>
+        <span>Saat Ini: <strong style="color:#1e1b4b">${escapeHtml(remStr)}</strong></span>
       </div>
     `;
   }
@@ -25147,6 +25410,7 @@ function openOrderDurationModal(orderId){
   }
 
   highlightQuickDurationBtn(currentEst);
+  updateOrderDurationModalPreview();
 
   const modal = document.getElementById('orderDurationModal');
   if(modal) modal.classList.add('open');
@@ -25163,6 +25427,7 @@ function selectQuickDuration(dur){
   const customInput = document.getElementById('orderDurationCustomInput');
   if(customInput) customInput.value = dur;
   highlightQuickDurationBtn(dur);
+  updateOrderDurationModalPreview();
 }
 
 function highlightQuickDurationBtn(dur){
@@ -25194,18 +25459,23 @@ function saveOrderDurationFromModal(){
   const customInput = document.getElementById('orderDurationCustomInput');
   const durVal = customInput ? customInput.value.trim() : '';
   const finalEst = durVal || '1-2 Jam';
+  const now = Date.now();
+  const durationMs = parseEstimateDurationMs(finalEst);
+  const estimateEndAt = durationMs > 0 ? (now + durationMs) : null;
 
-  fbDB.ref('norxstore/orders/' + orderId).update({
+  const patch = {
     status: 'processing',
     estimate: finalEst,
-    approvedAt: o.approvedAt || Date.now(),
-    durationUpdatedAt: Date.now()
-  }).catch(e=>console.error(e));
+    estimateDurationMs: durationMs > 0 ? durationMs : null,
+    estimateEndAt: estimateEndAt,
+    approvedAt: o.approvedAt || now,
+    durationUpdatedAt: now
+  };
+
+  fbDB.ref('norxstore/orders/' + orderId).update(patch).catch(e=>console.error(e));
 
   if(allOrders[orderId]){
-    allOrders[orderId].status = 'processing';
-    allOrders[orderId].estimate = finalEst;
-    if(!allOrders[orderId].approvedAt) allOrders[orderId].approvedAt = Date.now();
+    Object.assign(allOrders[orderId], patch);
   }
 
   const itemsText = o.items ? o.items.map(it => it.name).join(', ') : 'Layanan Norxstore';
@@ -25224,7 +25494,7 @@ function saveOrderDurationFromModal(){
     })
   }).catch(e=>console.warn('Push error:', e));
 
-  showToast(`⏱️ Estimasi durasi pesanan disimpan: ${finalEst} (Status: Diproses)`);
+  showToast(`⏱️ Estimasi durasi pesanan disimpan: ${finalEst} (Hitung mundur aktif)`);
   closeOrderDurationModal();
 
   renderMyOrders();
@@ -25682,7 +25952,11 @@ function reopenCancelledOrder(id, targetMode = 'processing'){
     restoredAt: now
   };
   if(nextStatus === 'processing'){
-    patchData.estimate = o.estimate || defaultEst;
+    const estVal = o.estimate || defaultEst;
+    const estDurMs = (typeof parseEstimateDurationMs === 'function') ? parseEstimateDurationMs(estVal) : 0;
+    patchData.estimate = estVal;
+    patchData.estimateDurationMs = estDurMs > 0 ? estDurMs : null;
+    patchData.estimateEndAt = estDurMs > 0 ? (now + estDurMs) : null;
     patchData.approvedAt = o.approvedAt || now;
     patchData.durationUpdatedAt = now;
   }
@@ -28373,7 +28647,8 @@ function renderProductCard(p, discount, idx){
   } else if(isReserved){
     busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);left:8px;right:auto">${t('reservedBadge')} · ${getReserveMinutesLeft(p)} ${currentSelectedCountry === 'SG' ? 'mins' : 'mnt'}</span>`;
   } else if(isOrderProcessing){
-    busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);left:8px;right:auto">${t('processingBadge')}${activeOrder.estimate ? ' · ' + activeOrder.estimate : ''}</span>`;
+    const shortEst = (typeof formatOrderShortRemainingLabel === 'function') ? formatOrderShortRemainingLabel(activeOrder) : (activeOrder.estimate || '');
+    busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);left:8px;right:auto" data-live-order-short="${escapeHtml(activeOrder.id)}" data-badge-prefix="${escapeHtml(t('processingBadge'))}">${t('processingBadge')}${shortEst ? ' · ' + shortEst : ''}</span>`;
   } else if(isUnavailableLock){
     busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#64748b,#475569);left:8px;right:auto">${escapeHtml(gameLockState.badge)}</span>`;
   } else if(isRegionLocked){
@@ -31647,14 +31922,22 @@ function setTopupOrderProcessing(orderId){
   const o = allOrders[orderId];
   if(!o) return;
   const est = getTopupPaymentConfig().processTime || '1 - 5 Menit';
+  const now = Date.now();
+  const durMs = (typeof parseEstimateDurationMs === 'function') ? parseEstimateDurationMs(est) : 0;
   o.status = 'processing';
   o.estimate = est;
-  o.approvedAt = o.approvedAt || Date.now();
+  o.estimateDurationMs = durMs > 0 ? durMs : null;
+  o.estimateEndAt = durMs > 0 ? (now + durMs) : null;
+  o.approvedAt = o.approvedAt || now;
+  o.durationUpdatedAt = now;
   if(window.fbAvailable && fbDB && fbDB.ref){
     fbDB.ref('norxstore/orders/' + orderId).update({
       status: 'processing',
       estimate: est,
-      approvedAt: o.approvedAt
+      estimateDurationMs: o.estimateDurationMs,
+      estimateEndAt: o.estimateEndAt,
+      approvedAt: o.approvedAt,
+      durationUpdatedAt: o.durationUpdatedAt
     }).catch(e => console.error(e));
   }
   showToast('🔵 Pesanan Top-Up ditandai Sedang Diproses!');
@@ -31737,6 +32020,9 @@ function renderAdminTopupOrders(){
         <button type="button" class="admin-btn-sm" onclick="deleteOrder('${o.id}')">🗑 Hapus</button>
       `;
     }
+    const topupCountdownHtml = (o.status === 'processing' && typeof renderOrderLiveCountdownBox === 'function')
+      ? renderOrderLiveCountdownBox(o)
+      : '';
 
     return `
       <div class="admin-topup-order-card" data-order-id="${escapeHtml(o.id)}">
@@ -31758,6 +32044,7 @@ function renderAdminTopupOrders(){
           <div>${statusBadge}</div>
           <div>${paidBadge}</div>
         </div>
+        ${topupCountdownHtml}
         <div style="display:flex;gap:6px;flex-wrap:wrap">${actions}</div>
       </div>
     `;
@@ -32443,6 +32730,10 @@ setInterval(()=>{
   const hasReserved = products.some(p => p.isAccount && p.status === 'reserved');
   if(hasReserved) renderProducts();
 }, 30000);
+if(typeof updateAllLiveOrderTimers === 'function'){
+  updateAllLiveOrderTimers();
+  setInterval(updateAllLiveOrderTimers, 1000);
+}
 
 // ============ PERLINDUNGAN ANTI-DOWNLOAD & PENCURIAN GAMBAR ============
 (function initImageProtection(){
