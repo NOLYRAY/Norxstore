@@ -9756,12 +9756,13 @@ function formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, methodName, prodObj
   }
 
   const isFreeFee = fee.fixed === 0 && fee.percent === 0;
-  let feeSubText = 'Bebas Biaya Admin';
+  let feeSubText = cCode === 'SG' ? 'No Admin Fee' : (cCode === 'MY' ? 'Tiada Caj Admin' : 'Bebas Biaya Admin');
   if(!isFreeFee){
     const parts = [];
     if(fee.fixed > 0) parts.push(`Rp${fee.fixed.toLocaleString('id-ID')}`);
     if(fee.percent > 0) parts.push(`${fee.percent}%`);
-    feeSubText = `+Admin ${parts.join(' + ')}`;
+    const feePrefix = cCode === 'SG' ? '+Fee' : (cCode === 'MY' ? '+Caj' : '+Admin');
+    feeSubText = `${feePrefix} ${parts.join(' + ')}`;
   }
 
   return {
@@ -13164,7 +13165,7 @@ const I18N = {
     soldBtn: '🔴 Telah Dijual',
     reservedBtn: '🟡 Telah Ditempah',
     processingBtn: '🔵 Sedang Diproses',
-    cartTitle: '🛒 TROLI BELANJA',
+    cartTitle: '🛒 TROLI BELI-BELAH',
     tabCart: '🛒 Troli',
     tabMyOrders: '📦 Pesanan Saya',
     cartSubtotal: 'Subjumlah',
@@ -13182,7 +13183,7 @@ const I18N = {
     cartRemoveTitle: 'Keluarkan dari troli',
     ordersEmptyTitle: 'Tiada Pesanan Lagi',
     ordersEmptySub: 'Perkhidmatan yang anda pesan akan dipaparkan di sini berserta status kerja secara masa nyata.',
-    ordersViewCartBtn: '🛒 LIHAT TROLI BELANJA',
+    ordersViewCartBtn: '🛒 LIHAT TROLI BELI-BELAH',
     payMethodLabel: 'Kaedah Pembayaran',
     chatAdminLabel: 'Sembang dengan Admin',
     waPreviewLabel: 'Mesej WhatsApp',
@@ -13249,8 +13250,8 @@ const I18N = {
     subMoreBtn: '📑 Menu Penuh ▾',
     subPromoText: '⚡ Promosi Diskaun {n}% · {c} perkhidmatan',
     subCountText: '{c} perkhidmatan tersedia',
-    subScrollPrev: 'Geser ke kiri',
-    subScrollNext: 'Geser ke kanan',
+    subScrollPrev: 'Leret ke kiri',
+    subScrollNext: 'Leret ke kanan',
     socialKicker: '🌐 KOMUNITI & MEDIA SOSIAL RASMI',
     socialHeading: 'Ikuti Media Sosial Rasmi NORXSTORE',
     socialSubtitle: 'Dapatkan maklumat promosi kilat, restock akaun, event giveaway, & bantuan khidmat pelanggan secara langsung.',
@@ -13263,15 +13264,15 @@ const I18N = {
     socialBtnCopy: 'Salin',
     socialCopied: 'Disalin! ✓',
     socialModalTitle: 'Media Sosial & Komuniti',
-    socialModalSub: 'Semua saluran rasmi terverifikasi NORXSTORE',
-    socialModalScam: 'Semua saluran di bawah ini adalah <strong>kenalan & akaun rasmi disahkan</strong> NORXSTORE. Waspada akaun palsu!',
-    socialNavBtn: 'Medsos',
-    socialFloatingBtn: 'Medsos & CS',
+    socialModalSub: 'Semua saluran rasmi yang disahkan NORXSTORE',
+    socialModalScam: 'Semua saluran di bawah ini adalah <strong>kenalan & akaun rasmi yang disahkan</strong> NORXSTORE. Waspada akaun palsu!',
+    socialNavBtn: 'Sosial',
+    socialFloatingBtn: 'Sosial & CS',
 
     // New keys for MY
     priceRangeHint: '💡 Julat harga {price} (mengikut varian/kuantiti semasa sembang)',
     savingsLabel: 'Penjimatan',
-    orderProcessingNotice: '⏳ Perkhidmatan ini sedang diproses. Belum boleh dipesan lagi sehingga selesai.',
+    orderProcessingNotice: '⏳ Perkhidmatan ini sedang diproses. Belum boleh ditempah lagi sehingga siap.',
     orderWaitFinishedNotice: '⚠️ Pesanan perkhidmatan ini sebelum ini belum siap. Belum boleh ditempah lagi!',
     selectPaymentFirst: 'Sila pilih kaedah pembayaran dahulu!',
     selectAdminFirst: 'Sila pilih admin sokongan dahulu!',
@@ -13281,9 +13282,9 @@ const I18N = {
     accountSoldToast: 'Akaun ini telah habis dijual',
     accountReservedToast: 'Akaun ini sedang ditempah oleh pelanggan lain, sila cuba sebentar lagi',
     orderFinishedTitle: 'Pesanan Anda Telah Siap!',
-    orderFinishedSub: 'Admin telah menyelesaikan perkhidmatan anda. Sila beri bintang kepuasan anda di bawah untuk menaikkan rating kedai!',
+    orderFinishedSub: 'Admin telah menyelesaikan perkhidmatan anda. Sila beri bintang kepuasan anda di bawah untuk menaikkan penilaian kedai!',
     orderRatingTitle: '⭐ Beri Bintang Kepuasan Joki:',
-    orderRatingSubmitBtn: '⭐ Hantar Bintang & Naikkan Rating',
+    orderRatingSubmitBtn: '⭐ Hantar Bintang & Naikkan Penilaian',
     orderRatingDoneNotice: '✅ Anda telah memberikan penilaian bagi pesanan ini',
     orderRatingThankYou: 'Terima kasih atas sokongan dan kepercayaan anda di Norxstore!',
     phoneNotifTitle: 'Notifikasi Telefon Pintar',
@@ -13316,8 +13317,8 @@ const I18N = {
     footerPillar3Title: 'Pelbagai Kaedah Bayaran',
     footerPillar3Desc: 'Touch \'n Go eWallet, DuitNow QR, FPX, Maybank2u & perbankan dalam talian.',
     footerPillar4Title: 'Khidmat Pelanggan 24/7',
-    footerPillar4Desc: 'Pasukan admin sedia membantu dan membimbing order anda pada bila-bila masa.',
-    footerBrandDesc: 'Platform dipercayai untuk tambah nilai game, servis joki profesional, dan jual beli akaun game selamat di seluruh Asia Tenggara. Transaksi pantas dan bergaransi rasmi.',
+    footerPillar4Desc: 'Pasukan admin mesra sedia membantu dan membimbing pesanan anda sehingga siap.',
+    footerBrandDesc: 'Platform dipercayai untuk tambah nilai game, servis joki profesional, dan jual beli akaun game selamat di seluruh Asia Tenggara. Transaksi pantas dan dengan jaminan rasmi.',
     footerHoursBadge: '🟢 Beroperasi 24 Jam Setiap Hari',
     footerOnlineCount: 'Pemain Sedang Dalam Talian',
     footerColNavTitle: 'PAUTAN PANTAS & KATALOG',
@@ -13349,9 +13350,9 @@ const I18N = {
     btnOrderNow: '🛒 Pesan Sekarang',
     orderNotifClose: '✕ Tutup Tetingkap',
     orderNotifHistory: '🛒 Buka Sejarah Pesanan',
-    confirmClearCart: 'Pasti ingin mengosongkan troli?',
-    cartClearedToast: 'Troli dikosongkan',
-    cartMaxOneToast: '⚠️ Maksimum 1 pesanan untuk item ini. Sila pilih perkhidmatan lain!',
+    confirmClearCart: 'Adakah anda pasti mahu mengosongkan troli?',
+    cartClearedToast: 'Troli telah dikosongkan',
+    cartMaxOneToast: '⚠️ Maksimum 1 pesanan bagi item ini. Sila pilih perkhidmatan lain!',
     confirmCancelOrder: 'Batalkan pesanan ini? Perkhidmatan akan segera boleh ditempah semula.',
     orderCancelledToast: 'Pesanan berjaya dibatalkan. Perkhidmatan kembali boleh ditempah.',
     confirmDeleteOrderHistory: 'Padamkan rekod pesanan ini daripada senarai anda?',
@@ -13360,8 +13361,8 @@ const I18N = {
     zoomProductPhoto: 'Besarkan foto produk',
     notifRatingSentTitle: 'Penilaian & Ulasan Dihantar!',
     notifRatingSentSub: 'Terima kasih atas penilaian ⭐{stars} bintang anda. Penilaian kedai berjaya dinaikkan!',
-    ratingThankYouToast: '🎉 Terima kasih! Penilaian ⭐{stars} bintang anda berjaya menaikkan rating kedai.',
-    orderStatusRefunded: '↩️ Dikembalikan (Refund)',
+    ratingThankYouToast: '🎉 Terima kasih! Penilaian ⭐{stars} bintang anda berjaya menaikkan penilaian kedai.',
+    orderStatusRefunded: '↩️ Dipulangkan (Refund)',
     jokiAgreementRequired: '⚠️ Sila tandakan dan setujui Peraturan Joki Norxstore untuk meneruskan pesanan',
     jokiRulesTitle: '📋 Peraturan & Terma Joki Norxstore',
     sideJokiTab: 'Servis Joki & Akaun',
@@ -13384,7 +13385,7 @@ const I18N = {
     badgeJokiLabel: '⚔️ JOKI / AKAUN',
     viaUidTag: '⚡ Melalui UID & Server',
     wbTitle: 'Masukkan Maklumat Akaun Top-Up',
-    wbSub: 'Isi UID & Server terus di sini, pilih pakej di bawah, lalu bayar tanpa perlu WhatsApp.',
+    wbSub: 'Isi UID & Server terus di sini, pilih pakej di bawah, kemudian terus bayar tanpa perlu WhatsApp.',
     wbTrust: '⚡ Proses 1-5 Minit · Melalui UID Rasmi',
     wbStatusEmpty: '🎮 Masukkan UID akaun game anda kemudian klik pakej di bawah',
     wbStatusReady: '✅ Akaun sedia: UID {uid} ({server}) — pilih pakej & bayar terus!',
@@ -13417,15 +13418,15 @@ const I18N = {
     invEstimateLabel: 'Anggaran Masuk',
     invExactAmountWarn: 'Pindahkan TEPAT mengikut jumlah harga agar disahkan pantas:',
     invStayPageTitle: 'Sedang Diproses — Jangan Keluar Dulu!',
-    invStayPageDesc: 'Sila kekal di halaman ini dan jangan tutup pelayar sehingga status bertukar Selesai supaya proses top-up tidak gagal.',
+    invStayPageDesc: 'Sila kekal di halaman ini dan jangan tutup pelayar sehingga status bertukar Siap supaya proses top-up tidak gagal.',
     liveBannerPendingTitle: '🟡 Menunggu Pembayaran · Jangan Keluar Dulu',
     liveBannerProcessingTitle: '🔵 Sedang Diproses Admin',
-    liveBannerDoneTitle: '🟢 Top-Up Berjaya Dihantar & Selesai!',
+    liveBannerDoneTitle: '🟢 Top-Up Berjaya Dihantar & Siap!',
     liveBannerStayWarning: 'Pesanan anda sedang diproses! Jangan keluar atau tutup halaman ini dahulu sehingga selesai supaya transaksi tidak gagal.',
     liveBannerTrackBtn: 'Buka Invois & Status Live',
     checkoutPayDirectTitle: 'Bayar Terus melalui {method}',
     checkoutPayExactLabel: 'Jumlah Tepat Perlu Dibayar',
-    checkoutPayNotSet: 'Nombor / Akaun {method} belum ditetapkan Admin. Sila pilih kaedah lain.',
+    checkoutPayNotSet: 'Nombor / Akaun {method} belum ditetapkan Admin. Sila pilih kaedah lain atau hubungi Admin.',
     mapPhotoStepHeader: 'FOTO KEADAAN MAP',
     mapPhotoStepTitle: '📸 Masukkan Foto Keadaan Map',
     mapPhotoStepDesc: 'Muat naik foto keadaan map akaun anda sebelum diarahkan ke WhatsApp, atau pilih hantar foto terus melalui WhatsApp.',
@@ -13846,83 +13847,87 @@ const DESC_EXACT_MAP = {
     SG: "Great value package for payday top-up"
   },
   "Eksploration all map mondstadt": {
-    MY: "100% Eksplorasi seluruh peta Mondstadt",
-    SG: "100% Exploration across Mondstadt map"
+    MY: "Eksplorasi penuh 100% seluruh peta Mondstadt",
+    SG: "100% Full Mondstadt Map Exploration"
   },
   "Eksploration all map liyue": {
-    MY: "100% Eksplorasi seluruh peta Liyue",
-    SG: "100% Exploration across Liyue map"
+    MY: "Eksplorasi penuh 100% seluruh peta Liyue",
+    SG: "100% Full Liyue Map Exploration"
   },
   "Eksploration all map inazuma": {
-    MY: "100% Eksplorasi seluruh peta Inazuma",
-    SG: "100% Exploration across Inazuma map"
+    MY: "Eksplorasi penuh 100% seluruh peta Inazuma",
+    SG: "100% Full Inazuma Map Exploration"
   },
   "Eksploration all map fontaine": {
-    MY: "100% Eksplorasi seluruh peta Fontaine",
-    SG: "100% Exploration across Fontaine map"
+    MY: "Eksplorasi penuh 100% seluruh peta Fontaine",
+    SG: "100% Full Fontaine Map Exploration"
   },
   "Eksploration all map sumeru": {
-    MY: "100% Eksplorasi seluruh peta Sumeru",
-    SG: "100% Exploration across Sumeru map"
+    MY: "Eksplorasi penuh 100% seluruh peta Sumeru",
+    SG: "100% Full Sumeru Map Exploration"
   },
   "Eksploration all map natlan": {
-    MY: "100% Eksplorasi seluruh peta Natlan",
-    SG: "100% Exploration across Natlan map"
+    MY: "Eksplorasi penuh 100% seluruh peta Natlan",
+    SG: "100% Full Natlan Map Exploration"
   },
   "Eksploration all map nodkrai": {
-    MY: "100% Eksplorasi seluruh peta Nodkrai",
-    SG: "100% Exploration across Nodkrai map"
+    MY: "Eksplorasi penuh 100% seluruh peta Nodkrai",
+    SG: "100% Full Nodkrai Map Exploration"
   },
   "Eksploration all map snezhnaya": {
-    MY: "100% Eksplorasi seluruh peta Snezhnaya",
-    SG: "100% Exploration across Snezhnaya map"
+    MY: "Eksplorasi penuh 100% seluruh peta Snezhnaya",
+    SG: "100% Full Snezhnaya Map Exploration"
   },
   "Eksploration all map lahai roy": {
-    MY: "100% Eksplorasi seluruh peta Lahai Roi",
-    SG: "100% Exploration across Lahai Roi map"
+    MY: "Eksplorasi penuh 100% seluruh peta Lahai Roi",
+    SG: "100% Full Lahai Roi Map Exploration"
+  },
+  "Eksploration all map lahai roi": {
+    MY: "Eksplorasi penuh 100% seluruh peta Lahai Roi",
+    SG: "100% Full Lahai Roi Map Exploration"
   },
   "Eksploration all map rinascita": {
-    MY: "100% Eksplorasi seluruh peta Rinascita",
-    SG: "100% Exploration across Rinascita map"
+    MY: "Eksplorasi penuh 100% seluruh peta Rinascita",
+    SG: "100% Full Rinascita Map Exploration"
   },
   "Eksploration all map huanglong": {
-    MY: "100% Eksplorasi seluruh peta Huanglong",
-    SG: "100% Exploration across Huanglong map"
+    MY: "Eksplorasi penuh 100% seluruh peta Huanglong",
+    SG: "100% Full Huanglong Map Exploration"
   },
   "Eksploration all map mengzhou": {
-    MY: "100% Eksplorasi seluruh peta Mengzhou",
-    SG: "100% Exploration across Mengzhou map"
+    MY: "Eksplorasi penuh 100% seluruh peta Mengzhou",
+    SG: "100% Full Mengzhou Map Exploration"
   },
   "All quest archon mondstadt": {
-    MY: "Selesai semua quest Archon Mondstadt",
+    MY: "Semua quest Archon Mondstadt selesai",
     SG: "Complete all Mondstadt Archon Quests"
   },
   "All quest archon liyue": {
-    MY: "Selesai semua quest Archon Liyue",
+    MY: "Semua quest Archon Liyue selesai",
     SG: "Complete all Liyue Archon Quests"
   },
   "All quest archon inazuma": {
-    MY: "Selesai semua quest Archon Inazuma",
+    MY: "Semua quest Archon Inazuma selesai",
     SG: "Complete all Inazuma Archon Quests"
   },
   "All quest archon sumeru": {
-    MY: "Selesai semua quest Archon Sumeru",
+    MY: "Semua quest Archon Sumeru selesai",
     SG: "Complete all Sumeru Archon Quests"
   },
   "All quest archon fontaine": {
-    MY: "Selesai semua quest Archon Fontaine",
+    MY: "Semua quest Archon Fontaine selesai",
     SG: "Complete all Fontaine Archon Quests"
   },
   "All quest archon natlan": {
-    MY: "Selesai semua quest Archon Natlan",
+    MY: "Semua quest Archon Natlan selesai",
     SG: "Complete all Natlan Archon Quests"
   },
   "All quest archon nodkrai": {
-    MY: "Selesai semua quest Archon Nodkrai",
+    MY: "Semua quest Archon Nodkrai selesai",
     SG: "Complete all Nodkrai Archon Quests"
   },
   "All quest archon snezhnaya": {
-    MY: "Selesai semua quest Archon Snezhnaya",
+    MY: "Semua quest Archon Snezhnaya selesai",
     SG: "Complete all Snezhnaya Archon Quests"
   },
   "Hangout/chap": {
@@ -13930,7 +13935,7 @@ const DESC_EXACT_MAP = {
     SG: "Hangout event per chapter"
   },
   "All aranara clear": {
-    MY: "Selesai semua quest hutan Aranara 100%",
+    MY: "Semua quest hutan Aranara siap 100%",
     SG: "Complete all Aranara forest quests 100%"
   },
   "Story quest/chap": {
@@ -13942,7 +13947,7 @@ const DESC_EXACT_MAP = {
     SG: "World quest per chapter"
   },
   "All quest clear yang tersedia tidak termasuk quest archon": {
-    MY: "Selesai semua quest yang tersedia (tidak termasuk quest Archon)",
+    MY: "Siap semua quest dunia yang tersedia (tidak termasuk quest Archon)",
     SG: "Clear all available world quests (excluding Archon quests)"
   },
   "Daily bp, Daily comission, Resin, Ekspedisi": {
@@ -13954,35 +13959,39 @@ const DESC_EXACT_MAP = {
     SG: "Daily BP, Commissions, Resin, Expeditions, Reputation"
   },
   "Daily bp, Daily comission, Resin, Ekspedisi, Reputasi, Weekly boss, Event": {
-    MY: "Daily BP, Misi Harian, Resin, Ekspedisi, Reputasi, Weekly Boss, Event Semasa",
+    MY: "Daily BP, Misi Harian, Resin, Ekspedisi, Reputasi, Bos Mingguan, Event Semasa",
     SG: "Daily BP, Commissions, Resin, Expeditions, Reputation, Weekly Bosses, Active Events"
   },
   "Up level karakter 1-40": {
-    MY: "Naikkan tahap karakter 1-40",
+    MY: "Naikkan tahap watak 1-40",
     SG: "Level up character 1-40"
   },
   "Up level karakter 40-50": {
-    MY: "Naikkan tahap karakter 40-50",
+    MY: "Naikkan tahap watak 40-50",
     SG: "Level up character 40-50"
   },
   "Up level karakter 50-60": {
-    MY: "Naikkan tahap karakter 50-60",
+    MY: "Naikkan tahap watak 50-60",
     SG: "Level up character 50-60"
   },
   "Up level karakter 60-70": {
-    MY: "Naikkan tahap karakter 60-70",
+    MY: "Naikkan tahap watak 60-70",
     SG: "Level up character 60-70"
   },
   "Up level karakter 70-80": {
-    MY: "Naikkan tahap karakter 70-80",
+    MY: "Naikkan tahap watak 70-80",
     SG: "Level up character 70-80"
   },
   "Up level karakter 80-90": {
-    MY: "Naikkan tahap karakter 80-90",
+    MY: "Naikkan tahap watak 80-90",
     SG: "Level up character 80-90"
   },
+  "Farming artifact full stat standar": {
+    MY: "Farming artifak dengan stat penuh standard",
+    SG: "Full-stat standard artifact farming"
+  },
   "Joki culus persatunya": {
-    MY: "Kutipan Oculus setiap satu",
+    MY: "Kutipan Oculus bagi setiap satu",
     SG: "Collect Oculus per piece"
   },
   "Kumpulkan item dari monster persatunya": {
@@ -13990,11 +13999,11 @@ const DESC_EXACT_MAP = {
     SG: "Farming monster drop materials per piece"
   },
   "Kumpulkan material dari monster persatunya": {
-    MY: "Kumpul bahan material setiap satu",
-    SG: "Farming materials & items per piece"
+    MY: "Kumpul bahan material daripada raksasa setiap satu",
+    SG: "Farming monster materials & items per piece"
   },
   "All event harga sesuai kerumitan event": {
-    MY: "Selesai event penuh, harga mengikut kerumitan event",
+    MY: "Siap penuh event, harga mengikut tahap kesukaran event",
     SG: "Limited event clear, price depends on event complexity"
   },
   "Akun admin yang nganggur": {
@@ -14059,11 +14068,11 @@ const DESC_EXACT_MAP = {
   },
   "Daily activity, Waveplate, Daily bp, Nightmare purification, Weekly boss, Fantasies of the Thousand Gatewaypurification": {
     MY: "Aktiviti harian, Waveplate, Daily BP, Pembersihan Nightmare, Bos Mingguan, Fantasies of the Thousand Gateway",
-    SG: "Daily activities, Waveplate, Daily BP, Nightmare purification, Weekly bosses, Fantasies of the Thousand Gateway"
+    SG: "Daily activities, Waveplate, Daily BP, Nightmare Purification, Weekly Bosses, Fantasies of the Thousand Gateway"
   },
   "Daily Activity, Waveplate, Daily Bp, Nightmare Purification, wekkly boss, Fantasies of the Thousand Gateway, Event, Endgame Content(menyesuaikan akun)": {
     MY: "Aktiviti Harian, Waveplate, Daily BP, Pembersihan Nightmare, Bos Mingguan, Fantasies of the Thousand Gateway, Event, Kandungan Endgame (mengikut akaun)",
-    SG: "Daily activities, Waveplate, Daily BP, Nightmare purification, Weekly bosses, Fantasies of the Thousand Gateway, Events, Endgame content (adjusted to account)"
+    SG: "Daily activities, Waveplate, Daily BP, Nightmare Purification, Weekly Bosses, Fantasies of the Thousand Gateway, Events, Endgame content (adjusted to account)"
   },
   "Akun rerol punya admin dan ada 47 IF": {
     MY: "Akaun reroll rasmi admin, dilengkapi 47 Intertwined Fate (IF)",
@@ -14098,11 +14107,11 @@ const DESC_EXACT_MAP = {
     SG: "Official admin-owned reroll account, 100% safe & verified"
   },
   "Akun siap pakai aman & bergaransi": {
-    MY: "Akaun sedia digunakan, 100% selamat & berjaminan rasmi",
+    MY: "Akaun sedia digunakan, 100% selamat & dengan jaminan rasmi",
     SG: "Verified ready-to-play account, 100% safe & under official warranty"
   },
   "Akun siap pakai aman dan bergaransi": {
-    MY: "Akaun sedia digunakan, 100% selamat & berjaminan rasmi",
+    MY: "Akaun sedia digunakan, 100% selamat & dengan jaminan rasmi",
     SG: "Verified ready-to-play account, 100% safe & under official warranty"
   },
   "Top-up via UID & Server resmi 100% legal": {
@@ -14116,6 +14125,15 @@ const DESC_EXACT_MAP = {
 };
 
 const WORD_MAP_MY = [
+  // Multi-word map include/exclude & exploration clauses
+  [/\binclude\s*:/gi, 'Termasuk:'],
+  [/\bbelum termasuk aranara\b/gi, '(tidak termasuk Aranara)'],
+  [/\bbelum termasuk\b/gi, 'tidak termasuk'],
+  [/\btidak termasuk\b/gi, 'tidak termasuk'],
+  [/\btermasuk\b/gi, 'termasuk'],
+  [/\beksploration\s+all\s+map\s+([a-z0-9 ]+?)(?:\s+100%)?(?=\s|$|,|\.)/gi, 'Eksplorasi penuh 100% seluruh peta $1'],
+  [/\ball\s+map\s+([a-z0-9 ]+?)(?:\s+100%)?(?=\s|$|,|\.)/gi, '100% Eksplorasi seluruh peta $1'],
+
   // Multi-word reroll, admin ownership & currencies
   [/\b(?:akun|account)\s+rerol(?:l)?\s+(?:punya|milik)?\s*admin\s*(?:dan|and)?\s*(?:ada|isi|tersedia|berisi)?\s*(\d+)\s*(?:IF|intertwined\s*fate(?:s)?)\b/gi, 'Akaun reroll rasmi admin dilengkapi $1 Intertwined Fate (IF)'],
   [/\b(?:akun|account)\s+rerol(?:l)?\s+(?:punya|milik)\s*admin\b/gi, 'Akaun reroll rasmi admin'],
@@ -14155,14 +14173,14 @@ const WORD_MAP_MY = [
   [/\bbanyak\b/gi, 'banyak'],
 
   // Account status & safety
-  [/\bakun\s+siap\s+pakai\s+aman\s*(?:&|dan|and)\s*bergaransi\b/gi, 'Akaun sedia digunakan, 100% selamat & berjaminan'],
-  [/\bsiap\s+pakai\s+aman\s*(?:&|dan|and)\s*bergaransi\b/gi, 'sedia digunakan, 100% selamat & berjaminan'],
+  [/\bakun\s+siap\s+pakai\s+aman\s*(?:&|dan|and)\s*bergaransi\b/gi, 'Akaun sedia digunakan, 100% selamat & dengan jaminan rasmi'],
+  [/\bsiap\s+pakai\s+aman\s*(?:&|dan|and)\s*bergaransi\b/gi, 'sedia digunakan, 100% selamat & dengan jaminan rasmi'],
   [/\bpolosan\s+fresh\b/gi, 'akaun kosong serba baharu'],
   [/\bpolos(?:an)?\b/gi, 'akaun kosong'],
   [/\btanpa\s+deadlink\b/gi, 'tiada deadlink / 100% bersih'],
   [/\bno\s+deadlink\b/gi, 'tiada deadlink / 100% bersih'],
   [/\bbebas\s+deadlink\b/gi, 'tiada deadlink / 100% bersih'],
-  [/\bpity\s+rate\s+on\b/gi, 'dijamin dapat karakter terhad (pity rate on)'],
+  [/\bpity\s+rate\s+on\b/gi, 'dijamin dapat watak terhad (pity rate on)'],
   [/\bpity\s+rate\s+off\b/gi, '50/50 pity rate off'],
   [/\bpity\s+on\b/gi, 'pity on'],
   [/\bpity\s+off\b/gi, 'pity off'],
@@ -14170,17 +14188,22 @@ const WORD_MAP_MY = [
   [/\bserver\s+amerika\b/gi, 'Server Amerika'],
   [/\bserver\s+eropa\b/gi, 'Server Eropah'],
 
-  // Multi-word level & ascension patterns
-  [/\bup level karakter (\d+)\s*[-–]\s*(\d+)\b/gi, 'Tingkatkan tahap karakter $1-$2'],
-  [/\bup level karakter\b/gi, 'Tingkatkan tahap karakter'],
-  [/\bup level (\d+)\s*[-–]\s*(\d+)\b/gi, 'Tingkatkan level $1-$2'],
+  // Multi-word level, artifacts & ascension patterns
+  [/\bup level karakter (\d+)\s*[-–]\s*(\d+)\b/gi, 'Naikkan tahap watak $1-$2'],
+  [/\bup level karakter\b/gi, 'Naikkan tahap watak'],
+  [/\bup level (\d+)\s*[-–]\s*(\d+)\b/gi, 'Tingkatkan tahap $1-$2'],
   [/\bup level\b/gi, 'Tingkatkan tahap'],
-  [/\bup lvl (\d+)\s*[-–]\s*(\d+)\b/gi, 'Tingkatkan level $1-$2'],
-  [/\bup lvl\b/gi, 'Tingkatkan level'],
-  [/\bnaik level\b/gi, 'Tingkatkan level'],
-  [/\bnaikkan level\b/gi, 'Tingkatkan level'],
-  [/\bkarakter\b/gi, 'karakter'],
-  [/\bchar\b/gi, 'karakter'],
+  [/\bup lvl (\d+)\s*[-–]\s*(\d+)\b/gi, 'Tingkatkan tahap $1-$2'],
+  [/\bup lvl\b/gi, 'Tingkatkan tahap'],
+  [/\bnaik level\b/gi, 'Tingkatkan tahap'],
+  [/\bnaikkan level\b/gi, 'Tingkatkan tahap'],
+  [/\bkarakter\b/gi, 'watak'],
+  [/\bchar\b/gi, 'watak'],
+  [/\bfull\s+stat\s+standar\b/gi, 'stat penuh standard'],
+  [/\bstat\s+standar\s+penuh\b/gi, 'stat penuh standard'],
+  [/\bartifact\b/gi, 'artifak'],
+  [/\bstandar\b/gi, 'standard'],
+  [/\bpenuh\b/gi, 'penuh'],
 
   // Account admin / status patterns
   [/\baccount admin yang nganggur\b/gi, 'Akaun admin yang tidak digunakan'],
@@ -14206,8 +14229,13 @@ const WORD_MAP_MY = [
   [/\bubah password\b/gi, 'tukar kata laluan'],
   [/\btanpa minus\b/gi, 'bersih tiada tolak'],
   [/\bno minus\b/gi, 'bersih tiada tolak'],
-  [/\brawat account\b/gi, 'Rawat akaun'],
-  [/\brawat akun\b/gi, 'Rawat akaun'],
+  [/\brawat account\b/gi, 'Jaga akaun'],
+  [/\brawat akun\b/gi, 'Jaga akaun'],
+  [/\(\s*menyesuaikan\s+akun\s*\)/gi, '(mengikut akaun)'],
+  [/\bmenyesuaikan\b/gi, 'mengikut'],
+  [/\bwekkly\s+boss\b/gi, 'bos mingguan'],
+  [/\bweekly\s+boss\b/gi, 'bos mingguan'],
+  [/\bGatewaypurification\b/gi, 'Gateway'],
   [/\beksploration\b/gi, 'Eksplorasi'],
   [/\beksplorasi\b/gi, 'Eksplorasi'],
 
@@ -14230,9 +14258,9 @@ const WORD_MAP_MY = [
   [/\bharga\b/gi, 'harga'],
   [/\bpersatunya\b/gi, 'setiap satu'],
   [/\bpersatu\b/gi, 'setiap satu'],
-  [/\ball story quest\b/gi, 'semua quest jalan cerita selesai'],
-  [/\ball eksploration quest\b/gi, 'semua quest eksplorasi selesai'],
-  [/\ball companion quest\b/gi, 'semua quest rakan selesai'],
+  [/\ball story quest\b/gi, 'semua quest jalan cerita siap'],
+  [/\ball eksploration quest\b/gi, 'semua quest eksplorasi siap'],
+  [/\ball companion quest\b/gi, 'semua quest rakan siap'],
   [/\bcocok untuk pertama kali\b/gi, 'sesuai untuk kali pertama'],
   [/\bpertama kali\b/gi, 'kali pertama'],
   [/\bcocok untuk\b/gi, 'sesuai untuk'],
@@ -14268,6 +14296,7 @@ const WORD_MAP_MY = [
   [/\bbebas request\b/gi, 'bebas buat permintaan'],
   [/\bbisa\b/gi, 'boleh'],
   [/\bbutuh\b/gi, 'perlu'],
+  [/\bresmi\b/gi, 'rasmi'],
   [/\byang\b/gi, 'yang'],
   [/\bdan\b/gi, 'dan'],
   [/\batau\b/gi, 'atau'],
@@ -14289,6 +14318,15 @@ const WORD_MAP_MY = [
 ];
 
 const WORD_MAP_SG = [
+  // Multi-word map include/exclude & exploration clauses
+  [/\binclude\s*:/gi, 'Includes:'],
+  [/\bbelum termasuk aranara\b/gi, '(excluding Aranara)'],
+  [/\bbelum termasuk\b/gi, 'excluding'],
+  [/\btidak termasuk\b/gi, 'excluding'],
+  [/\btermasuk\b/gi, 'including'],
+  [/\beksploration\s+all\s+map\s+([a-z0-9 ]+?)(?:\s+100%)?(?=\s|$|,|\.)/gi, '100% Full $1 Map Exploration'],
+  [/\ball\s+map\s+([a-z0-9 ]+?)(?:\s+100%)?(?=\s|$|,|\.)/gi, '100% Full $1 Map Exploration'],
+
   // Multi-word reroll, admin ownership & currencies
   [/\b(?:akun|account)\s+rerol(?:l)?\s+(?:punya|milik)?\s*admin\s*(?:dan|and)?\s*(?:ada|isi|tersedia|berisi)?\s*(\d+)\s*(?:IF|intertwined\s*fate(?:s)?)\b/gi, 'Official admin reroll account with $1 Intertwined Fates (IF)'],
   [/\b(?:akun|account)\s+rerol(?:l)?\s+(?:punya|milik)\s*admin\b/gi, 'Official admin-owned reroll account'],
@@ -14343,7 +14381,7 @@ const WORD_MAP_SG = [
   [/\bserver\s+amerika\b/gi, 'America Server'],
   [/\bserver\s+eropa\b/gi, 'Europe Server'],
 
-  // Multi-word level & ascension patterns
+  // Multi-word level, artifacts & ascension patterns
   [/\bup level karakter (\d+)\s*[-–]\s*(\d+)\b/gi, 'Level up character $1-$2'],
   [/\bup level karakter\b/gi, 'Level up character'],
   [/\bup level (\d+)\s*[-–]\s*(\d+)\b/gi, 'Level up $1-$2'],
@@ -14354,6 +14392,11 @@ const WORD_MAP_SG = [
   [/\bnaikkan level\b/gi, 'Level up'],
   [/\bkarakter\b/gi, 'character'],
   [/\bchar\b/gi, 'character'],
+  [/\bfarming\s+artifact\s+harian\b/gi, 'Daily artifact farming'],
+  [/\bfull\s+stat\s+standar\b/gi, 'with full standard stats'],
+  [/\bstat\s+standar\s+penuh\b/gi, 'with full standard stats'],
+  [/\bstandar\b/gi, 'standard'],
+  [/\bpenuh\b/gi, 'full'],
 
   // Account admin / status patterns
   [/\baccount admin yang nganggur\b/gi, 'Unused admin account'],
@@ -14381,6 +14424,10 @@ const WORD_MAP_SG = [
   [/\bno minus\b/gi, 'no minus / clean record'],
   [/\brawat account\b/gi, 'Account maintenance'],
   [/\brawat akun\b/gi, 'Account maintenance'],
+  [/\(\s*menyesuaikan\s+akun\s*\)/gi, '(adjusted to account)'],
+  [/\bmenyesuaikan\b/gi, 'adjusted to'],
+  [/\bwekkly\b/gi, 'weekly'],
+  [/\bGatewaypurification\b/gi, 'Gateway'],
   [/\beksploration\b/gi, 'Exploration'],
   [/\beksplorasi\b/gi, 'Exploration'],
 
@@ -14417,8 +14464,6 @@ const WORD_MAP_SG = [
   [/\ball event harga sesuai kerumitan event\b/gi, 'Limited event clear, price depends on event complexity'],
   [/\bkerumitan\b/gi, 'complexity'],
   [/\bsesuai\b/gi, 'depends on'],
-  [/\btidak termasuk\b/gi, 'excluding'],
-  [/\btermasuk\b/gi, 'including'],
   [/\byang tersedia\b/gi, 'available'],
   [/\btersedia\b/gi, 'available'],
   [/\ball quest clear yang tersedia tidak termasuk quest archon\b/gi, 'Clear all available world quests (excluding Archon quests)'],
@@ -14459,6 +14504,7 @@ const WORD_MAP_SG = [
   [/\bbisa request\b/gi, 'custom request available'],
   [/\bbebas request\b/gi, 'free to request'],
   [/\bbisa\b/gi, 'can'],
+  [/\bresmi\b/gi, 'official'],
   [/\bmisi\b/gi, 'missions'],
   [/\btugas\b/gi, 'tasks'],
   [/\byang\b/gi, 'which is'],
@@ -14589,24 +14635,25 @@ const NAME_EXACT_MAP = {
   "WORLD QUEST/chapter": { MY: "World Quest (Setiap Bab)", SG: "World Quest (Per Chapter)" },
   "ALL QUEST": { MY: "Semua Quest Dunia Selesai", SG: "All World Quests Clear" },
 
-  // Rawat Account / Maintenance
-  "DAILY": { MY: "Rawat Akaun Harian (Misi + Resin)", SG: "Daily Maintenance (Commissions + Resin)" },
-  "WEEKLY": { MY: "Rawat Akaun Mingguan (Harian + Boss)", SG: "Weekly Maintenance (Daily + Bosses)" },
-  "MONTHLY": { MY: "Rawat Akaun Bulanan Pakej Penuh", SG: "Monthly Maintenance Full Pack" },
+  // Jaga Akaun / Maintenance
+  "DAILY": { MY: "Jaga Akaun Harian (Misi + Resin)", SG: "Daily Maintenance (Commissions + Resin)" },
+  "WEEKLY": { MY: "Jaga Akaun Mingguan (Harian + Bos)", SG: "Weekly Maintenance (Daily + Bosses)" },
+  "MONTHLY": { MY: "Jaga Akaun Bulanan Pakej Penuh", SG: "Monthly Maintenance Full Pack" },
 
   // Levels
-  "LVL 1 - 40": { MY: "Naik Level Karakter 1 - 40", SG: "Level Up Character 1 - 40" },
-  "LVL 40 - 50": { MY: "Naik Level Karakter 40 - 50", SG: "Level Up Character 40 - 50" },
-  "LVL 50 - 60": { MY: "Naik Level Karakter 50 - 60", SG: "Level Up Character 50 - 60" },
-  "LVL 60 - 70": { MY: "Naik Level Karakter 60 - 70", SG: "Level Up Character 60 - 70" },
-  "LVL 70 - 80": { MY: "Naik Level Karakter 70 - 80", SG: "Level Up Character 70 - 80" },
-  "LVL 80 - 90": { MY: "Naik Level Karakter 80 - 90", SG: "Level Up Character 80 - 90" },
+  "LVL 1 - 40": { MY: "Naik Tahap Watak 1 - 40", SG: "Level Up Character 1 - 40" },
+  "LVL 40 - 50": { MY: "Naik Tahap Watak 40 - 50", SG: "Level Up Character 40 - 50" },
+  "LVL 50 - 60": { MY: "Naik Tahap Watak 50 - 60", SG: "Level Up Character 50 - 60" },
+  "LVL 60 - 70": { MY: "Naik Tahap Watak 60 - 70", SG: "Level Up Character 60 - 70" },
+  "LVL 70 - 80": { MY: "Naik Tahap Watak 70 - 80", SG: "Level Up Character 70 - 80" },
+  "LVL 80 - 90": { MY: "Naik Tahap Watak 80 - 90", SG: "Level Up Character 80 - 90" },
+  "ARTIFACT": { MY: "Farming Artifak", SG: "Artifact Farming" },
 
   // Farming & Misc
-  "CULUS/PCS": { MY: "Kutipan Oculus / Biji", SG: "Oculus Collection / Pcs" },
-  "MONSTER DROP/PCS": { MY: "Bahan Raksasa / Biji", SG: "Monster Drops Farming / Pcs" },
-  "MATERIAL": { MY: "Kumpul Bahan Material / Pcs", SG: "Material Farming / Pcs" },
-  "EVENT": { MY: "Servis Selesai Event", SG: "Event Completion Service" },
+  "CULUS/PCS": { MY: "Kutipan Oculus (Setiap Satu)", SG: "Oculus Collection / Pcs" },
+  "MONSTER DROP/PCS": { MY: "Bahan Raksasa (Setiap Satu)", SG: "Monster Drops Farming / Pcs" },
+  "MATERIAL": { MY: "Kumpul Bahan Material (Setiap Satu)", SG: "Material Farming / Pcs" },
+  "EVENT": { MY: "Servis Siap Event", SG: "Event Completion Service" },
   "Genshin account": { MY: "Akaun Sah Genshin Impact", SG: "Genshin Impact Verified Account" },
   "Genshin Account": { MY: "Akaun Sah Genshin Impact", SG: "Genshin Impact Verified Account" },
 
@@ -14647,8 +14694,8 @@ const NAME_EXACT_MAP = {
   "Reroll Admin": { MY: "Akaun Reroll Admin", SG: "Admin Reroll Account" },
 
   // NTE Exploration
-  "BRIGDE CROSSINGS": { MY: "Eksplorasi Bridge Crossings", SG: "Bridge Crossings Exploration" },
-  "BRIDGE CROSSINGS": { MY: "Eksplorasi Bridge Crossings", SG: "Bridge Crossings Exploration" }
+  "BRIGDE CROSSINGS": { MY: "Eksplorasi Bridge Crossings 100%", SG: "Bridge Crossings 100% Exploration" },
+  "BRIDGE CROSSINGS": { MY: "Eksplorasi Bridge Crossings 100%", SG: "Bridge Crossings 100% Exploration" }
 };
 
 const NAME_WORD_MAP_MY = [
@@ -14659,8 +14706,10 @@ const NAME_WORD_MAP_MY = [
   [/\breroll\b/gi, 'Reroll'],
   [/\beksplore\s+all\s+map\b/gi, 'Eksplorasi Semua Peta 100%'],
   [/\beksplore\b/gi, 'Eksplorasi'],
-  [/\brawat account\b/gi, 'Rawat Akaun'],
-  [/\brawat akun\b/gi, 'Rawat Akaun'],
+  [/\beksploration\b/gi, 'Eksplorasi'],
+  [/\beksplorasi\b/gi, 'Eksplorasi'],
+  [/\brawat account\b/gi, 'Jaga Akaun'],
+  [/\brawat akun\b/gi, 'Jaga Akaun'],
   [/\bjual beli akun\b/gi, 'Jual Beli Akaun'],
   [/\bjual akun\b/gi, 'Akaun Untuk Dijual'],
   [/\bakun starter\b/gi, 'Akaun Starter'],
@@ -14669,12 +14718,14 @@ const NAME_WORD_MAP_MY = [
   [/\bakun admin yang nganggur\b/gi, 'Akaun Admin Sedia Ada'],
   [/\bakun admin\b/gi, 'Akaun Admin'],
   [/\bakun pribadi\b/gi, 'Akaun Peribadi'],
-  [/\bakun pensiun\b/gi, 'Akaun Pencen'],
+  [/\bakun pensiun\b/gi, 'Akaun Bersara'],
   [/\bakun pensi\b/gi, 'Akaun Pencen'],
-  [/\bpensiun\b/gi, 'Pencen'],
+  [/\bpensiun\b/gi, 'Bersara'],
   [/\bpensi\b/gi, 'Pencen'],
   [/\bakun\b/gi, 'Akaun'],
   [/\baccount\b/gi, 'Akaun'],
+  [/\bkarakter\b/gi, 'Watak'],
+  [/\bartifact\b/gi, 'Artifak'],
   [/\blayanan\b/gi, 'Perkhidmatan'],
   [/\bpersatunya\b/gi, 'setiap satu'],
   [/\bpaket hemat\b/gi, 'Pakej Jimat'],
@@ -14698,6 +14749,7 @@ const NAME_WORD_MAP_SG = [
   [/\breroll\b/gi, 'Reroll'],
   [/\beksplore\s+all\s+map\b/gi, '100% Map Exploration'],
   [/\beksplore\b/gi, 'Exploration'],
+  [/\beksploration\b/gi, 'Exploration'],
   [/\beksplorasi\b/gi, 'Exploration'],
   [/\brawat account\b/gi, 'Account Maintenance'],
   [/\brawat akun\b/gi, 'Account Maintenance'],
@@ -14794,13 +14846,19 @@ function localizeProductBadge(badge, lang = null){
     if(bu === 'TERLARIS') return 'BEST SELLER';
     if(bu === 'HEMAT') return 'SAVER';
     if(bu === 'REKOMENDASI') return 'RECOMMENDED';
-    if(bu === 'BARU') return 'NEW';
+    if(bu === 'BARU' || bu === 'NEW') return 'NEW';
+    if(bu === 'ANOMALI') return 'ANOMALY';
+    if(bu === 'BEST') return 'BEST';
+    if(bu === 'BASIC') return 'BASIC';
   } else if(l === 'MY'){
     if(bu === 'POPULER') return 'POPULAR';
     if(bu === 'TERLARIS') return 'PALING LARIS';
     if(bu === 'HEMAT') return 'JIMAT';
     if(bu === 'REKOMENDASI') return 'SYOR';
-    if(bu === 'BARU') return 'BAHARU';
+    if(bu === 'BARU' || bu === 'NEW') return 'BAHARU';
+    if(bu === 'BEST') return 'TERBAIK';
+    if(bu === 'BASIC') return 'ASAS';
+    if(bu === 'ANOMALI') return 'ANOMALI';
   }
   return badge;
 }
@@ -15358,6 +15416,9 @@ function updateCheckoutTopupStaticLabels(){
 
 function updateLanguageUI(){
   const isTopupSide = (typeof currentStoreSide !== 'undefined' && currentStoreSide === 'topup');
+  try {
+    document.documentElement.lang = (currentSelectedCountry === 'SG') ? 'en' : ((currentSelectedCountry === 'MY') ? 'ms' : 'id');
+  } catch(e){}
   // 1. Search bar
   const searchInput = document.getElementById('searchInput');
   if(searchInput) searchInput.placeholder = isTopupSide ? t('searchPlaceholderTopup') : t('searchPlaceholder');
@@ -15582,7 +15643,7 @@ function updateLanguageUI(){
   const prodPhotoPrev = document.getElementById('prodPhotoPrevBtn');
   if(prodPhotoPrev) prodPhotoPrev.title = (currentSelectedCountry === 'SG') ? 'Previous Photo' : 'Foto Sebelumnya';
   const prodPhotoNext = document.getElementById('prodPhotoNextBtn');
-  if(prodPhotoNext) prodPhotoNext.title = (currentSelectedCountry === 'SG') ? 'Next Photo' : 'Foto Selanjutnya';
+  if(prodPhotoNext) prodPhotoNext.title = (currentSelectedCountry === 'SG') ? 'Next Photo' : ((currentSelectedCountry === 'MY') ? 'Foto Seterusnya' : 'Foto Selanjutnya');
   const prodPhotoClose = document.querySelector('#prodPhotoOverlay .prod-photo-close-btn');
   if(prodPhotoClose) prodPhotoClose.title = t('closeBtn');
 
@@ -15596,7 +15657,7 @@ function updateLanguageUI(){
   const revPhotoPrev = document.getElementById('revPhotoPrevBtn');
   if(revPhotoPrev) revPhotoPrev.title = (currentSelectedCountry === 'SG') ? 'Previous Photo' : 'Foto Sebelumnya';
   const revPhotoNext = document.getElementById('revPhotoNextBtn');
-  if(revPhotoNext) revPhotoNext.title = (currentSelectedCountry === 'SG') ? 'Next Photo' : 'Foto Selanjutnya';
+  if(revPhotoNext) revPhotoNext.title = (currentSelectedCountry === 'SG') ? 'Next Photo' : ((currentSelectedCountry === 'MY') ? 'Foto Seterusnya' : 'Foto Selanjutnya');
   const revPhotoClose = document.querySelector('#reviewPhotoOverlay .prod-photo-close-btn');
   if(revPhotoClose) revPhotoClose.title = t('closeBtn');
 
@@ -15707,12 +15768,59 @@ const DEFAULT_CURRENCY_CONFIG = {
   }
 };
 
-let currencyConfigCache = null;
-let currentSelectedCountry = localStorage.getItem('norxstore_country') || 'ID';
-if(!ALLOWED_COUNTRY_CODES.includes(currentSelectedCountry)){
-  currentSelectedCountry = 'ID';
-  safeSetItem('norxstore_country', 'ID');
+function detectDeviceCountryCode(){
+  try {
+    const tz = (typeof Intl !== 'undefined' && Intl.DateTimeFormat)
+      ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '')
+      : '';
+    if(tz){
+      if(tz === 'Asia/Kuala_Lumpur' || tz === 'Asia/Kuching') return 'MY';
+      if(tz === 'Asia/Singapore') return 'SG';
+      if(tz === 'Asia/Jakarta' || tz === 'Asia/Pontianak' || tz === 'Asia/Makassar' || tz === 'Asia/Jayapura') return 'ID';
+    }
+  } catch(e){}
+
+  try {
+    const langs = [];
+    if(typeof navigator !== 'undefined'){
+      if(Array.isArray(navigator.languages)) langs.push(...navigator.languages);
+      if(navigator.language) langs.push(navigator.language);
+      if(navigator.userLanguage) langs.push(navigator.userLanguage);
+    }
+    for(const raw of langs){
+      const loc = String(raw || '').trim().toLowerCase();
+      if(!loc) continue;
+      if(/(?:^|[-_])my$/.test(loc) || /^ms(?:[-_]|$)/.test(loc)) return 'MY';
+      if(/(?:^|[-_])sg$/.test(loc)) return 'SG';
+      if(/(?:^|[-_])id$/.test(loc) || /^id(?:[-_]|$)/.test(loc)) return 'ID';
+    }
+  } catch(e){}
+
+  return 'ID';
 }
+
+function getInitialCountryCode(){
+  const storedCountry = String(safeGetItem('norxstore_country', '') || '').toUpperCase();
+  const isManual = safeGetItem('norxstore_country_manual', '') === '1';
+
+  if(isManual && ALLOWED_COUNTRY_CODES.includes(storedCountry)){
+    return storedCountry;
+  }
+
+  // Migrasi aman: jika pengguna lama sudah pernah memilih MY atau SG sebelum fitur auto-detect ada
+  if(!isManual && (storedCountry === 'MY' || storedCountry === 'SG')){
+    safeSetItem('norxstore_country_manual', '1');
+    return storedCountry;
+  }
+
+  const detected = detectDeviceCountryCode();
+  const initialCode = ALLOWED_COUNTRY_CODES.includes(detected) ? detected : 'ID';
+  safeSetItem('norxstore_country', initialCode);
+  return initialCode;
+}
+
+let currencyConfigCache = null;
+let currentSelectedCountry = getInitialCountryCode();
 
 function getCurrencyConfig(){
   if(currencyConfigCache) return currencyConfigCache;
@@ -16158,11 +16266,16 @@ function formatPriceWithOriginal(p, countryCode = null){
   return `${res.formatted} (${eqWord}Rp${p.toLocaleString('id-ID')})`;
 }
 
-function selectCountry(countryCode){
+function selectCountry(countryCode, options = {}){
+  const code = String(countryCode || '').toUpperCase();
+  const isAuto = !!(options && options.isAuto);
   const cfg = getCurrencyConfig();
-  if(!cfg.countries || !cfg.countries[countryCode]) return;
-  currentSelectedCountry = countryCode;
-  safeSetItem('norxstore_country', countryCode);
+  if(!cfg.countries || !cfg.countries[code]) return;
+  currentSelectedCountry = code;
+  safeSetItem('norxstore_country', code);
+  if(!isAuto){
+    safeSetItem('norxstore_country_manual', '1');
+  }
   updateNavCountryBtn();
   updateLanguageUI();
   renderProducts();
@@ -16174,13 +16287,32 @@ function selectCountry(countryCode){
   if(typeof renderReviews === 'function') renderReviews();
   if(typeof renderCart === 'function') renderCart();
   if(typeof renderMyOrders === 'function') renderMyOrders();
+  if(typeof renderLiveHomepageOrderBanner === 'function') renderLiveHomepageOrderBanner();
+  if(typeof updateCategoryChipsUI === 'function') updateCategoryChipsUI();
   if(typeof renderCheckoutJokiRulesBoxes === 'function') renderCheckoutJokiRulesBoxes();
   if(typeof renderCountryCurrencyList === 'function') renderCountryCurrencyList();
   if(typeof updateCartCheckoutTopupUI === 'function') updateCartCheckoutTopupUI();
-  closeCountryCurrencyModal('force');
-  const cInfo = cfg.countries[countryCode];
-  const cName = (countryCode === 'SG') ? 'Singapore' : cInfo.name;
-  showToast(`${cInfo.flag} ${t('toastCountryChanged')} ${cName} (${cInfo.currency} - ${cInfo.symbol})`);
+  if(!isAuto){
+    closeCountryCurrencyModal('force');
+    const cInfo = cfg.countries[code];
+    const cName = (code === 'SG') ? 'Singapore' : cInfo.name;
+    showToast(`${cInfo.flag} ${t('toastCountryChanged')} ${cName} (${cInfo.currency} - ${cInfo.symbol})`);
+  }
+}
+
+async function initAutoCountryDetection(){
+  try {
+    if(safeGetItem('norxstore_country_manual', '') === '1') return;
+    if(typeof fetch !== 'function') return;
+    const res = await fetch('/api/detect-country?t=' + Date.now(), { cache: 'no-store' });
+    if(!res.ok) return;
+    const data = await res.json();
+    if(safeGetItem('norxstore_country_manual', '') === '1') return;
+    const detected = data && data.country ? String(data.country).toUpperCase() : '';
+    if(ALLOWED_COUNTRY_CODES.includes(detected) && detected !== currentSelectedCountry){
+      selectCountry(detected, { isAuto: true });
+    }
+  } catch(e){}
 }
 
 function updateNavCountryBtn(){
@@ -16336,7 +16468,8 @@ function renderModalPaymentMethods(preserveMethod = null){
     const info = hasProd ? formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, m.name, selectedProduct) : null;
     const priceHtml = info ? escapeHtml(info.priceText) : '-';
     const subClass = info && info.isFreeFee ? 'pay-fee-sub free' : 'pay-fee-sub';
-    const subText = info ? escapeHtml(info.feeSubText) : 'Proses Instan';
+    const instantTxt = (currentSelectedCountry === 'SG') ? 'Instant Process' : ((currentSelectedCountry === 'MY') ? 'Proses Segera' : 'Proses Instan');
+    const subText = info ? escapeHtml(info.feeSubText) : instantTxt;
     return `
     <div class="pay-option ${isSel ? 'selected' : ''}" data-method="${escapeHtml(m.name)}" onclick="selectPay(this, '${escapeHtml(m.name)}')">
       <div class="pay-left">
@@ -16393,7 +16526,8 @@ function renderCartPaymentMethods(preserveMethod = null){
     const info = hasCart ? formatMethodCheckoutDisplay(totals.total, 0, m.name, null) : null;
     const priceHtml = info ? escapeHtml(info.priceText) : '-';
     const subClass = info && info.isFreeFee ? 'pay-fee-sub free' : 'pay-fee-sub';
-    const subText = info ? escapeHtml(info.feeSubText) : 'Proses Instan';
+    const instantTxt = (currentSelectedCountry === 'SG') ? 'Instant Process' : ((currentSelectedCountry === 'MY') ? 'Proses Segera' : 'Proses Instan');
+    const subText = info ? escapeHtml(info.feeSubText) : instantTxt;
     return `
     <div class="pay-option ${isSel ? 'selected' : ''}" data-method="${escapeHtml(m.name)}" onclick="selectCartPay(this, '${escapeHtml(m.name)}')">
       <div class="pay-left">
@@ -25217,7 +25351,8 @@ function getOrderEstimateTiming(order, nowMs){
 
 function formatWorldDateTime(ts, includeSeconds){
   const d = new Date(ts || Date.now());
-  const locale = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry === 'SG') ? 'en-SG' : 'id-ID';
+  const c = typeof currentSelectedCountry !== 'undefined' ? currentSelectedCountry : 'ID';
+  const locale = c === 'SG' ? 'en-SG' : (c === 'MY' ? 'ms-MY' : 'id-ID');
   try {
     const opts = { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' };
     if(includeSeconds) opts.second = '2-digit';
@@ -25249,14 +25384,18 @@ function formatCountdownDurationBreakdown(absMs, compact){
   const mins = Math.floor((totalSec % 3600) / 60);
   const secs = totalSec % 60;
   const pad = n => String(n).padStart(2, '0');
+  const lang = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry) ? currentSelectedCountry : 'ID';
   const dUnit = (typeof t === 'function' && t('countdownDayUnit')) || 'hari';
   const hUnit = (typeof t === 'function' && t('countdownHourUnit')) || 'jam';
   const mUnit = (typeof t === 'function' && t('countdownMinUnit')) || 'menit';
   const sUnit = (typeof t === 'function' && t('countdownSecUnit')) || 'detik';
   if(compact){
-    if(days > 0) return `${days} ${dUnit} ${pad(hours)}j:${pad(mins)}m`;
-    if(hours > 0) return `${hours} ${hUnit} ${pad(mins)}m:${pad(secs)}d`;
-    return `${mins} ${mUnit} ${pad(secs)}d`;
+    const hChar = lang === 'SG' ? 'h' : 'j';
+    const mChar = 'm';
+    const sChar = (lang === 'SG' || lang === 'MY') ? 's' : 'd';
+    if(days > 0) return `${days} ${dUnit} ${pad(hours)}${hChar}:${pad(mins)}${mChar}`;
+    if(hours > 0) return `${hours} ${hUnit} ${pad(mins)}${mChar}:${pad(secs)}${sChar}`;
+    return `${mins} ${mUnit} ${pad(secs)}${sChar}`;
   }
   if(days > 0){
     return `${days} ${dUnit} · ${pad(hours)} ${hUnit} ${pad(mins)} ${mUnit} ${pad(secs)} ${sUnit}`;
@@ -26676,7 +26815,8 @@ function confirmCartMapStepAndSendWA(){
   }
   if(methodFeeIdr > 0){
     const feeShown = (cCodeCart === 'ID') ? `Rp${methodFeeIdr.toLocaleString('id-ID')}` : formatCountryAmount(extraCartForeign, cCodeCart);
-    text += `Biaya Metode (${selectedCartPayment}): +${feeShown}\n`;
+    const feeLabel = cCodeCart === 'SG' ? 'Payment Fee' : (cCodeCart === 'MY' ? 'Caj Kaedah' : 'Biaya Metode');
+    text += `${feeLabel} (${selectedCartPayment}): +${feeShown}\n`;
   }
   if(cCodeCart && cCodeCart !== 'ID'){
     const cInfo = getCountryConfig(cCodeCart);
@@ -27621,7 +27761,7 @@ function syncCatalogHeaderAndWorkbenchContext(){
     if(!isTopup || isHub){
       linkBtn.textContent = (typeof t === 'function' && t('viewAllLink')) ? t('viewAllLink') : 'LIHAT SEMUA →';
     } else {
-      linkBtn.textContent = lang === 'SG' ? '🎮 ALL GAMES' : '🎮 PILIH GAME';
+      linkBtn.textContent = lang === 'SG' ? '🎮 ALL GAMES' : (lang === 'MY' ? '🎮 SEMUA GAME' : '🎮 PILIH GAME');
     }
   }
 
@@ -27632,7 +27772,7 @@ function syncCatalogHeaderAndWorkbenchContext(){
       const gameLabel = getCategoryName(currentCatFilter, lang);
       wbTitle.textContent = lang === 'SG'
         ? `Enter ${gameLabel} Account Details`
-        : `Masukkan Data Akun ${gameLabel}`;
+        : (lang === 'MY' ? `Masukkan Maklumat Akaun ${gameLabel}` : `Masukkan Data Akun ${gameLabel}`);
     } else {
       wbTitle.textContent = baseWb;
     }
@@ -27676,9 +27816,9 @@ function renderSelectedGameFocusBanner(sideProducts, activeSide){
   }
 
   if(isExplicitAllCatalogView && !query){
-    const backLbl = lang === 'SG' ? '🎮 Game Icons' : '🎮 Icon Game';
+    const backLbl = lang === 'SG' ? '🎮 Game Icons' : (lang === 'MY' ? '🎮 Ikon Game' : '🎮 Icon Game');
     const titleLbl = lang === 'SG' ? 'Showing All Top-Up Packs' : (lang === 'MY' ? 'Memaparkan Semua Pakej Top-Up' : 'Menampilkan Semua Paket Top-Up');
-    const subLbl = lang === 'SG' ? `${sideProducts.length} packs across all games` : `${sideProducts.length} paket dari semua game`;
+    const subLbl = lang === 'SG' ? `${sideProducts.length} packs across all games` : (lang === 'MY' ? `${sideProducts.length} pakej daripada semua game` : `${sideProducts.length} paket dari semua game`);
     banner.style.display = 'flex';
     banner.innerHTML = `
       <div class="game-focus-left">
@@ -27754,24 +27894,26 @@ function renderGameSelectorHub(sideProducts, activeSide, grid){
     const maxDisc = typeof getCategoryMaxDiscount === 'function' ? getCategoryMaxDiscount(cat) : 0;
     const countLabel = isTopup
       ? (lang === 'SG' ? `${items.length} packs` : (lang === 'MY' ? `${items.length} pakej` : `${items.length} paket`))
-      : (lang === 'SG' ? `${items.length} services` : `${items.length} layanan`);
+      : (lang === 'SG' ? `${items.length} services` : (lang === 'MY' ? `${items.length} perkhidmatan` : `${items.length} layanan`));
+    const defaultLockTag = lang === 'SG' ? 'Locked' : 'Terkunci';
     const priceLabel = lockState.locked
-      ? (lockState.shortTag || 'Terkunci')
+      ? (lockState.shortTag || defaultLockTag)
       : (minPrice > 0
-        ? ((lang === 'SG' ? 'From ' : 'Mulai ') + (typeof formatCurrency === 'function' ? formatCurrency(minPrice) : ('Rp' + minPrice.toLocaleString('id-ID'))))
+        ? ((lang === 'SG' ? 'From ' : (lang === 'MY' ? 'Bermula ' : 'Mulai ')) + (typeof formatCurrency === 'function' ? formatCurrency(minPrice) : ('Rp' + minPrice.toLocaleString('id-ID'))))
         : '');
     const metaLine = priceLabel ? `${countLabel} · ${priceLabel}` : countLabel;
+    const defaultUnavailLabel = lang === 'SG' ? '🔒 Unavailable' : '🔒 Belum Tersedia';
     const ctaLabel = isUnavail
-      ? escapeHtml(lockState.btnLabel || '🔒 Belum Tersedia')
+      ? escapeHtml(lockState.btnLabel || defaultUnavailLabel)
       : (isRegionLocked
         ? `🔒 ${escapeHtml(lockState.badge)}`
         : (isTopup
-          ? (lang === 'SG' ? 'Select Top-Up →' : 'Pilih Top-Up →')
+          ? (lang === 'SG' ? 'Select Top-Up →' : (lang === 'MY' ? 'Pilih Tambah Nilai →' : 'Pilih Top-Up →'))
           : (lang === 'SG' ? 'Open Services →' : 'Pilih Game →')));
     const cardStateCls = isUnavail ? 'service-unavailable' : (isRegionLocked ? 'region-locked' : '');
     let hubBadgeHtml = '';
     if(isUnavail){
-      hubBadgeHtml = `<span class="game-hub-region-badge unavailable">${escapeHtml(lockState.hubBadge || '🔒 BELUM TERSEDIA')}</span>`;
+      hubBadgeHtml = `<span class="game-hub-region-badge unavailable">${escapeHtml(lockState.hubBadge || (lang === 'SG' ? '🔒 UNAVAILABLE' : '🔒 BELUM TERSEDIA'))}</span>`;
     } else if(isRegionLocked){
       hubBadgeHtml = `<span class="game-hub-region-badge">${escapeHtml(lockState.hubBadge || '🔒 REGION LOCK')}</span>`;
     } else if(isInfoOnly){
@@ -27795,7 +27937,8 @@ function renderGameSelectorHub(sideProducts, activeSide, grid){
   grid.classList.add('game-hub-grid');
   if(cards.length === 0){
     grid.classList.remove('game-hub-grid');
-    grid.innerHTML = `<div class="search-empty" style="grid-column:1/-1;text-align:center;padding:36px 16px"><span style="font-size:34px;display:block;margin-bottom:8px">🎮</span><p style="font-size:13px;color:#64748b">Belum ada game aktif pada mode ini.</p></div>`;
+    const emptyHubMsg = lang === 'SG' ? 'No active games in this mode yet.' : (lang === 'MY' ? 'Tiada game aktif buat masa ini.' : 'Belum ada game aktif pada mode ini.');
+    grid.innerHTML = `<div class="search-empty" style="grid-column:1/-1;text-align:center;padding:36px 16px"><span style="font-size:34px;display:block;margin-bottom:8px">🎮</span><p style="font-size:13px;color:#64748b">${emptyHubMsg}</p></div>`;
     return;
   }
   grid.innerHTML = cards.join('');
@@ -27815,7 +27958,7 @@ function getCategoryName(cat, lang = null){
     return l === 'SG' ? 'All Services' : (l === 'MY' ? 'Semua Perkhidmatan' : 'Semua Layanan');
   }
   if(cat === 'lainnya'){
-    return l === 'SG' ? 'Game Accounts Store' : (l === 'MY' ? 'Jual Beli Akaun' : 'Jual Beli Akun');
+    return l === 'SG' ? 'Game Accounts Store' : (l === 'MY' ? 'Kedai Akaun Game' : 'Jual Beli Akun');
   }
   const info = CAT_INFO[cat];
   return info ? info.name : cat;
@@ -27873,8 +28016,8 @@ function localizeSubgroupName(sub, lang = null){
     if(subLower.includes('solid disk') || subLower === 'sd') return 'Solid Disk';
     if(subLower.includes('intertwined') || subLower === 'if') return 'Intertwined Fate';
     if(subLower.includes('radiant') || subLower === 'rt') return 'Radiant Tide';
-    if(subLower.includes('level') || subLower.includes('lvl')) return 'Tahap / Level Karakter';
-    if(subLower.includes('rawat')) return 'Rawat Akaun / Harian';
+    if(subLower.includes('level') || subLower.includes('lvl')) return 'Tahap / Level Watak';
+    if(subLower.includes('rawat') || subLower.includes('jaga')) return 'Jaga Akaun / Harian';
     if(subLower.includes('eksplor') || subLower.includes('explore') || subLower.includes('oculus')) return 'Eksplorasi Peta';
     if(subLower.includes('quest') || subLower.includes('misi')) return 'Quest & Misi';
     if(subLower.includes('top-up') || subLower.includes('topup') || subLower.includes('tambah nilai')) return 'Tambah Nilai / Top-Up';
@@ -28321,21 +28464,7 @@ function updateCategoryChipsUI(){
   }
 }
 
-function localizeProductBadge(badge, lang = null){
-  if(!badge) return '';
-  const currentLang = (lang || currentSelectedCountry || 'ID').toUpperCase();
-  const b = String(badge).trim();
-  if(currentLang === 'SG'){
-    if(b === 'POPULER') return 'POPULAR';
-    if(b === 'TERLARIS') return 'BESTSELLER';
-    if(b === 'HEMAT') return 'SAVE';
-  } else if(currentLang === 'MY'){
-    if(b === 'POPULER') return 'POPULAR';
-    if(b === 'TERLARIS') return 'PALING LARIS';
-    if(b === 'HEMAT') return 'JIMAT';
-  }
-  return b;
-}
+// Badge localization handled by unified localizeProductBadge() above
 
 // ==================== BANK DATA PENJUALAN PRODUK & PENGAIT PESANAN ====================
 // Bank data permanen untuk menghitung dan mencatat secara akurat total penjualan per produk.
@@ -28588,11 +28717,13 @@ function getProductSoldCount(p){
 function formatProductSoldText(count){
   const lang = (typeof currentSelectedCountry !== 'undefined') ? currentSelectedCountry : 'ID';
   const c = Math.max(0, Number(count) || 0);
-  const formattedCount = c.toLocaleString('id-ID');
   if(lang === 'SG'){
-    return `${formattedCount} sold`;
+    return `${c.toLocaleString('en-US')} sold`;
   }
-  return `Terjual ${formattedCount}`;
+  if(lang === 'MY'){
+    return `${c.toLocaleString('en-US')} terjual`;
+  }
+  return `Terjual ${c.toLocaleString('id-ID')}`;
 }
 
 // Muat cache bank data lokal
@@ -28645,7 +28776,8 @@ function renderProductCard(p, discount, idx){
   if(isSold){
     busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#6b7280,#374151);left:8px;right:auto">${t('soldBadge')}</span>`;
   } else if(isReserved){
-    busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);left:8px;right:auto">${t('reservedBadge')} · ${getReserveMinutesLeft(p)} ${currentSelectedCountry === 'SG' ? 'mins' : 'mnt'}</span>`;
+    const minUnit = currentSelectedCountry === 'SG' ? 'mins' : (currentSelectedCountry === 'MY' ? 'minit' : 'mnt');
+    busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706);left:8px;right:auto">${t('reservedBadge')} · ${getReserveMinutesLeft(p)} ${minUnit}</span>`;
   } else if(isOrderProcessing){
     const shortEst = (typeof formatOrderShortRemainingLabel === 'function') ? formatOrderShortRemainingLabel(activeOrder) : (activeOrder.estimate || '');
     busyBadge = `<span class="discount-badge" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);left:8px;right:auto" data-live-order-short="${escapeHtml(activeOrder.id)}" data-badge-prefix="${escapeHtml(t('processingBadge'))}">${t('processingBadge')}${shortEst ? ' · ' + shortEst : ''}</span>`;
@@ -28667,7 +28799,7 @@ function renderProductCard(p, discount, idx){
     lockedBtnText = t('processingBtn');
     lockedBtnBg = 'linear-gradient(135deg,#2563eb,#1d4ed8)';
   } else if(isUnavailableLock){
-    lockedBtnText = gameLockState.btnLabel || '🔒 Belum Tersedia';
+    lockedBtnText = gameLockState.btnLabel || (currentSelectedCountry === 'SG' ? '🔒 Unavailable' : '🔒 Belum Tersedia');
     lockedBtnBg = '#64748b';
   } else if(isRegionLocked){
     lockedBtnText = gameLockState.btnLabel;
@@ -30346,8 +30478,23 @@ function renderTopupInvoiceContent(){
   const codeEl = document.getElementById('topupInvCode');
   if(!body || !currentTopupInvoiceOrderId) return;
   const ord = allOrders[currentTopupInvoiceOrderId];
+  const invLang = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry) ? currentSelectedCountry : 'ID';
+  const copyWord = t('invCopyBtn') || 'Salin';
+  const notFoundTxt = invLang === 'SG' ? 'Order not found or has been removed.' : (invLang === 'MY' ? 'Pesanan tidak ditemui atau telah dipadamkan.' : 'Pesanan tidak ditemukan atau sudah dihapus.');
+  const packLabel = invLang === 'SG' ? 'Top-Up Pack' : (invLang === 'MY' ? 'Pakej Top-Up' : 'Paket Top-Up');
+  const saveQrisBtn = invLang === 'SG' ? '⬇️ Save QRIS Photo' : (invLang === 'MY' ? '⬇️ Simpan Foto QRIS' : '⬇️ Simpan Foto QRIS');
+  const zoomQrBtn = invLang === 'SG' ? '🔍 Enlarge QR' : (invLang === 'MY' ? '🔍 Besarkan QR' : '🔍 Perbesar QR');
+  const zoomQrTitle = invLang === 'SG' ? 'Click to enlarge QRIS' : (invLang === 'MY' ? 'Klik untuk besarkan QRIS' : 'Klik untuk perbesar QRIS');
+  const qrisMissingTxt = invLang === 'SG' ? 'QRIS not uploaded by Admin yet' : (invLang === 'MY' ? 'QRIS belum dimuat naik Admin' : 'QRIS belum diunggah Admin');
+  const connectingGwTxt = invLang === 'SG' ? '⏳ Connecting to Automated Payment Gateway...' : (invLang === 'MY' ? '⏳ Menghubungkan ke Gerbang Pembayaran Automatik...' : '⏳ Menghubungkan ke Payment Gateway Otomatis...');
+  const gwSubTxt = invLang === 'SG'
+    ? `Generating instant payment link for Rp${Number(ord.total || 0).toLocaleString('id-ID')}.`
+    : (invLang === 'MY'
+      ? `Menjana pautan bayaran terus dengan jumlah Rp${Number(ord.total || 0).toLocaleString('id-ID')}.`
+      : `Membuat tautan pembayaran langsung dengan nominal Rp${Number(ord.total || 0).toLocaleString('id-ID')}.`);
+
   if(!ord){
-    body.innerHTML = '<p style="font-size:12px;color:#64748b;text-align:center;padding:24px">Pesanan tidak ditemukan atau sudah dihapus.</p>';
+    body.innerHTML = `<p style="font-size:12px;color:#64748b;text-align:center;padding:24px">${notFoundTxt}</p>`;
     return;
   }
 
@@ -30388,8 +30535,8 @@ function renderTopupInvoiceContent(){
   if(ord.gatewayLoading){
     payInstructionHtml = `
       <div class="topup-pay-instruction-card">
-        <div style="font-size:13px;font-weight:800;color:#0284c7;padding:18px 8px">⏳ Menghubungkan ke Payment Gateway Otomatis...</div>
-        <div style="font-size:11px;color:#475569">Membuat tautan pembayaran langsung ke aplikasi dengan nominal Rp${rawTotalInt.toLocaleString('id-ID')}.</div>
+        <div style="font-size:13px;font-weight:800;color:#0284c7;padding:18px 8px">${connectingGwTxt}</div>
+        <div style="font-size:11px;color:#475569">${gwSubTxt}</div>
       </div>
     `;
   } else if(hasGatewayQr || target.type === 'qris'){
@@ -30397,24 +30544,30 @@ function renderTopupInvoiceContent(){
     const isDynamicGwQr = !!hasGatewayQr;
     const safeOrderIdAttr = escapeHtml(ord.id || '');
     const qrisBlock = qrisSrc
-      ? `<div class="topup-qris-frame" style="cursor:zoom-in" onclick="viewOrderInvoiceQris('${safeOrderIdAttr}')" title="Klik untuk perbesar QRIS"><img src="${escapeHtml(qrisSrc)}" alt="QRIS"></div>
+      ? `<div class="topup-qris-frame" style="cursor:zoom-in" onclick="viewOrderInvoiceQris('${safeOrderIdAttr}')" title="${zoomQrTitle}"><img src="${escapeHtml(qrisSrc)}" alt="QRIS"></div>
          <div class="topup-qris-actions">
-           <button type="button" class="topup-qris-action-btn primary" onclick="downloadOrderInvoiceQris('${safeOrderIdAttr}')">⬇️ Simpan Foto QRIS</button>
-           <button type="button" class="topup-qris-action-btn" onclick="viewOrderInvoiceQris('${safeOrderIdAttr}')">🔍 Perbesar QR</button>
+           <button type="button" class="topup-qris-action-btn primary" onclick="downloadOrderInvoiceQris('${safeOrderIdAttr}')">${saveQrisBtn}</button>
+           <button type="button" class="topup-qris-action-btn" onclick="viewOrderInvoiceQris('${safeOrderIdAttr}')">${zoomQrBtn}</button>
          </div>`
-      : `<div class="topup-qris-q-fallback topup-inv-qris-fallback">📱 QRIS<br><span style="font-size:10px;color:#64748b">QRIS belum diunggah Admin</span></div>`;
+      : `<div class="topup-qris-q-fallback topup-inv-qris-fallback">📱 QRIS<br><span style="font-size:10px;color:#64748b">${qrisMissingTxt}</span></div>`;
+    const dynQrTitle = invLang === 'SG'
+      ? `⚡ Automated Dynamic QRIS (${escapeHtml(gatewayProvLabel)})`
+      : (invLang === 'MY' ? `⚡ QRIS Dinamik Automatik (${escapeHtml(gatewayProvLabel)})` : `⚡ QRIS Dinamis Otomatis (${escapeHtml(gatewayProvLabel)})`);
+    const dynQrHint = invLang === 'SG'
+      ? '🔒 Amount is locked in QRIS. Once scanned & paid, settlement is detected automatically!'
+      : (invLang === 'MY' ? '🔒 Jumlah telah dikunci secara automatik dalam QRIS. Status bayaran dikesan automatik selepas imbas & bayar!' : '🔒 Nominal sudah terkunci otomatis di QRIS. Setelah scan &amp; bayar, status lunas terdeteksi otomatis!');
     payInstructionHtml = `
       <div class="topup-pay-instruction-card">
-        <div style="font-size:11.5px;font-weight:800;color:#0c4a6e">${isDynamicGwQr ? `⚡ QRIS Dinamis Otomatis (${escapeHtml(gatewayProvLabel)})` : ((t('invPayToLabel') || 'Pembayaran') + ' · ' + escapeHtml(payMethod))}</div>
+        <div style="font-size:11.5px;font-weight:800;color:#0c4a6e">${isDynamicGwQr ? dynQrTitle : ((t('invPayToLabel') || 'Pembayaran') + ' · ' + escapeHtml(payMethod))}</div>
         <div style="background:#fff;border:1px solid #bae6fd;border-radius:9px;padding:8px 10px;margin:8px 0 4px;text-align:center">
           <div style="font-size:10px;color:#64748b;font-weight:700">${t('invExactAmountWarn') || 'Bayar sesuai total harga:'}</div>
           <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px">
             <span style="font-size:16px;font-weight:800;color:#0284c7">${priceMain}</span>
-            <button type="button" class="topup-copy-btn" onclick="copyTopupInvoiceText('${rawTotalInt}')">📋 Salin</button>
+            <button type="button" class="topup-copy-btn" onclick="copyTopupInvoiceText('${rawTotalInt}')">📋 ${copyWord}</button>
           </div>
         </div>
         ${qrisBlock}
-        <p style="font-size:11px;color:#475569;margin:8px 0 0;line-height:1.45">${isDynamicGwQr ? '🔒 Nominal sudah terkunci otomatis di QRIS. Setelah scan &amp; bayar, status lunas terdeteksi otomatis!' : t('invScanQrisHint')}</p>
+        <p style="font-size:11px;color:#475569;margin:8px 0 0;line-height:1.45">${isDynamicGwQr ? dynQrHint : t('invScanQrisHint')}</p>
       </div>
     `;
   } else if(hasGatewayLink || ord.gatewayOvoPushSent){
@@ -30422,46 +30575,50 @@ function renderTopupInvoiceContent(){
     const gwUrl = ord.gatewayDeeplinkUrl || ord.gatewayCheckoutUrl;
     payInstructionHtml = `
       <div class="topup-pay-instruction-card">
-        <div style="font-size:11.5px;font-weight:800;color:#0c4a6e">${appMeta.icon} Bayar Otomatis · ${escapeHtml(target.label)} (${escapeHtml(gatewayProvLabel)})</div>
+        <div style="font-size:11.5px;font-weight:800;color:#0c4a6e">${appMeta.icon} ${invLang === 'SG' ? 'Auto Pay' : (invLang === 'MY' ? 'Bayar Automatik' : 'Bayar Otomatis')} · ${escapeHtml(target.label)} (${escapeHtml(gatewayProvLabel)})</div>
         <div style="background:#fff;border:1px solid #bae6fd;border-radius:9px;padding:8px 10px;margin:8px 0 4px;text-align:center">
-          <div style="font-size:10px;color:#64748b;font-weight:700">Nominal Terkunci Otomatis:</div>
+          <div style="font-size:10px;color:#64748b;font-weight:700">${invLang === 'SG' ? 'Locked Amount:' : (invLang === 'MY' ? 'Jumlah Dikunci Automatik:' : 'Nominal Terkunci Otomatis:')}</div>
           <div style="font-size:17px;font-weight:800;color:#0284c7;margin-top:2px">${priceMain}</div>
         </div>
         ${ord.gatewayOvoPushSent
           ? `<div class="topup-ewallet-box" style="border-color:#7c3aed;background:#f5f3ff"><div style="font-size:12px;font-weight:800;color:#5b21b6">📲 Cek Notifikasi Aplikasi OVO Anda!</div><div style="font-size:11px;color:#4c1d95;margin-top:4px">Tagihan Rp${rawTotalInt.toLocaleString('id-ID')} sudah dikirim langsung ke aplikasi OVO Anda.</div></div>`
           : `<button type="button" class="topup-app-launch-btn" style="background:${appMeta.gradient}" onclick="launchGatewayPaymentUrl('${escapeHtml(gwUrl)}')">
                <span>${appMeta.icon}</span>
-               <span>Bayar Langsung via ${escapeHtml(appMeta.label)} (Otomatis)</span>
+               <span>${invLang === 'SG' ? `Pay via ${escapeHtml(appMeta.label)} (Auto)` : (invLang === 'MY' ? `Bayar Terus melalui ${escapeHtml(appMeta.label)}` : `Bayar Langsung via ${escapeHtml(appMeta.label)} (Otomatis)`)}</span>
                <span>➔</span>
              </button>`
         }
-        <div style="font-size:11px;color:#0369a1;font-weight:700;margin-top:8px">🔄 Menunggu konfirmasi otomatis dari ${escapeHtml(gatewayProvLabel)}... Status berubah Lunas otomatis setelah PIN berhasil.</div>
+        <div style="font-size:11px;color:#0369a1;font-weight:700;margin-top:8px">🔄 ${invLang === 'SG' ? `Waiting for auto confirmation from ${escapeHtml(gatewayProvLabel)}...` : (invLang === 'MY' ? `Menunggu pengesahan automatik daripada ${escapeHtml(gatewayProvLabel)}...` : `Menunggu konfirmasi otomatis dari ${escapeHtml(gatewayProvLabel)}... Status berubah Lunas otomatis setelah PIN berhasil.`)}</div>
       </div>
     `;
   } else {
     const destNumber = target.number || '';
     const appMeta = getPaymentAppMeta(target);
+    const copyNumBtn = invLang === 'SG' ? '📋 Copy Number' : (invLang === 'MY' ? '📋 Salin Nombor' : '📋 Salin Nomor');
+    const copyAmtBtn = invLang === 'SG' ? '📋 Copy Amount' : (invLang === 'MY' ? '📋 Salin Jumlah' : '📋 Salin Nominal');
+    const openAppLabel = invLang === 'SG' ? `Open ${escapeHtml(appMeta.label)} Now` : (invLang === 'MY' ? `Buka Aplikasi ${escapeHtml(appMeta.label)} Sekarang` : `Buka Aplikasi ${escapeHtml(appMeta.label)} Sekarang`);
+    const quickStepsHtml = invLang === 'SG'
+      ? `<b>Quick Payment Guide:</b><br>1. Tap <b>Open ${escapeHtml(appMeta.label)}</b> above (number is auto-copied).<br>2. Send / Transfer exact total to <b>${escapeHtml(destNumber)}</b>.<br>3. Return here and tap <b>I Have Paid</b>.`
+      : (invLang === 'MY'
+        ? `<b>Cara Bayar Pantas:</b><br>1. Tekan butang <b>Buka Aplikasi ${escapeHtml(appMeta.label)}</b> di atas (nombor disalin automatik).<br>2. Pilih <b>Pindah / Transfer</b> ke <b>${escapeHtml(destNumber)}</b> mengikut jumlah tepat.<br>3. Kembali ke sini lalu tekan <b>Saya Sudah Bayar</b>.`
+        : `<b>Cara Bayar Cepat:</b><br>1. Klik tombol <b>Buka Aplikasi ${escapeHtml(appMeta.label)}</b> di atas (nomor admin otomatis tersalin).<br>2. Pilih <b>Kirim / Transfer</b> ke <b>${escapeHtml(destNumber)}</b> sejumlah tepat <b>Rp${rawTotalInt.toLocaleString('id-ID')}</b>.<br>3. Kembali ke halaman ini lalu klik <b>Saya Sudah Bayar</b>.`);
+    const orScanQrisTxt = invLang === 'SG' ? '📱 Or Scan Store QRIS' : (invLang === 'MY' ? '📱 Atau Imbas QRIS Kedai' : '📱 Atau Scan QRIS Toko');
     const numberBoxHtml = destNumber
       ? `
         <div class="topup-ewallet-box">
           <div style="font-size:10.5px;color:#64748b;font-weight:700">${escapeHtml(target.numberLabel)}</div>
           <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0">
             <span class="topup-ewallet-num">${escapeHtml(destNumber)}</span>
-            <button type="button" class="topup-copy-btn" onclick="copyTopupInvoiceText('${escapeHtml(destNumber)}')">📋 Salin Nomor</button>
+            <button type="button" class="topup-copy-btn" onclick="copyTopupInvoiceText('${escapeHtml(destNumber)}')">${copyNumBtn}</button>
           </div>
           <div style="font-size:11px;color:#334155;font-weight:700">${t('invAccountHolderLabel') || 'Atas Nama'}: ${escapeHtml(target.holder)}</div>
         </div>
         <button type="button" class="topup-app-launch-btn" style="background:${appMeta.gradient}" onclick="launchPaymentAppForOrder('${ord.id}')">
           <span>${appMeta.icon}</span>
-          <span>Buka Aplikasi ${escapeHtml(appMeta.label)} Sekarang</span>
+          <span>${openAppLabel}</span>
           <span>➔</span>
         </button>
-        <div class="topup-ewallet-steps">
-          <b>Cara Bayar Cepat:</b><br>
-          1. Klik tombol <b>Buka Aplikasi ${escapeHtml(appMeta.label)}</b> di atas (nomor admin otomatis tersalin).<br>
-          2. Pilih <b>Kirim / Transfer</b> ke <b>${escapeHtml(destNumber)}</b> sejumlah tepat <b>Rp${rawTotalInt.toLocaleString('id-ID')}</b>.<br>
-          3. Kembali ke halaman ini lalu klik <b>Saya Sudah Bayar</b>.
-        </div>
+        <div class="topup-ewallet-steps">${quickStepsHtml}</div>
       `
       : `
         <div class="topup-ewallet-box" style="border-color:#f59e0b;background:#fffbeb">
@@ -30475,11 +30632,11 @@ function renderTopupInvoiceContent(){
           <div style="font-size:10px;color:#64748b;font-weight:700">${t('invExactAmountWarn') || 'Bayar sesuai total harga:'}</div>
           <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px">
             <span style="font-size:16px;font-weight:800;color:#0284c7">${priceMain}</span>
-            <button type="button" class="topup-copy-btn" onclick="copyTopupInvoiceText('${rawTotalInt}')">📋 Salin Nominal</button>
+            <button type="button" class="topup-copy-btn" onclick="copyTopupInvoiceText('${rawTotalInt}')">${copyAmtBtn}</button>
           </div>
         </div>
         ${numberBoxHtml}
-        ${cfg.qrisImage ? `<details style="margin-top:10px;text-align:center"><summary style="font-size:11.5px;font-weight:800;color:#0284c7;cursor:pointer">📱 Atau Scan QRIS Toko</summary><div class="topup-qris-frame" style="margin-top:8px;cursor:zoom-in" onclick="openImageViewer(getTopupPaymentConfig().qrisImage)"><img src="${escapeHtml(cfg.qrisImage)}" alt="QRIS"></div><div class="topup-qris-actions"><button type="button" class="topup-qris-action-btn primary" onclick="downloadTopupQrisImage()">⬇️ Simpan Foto QRIS</button><button type="button" class="topup-qris-action-btn" onclick="openImageViewer(getTopupPaymentConfig().qrisImage)">🔍 Perbesar QR</button></div></details>` : ''}
+        ${cfg.qrisImage ? `<details style="margin-top:10px;text-align:center"><summary style="font-size:11.5px;font-weight:800;color:#0284c7;cursor:pointer">${orScanQrisTxt}</summary><div class="topup-qris-frame" style="margin-top:8px;cursor:zoom-in" onclick="openImageViewer(getTopupPaymentConfig().qrisImage)"><img src="${escapeHtml(cfg.qrisImage)}" alt="QRIS"></div><div class="topup-qris-actions"><button type="button" class="topup-qris-action-btn primary" onclick="downloadTopupQrisImage()">${saveQrisBtn}</button><button type="button" class="topup-qris-action-btn" onclick="openImageViewer(getTopupPaymentConfig().qrisImage)">${zoomQrBtn}</button></div></details>` : ''}
       </div>
     `;
   }
@@ -30511,7 +30668,7 @@ function renderTopupInvoiceContent(){
 
     <div class="topup-inv-summary-grid">
       <div class="topup-inv-row">
-        <span class="topup-inv-lbl">Paket Top-Up</span>
+        <span class="topup-inv-lbl">${packLabel}</span>
         <span class="topup-inv-val">${escapeHtml(itemsText)}</span>
       </div>
       <div class="topup-inv-row">
@@ -30520,7 +30677,7 @@ function renderTopupInvoiceContent(){
       </div>
       <div class="topup-inv-row">
         <span class="topup-inv-lbl">${t('invEstimateLabel') || 'Estimasi Masuk'}</span>
-        <span class="topup-inv-val" style="color:#0284c7">⚡ ${escapeHtml(cfg.processTime || '1 - 5 Menit')}</span>
+        <span class="topup-inv-val" style="color:#0284c7">⚡ ${escapeHtml(cfg.processTime || (invLang === 'SG' ? '1 - 5 Mins' : (invLang === 'MY' ? '1 - 5 Minit' : '1 - 5 Menit')))}</span>
       </div>
       <div class="topup-inv-row">
         <span class="topup-inv-lbl">${t('cartTotal') || 'Total'}</span>
@@ -32690,6 +32847,7 @@ updateNavCountryBtn();
 updateLanguageUI();
 switchStoreSide(currentStoreSide, true);
 initQuickTopupFromStorage();
+if(typeof initAutoCountryDetection === 'function') initAutoCountryDetection();
 if(typeof syncTopupPaymentConfigFromCloudRest === 'function') syncTopupPaymentConfigFromCloudRest();
 if(typeof syncAdminSettingsFromCloudRest === 'function') syncAdminSettingsFromCloudRest();
 if(typeof syncGameRegionRulesFromCloudRest === 'function') syncGameRegionRulesFromCloudRest();
@@ -32754,7 +32912,7 @@ if(typeof updateAllLiveOrderTimers === 'function'){
     )){
       e.preventDefault();
       if(typeof showToast === 'function'){
-        showToast('🔒 Gambar dilindungi hak cipta Norxstore');
+        showToast(t('imageProtectedToast') || '🔒 Gambar dilindungi hak cipta Norxstore');
       }
       return false;
     }

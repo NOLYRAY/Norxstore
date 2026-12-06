@@ -10,6 +10,7 @@ import paymentConfigHandler from './api/payment-config.js';
 import createPaymentHandler from './api/create-payment.js';
 import paymentStatusHandler from './api/payment-status.js';
 import paymentWebhookHandler from './api/payment-webhook.js';
+import detectCountryHandler from './api/detect-country.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,6 +64,9 @@ app.all('/api/payment-config', (req, res) => paymentConfigHandler(req, res));
 app.all('/api/create-payment', (req, res) => createPaymentHandler(req, res));
 app.all('/api/payment-status', (req, res) => paymentStatusHandler(req, res));
 app.all('/api/payment-webhook', (req, res) => paymentWebhookHandler(req, res));
+
+// Auto country/region detection via GeoIP headers
+app.all('/api/detect-country', (req, res) => detectCountryHandler(req, res));
 
 // WhatsApp Channel Info & Follower Count Resolver
 app.get('/api/whatsapp-channel-info', async (req, res) => {
