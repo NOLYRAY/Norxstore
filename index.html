@@ -9703,9 +9703,9 @@ function getCartBaseTotalsIdr(){
   let discountTotal = 0;
   (Array.isArray(cart) ? cart : []).forEach(item => {
     const prod = (typeof products !== 'undefined' && Array.isArray(products))
-      ? (products.find(p => p.id === item.id) || item)
+      ? (products.find(p => Number(p.id) === Number(item.id)) || item)
       : item;
-    const itemSub = Math.max(0, Number(item.price) || 0);
+    const itemSub = Math.max(0, Number(prod.price) || 0);
     const disc = (typeof getDiscount === 'function') ? getDiscount(prod) : 0;
     const discAmt = disc > 0 ? Math.round(itemSub * disc / 100) : 0;
     subtotal += itemSub;
@@ -9714,7 +9714,41 @@ function getCartBaseTotalsIdr(){
   return { subtotal, discountTotal, total: Math.max(0, subtotal - discountTotal) };
 }
 
-function formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, methodName, prodObj = null){
+function getCartCountryTotals(countryCode = null){
+  const cCode = countryCode || (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry ? currentSelectedCountry : 'ID');
+  let subtotalCountry = 0;
+  let totalCountry = 0;
+  (Array.isArray(cart) ? cart : []).forEach(item => {
+    const prod = (typeof products !== 'undefined' && Array.isArray(products))
+      ? (products.find(p => Number(p.id) === Number(item.id)) || item)
+      : item;
+    const disc = (typeof getDiscount === 'function') ? getDiscount(prod) : 0;
+    const origC = (typeof getCountryOriginalPrice === 'function')
+      ? getCountryOriginalPrice(prod, cCode, false)
+      : (Number(prod.price) || 0);
+    const discC = (disc > 0 && typeof getCountryDiscountedPrice === 'function')
+      ? getCountryDiscountedPrice(prod, cCode, false)
+      : origC;
+    subtotalCountry += origC;
+    totalCountry += discC;
+  });
+  return {
+    subtotal: Math.round(subtotalCountry * 100) / 100,
+    total: Math.round(totalCountry * 100) / 100,
+    discount: Math.max(0, Math.round((subtotalCountry - totalCountry) * 100) / 100)
+  };
+}
+
+function formatCartMethodCheckoutDisplay(methodName){
+  const totals = getCartBaseTotalsIdr();
+  const cCode = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry) ? currentSelectedCountry : 'ID';
+  const cTotals = getCartCountryTotals(cCode);
+  return formatMethodCheckoutDisplay(totals.total, 0, methodName, null, {
+    baseCountryMin: cTotals.total
+  });
+}
+
+function formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, methodName, prodObj = null, extraOpts = null){
   const cCode = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry) ? currentSelectedCountry : 'ID';
   const fee = getMethodFeeConfig(methodName);
   const minBase = Math.max(0, Math.round(Number(baseMinIdr) || 0));
@@ -9735,17 +9769,23 @@ function formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, methodName, prodObj
   } else {
     const country = (typeof getCountryConfig === 'function') ? getCountryConfig(cCode) : { rate: 1 };
     const rate = (country && country.rate > 0) ? country.rate : 1;
-    const baseCMin = (prodObj && typeof getCountryDiscountedPrice === 'function')
-      ? getCountryDiscountedPrice(prodObj, cCode, false)
-      : convertPrice(minBase, cCode, prodObj, false).amount;
+    const hasCustomBaseCountryMin = extraOpts && typeof extraOpts.baseCountryMin === 'number' && !isNaN(extraOpts.baseCountryMin);
+    const baseCMin = hasCustomBaseCountryMin
+      ? extraOpts.baseCountryMin
+      : ((prodObj && typeof getCountryDiscountedPrice === 'function')
+          ? getCountryDiscountedPrice(prodObj, cCode, false)
+          : convertPrice(minBase, cCode, prodObj, false).amount);
     const extraMinIdr = Math.max(0, minAdjIdr - minBase);
     const extraMinForeign = extraMinIdr > 0 ? Math.max(0.01, Math.round((extraMinIdr / rate) * 100) / 100) : 0;
     minCountryAmt = Math.round((baseCMin + extraMinForeign) * 100) / 100;
 
     if(hasRange){
-      const baseCMax = (prodObj && typeof getCountryDiscountedPrice === 'function')
-        ? getCountryDiscountedPrice(prodObj, cCode, true)
-        : convertPrice(maxBase, cCode, prodObj, true).amount;
+      const hasCustomBaseCountryMax = extraOpts && typeof extraOpts.baseCountryMax === 'number' && !isNaN(extraOpts.baseCountryMax);
+      const baseCMax = hasCustomBaseCountryMax
+        ? extraOpts.baseCountryMax
+        : ((prodObj && typeof getCountryDiscountedPrice === 'function')
+            ? getCountryDiscountedPrice(prodObj, cCode, true)
+            : convertPrice(maxBase, cCode, prodObj, true).amount);
       const extraMaxIdr = Math.max(0, maxAdjIdr - maxBase);
       const extraMaxForeign = extraMaxIdr > 0 ? Math.max(0.01, Math.round((extraMaxIdr / rate) * 100) / 100) : 0;
       maxCountryAmt = Math.round((baseCMax + extraMaxForeign) * 100) / 100;
@@ -10054,8 +10094,7 @@ function renderCheckoutPayTargetPreview(mode){
     });
     methodName = (typeof selectedCartPayment !== 'undefined' && selectedCartPayment) ? selectedCartPayment : 'QRIS All Payment';
     if(isTopupMode){
-      const totals = getCartBaseTotalsIdr();
-      const info = formatMethodCheckoutDisplay(totals.total, 0, methodName, null);
+      const info = formatCartMethodCheckoutDisplay(methodName);
       priceText = info.priceText;
     }
   }
@@ -10735,13 +10774,13 @@ let deletedProductIds = (function(){
         }
 
         const localTs = Number(safeGetItem('norxstore_products_updated_at', '0')) || 0;
-        if(Array.isArray(cachedLoaded) && cachedLoaded.length > 0 && (idbTs >= localTs || localTs === 0)){
+        if(Array.isArray(cachedLoaded) && cachedLoaded.length > 0 && (localTs === 0 || idbTs > localTs)){
           const cleaned = cachedLoaded.filter(p => p && p.id && !deletedProductIds.has(Number(p.id)) && (!p.name || !p.name.includes('(Salinan)')));
-          products = mergeProductsData(cleaned);
+          products = mergeProductsData(cleaned, { sourceTs: idbTs });
           if(idbTs > localTs) safeSetItem('norxstore_products_updated_at', String(idbTs));
           changed = true;
         } else if(changed){
-          products = mergeProductsData(products);
+          products = mergeProductsData(products, { sourceTs: localTs });
         }
 
         if(changed){
@@ -10765,7 +10804,63 @@ let deletedProductIds = (function(){
   });
 })();
 
-function mergeProductsData(parsed){
+function repairMismatchedCustomCountryPrices(list){
+  if(!Array.isArray(list) || typeof DEFAULT_PRODUCTS === 'undefined' || !Array.isArray(DEFAULT_PRODUCTS)) return false;
+  if(typeof convertPrice !== 'function' || typeof calculateNewPrice !== 'function') return false;
+  let repairedAny = false;
+  list.forEach(item => {
+    if(!item || typeof item !== 'object') return;
+    const isCustomized = !!(item.isCustom || (item.basePrice && Number(item.basePrice) > 0));
+    if(!isCustomized) return;
+    const dp = DEFAULT_PRODUCTS.find(d => Number(d.id) === Number(item.id));
+    const trueBaseIdr = Number(item.basePrice || item.price || 0);
+    if(!dp || !trueBaseIdr || Number(dp.price) === trueBaseIdr) return;
+    if(!item.countryPrice || !item.countryMarkup) return;
+
+    ['MY', 'SG'].forEach(cCode => {
+      const mPct = item.countryMarkup[cCode];
+      const savedCountryVal = Number(item.countryPrice[cCode]);
+      if(typeof mPct !== 'number' || mPct === 0 || !savedCountryVal || savedCountryVal <= 0) return;
+
+      const dir = mPct >= 0 ? 'up' : 'down';
+      const absPct = Math.abs(mPct);
+      const dpCountryOrig = convertPrice(dp.price, cCode, null, false).amount;
+      const trueCountryOrig = convertPrice(trueBaseIdr, cCode, null, false).amount;
+      const defRound = cCode === 'MY' ? '1' : '0.5';
+      const rounds = cCode === 'MY' ? ['1', '0.5', '0.1', 'none'] : ['0.5', '0.1', 'none'];
+      const tol = cCode === 'MY' ? 1 : 0.5;
+
+      let matchedStaleRound = null;
+      for(const r of rounds){
+        const wrongVal = calculateNewPrice(dpCountryOrig, absPct, dir, r, cCode, 'percent');
+        if(Math.abs(savedCountryVal - wrongVal) <= tol){
+          matchedStaleRound = r;
+          break;
+        }
+      }
+      if(!matchedStaleRound) return;
+
+      const rightDefault = calculateNewPrice(trueCountryOrig, absPct, dir, defRound, cCode, 'percent');
+      const rightExact = calculateNewPrice(trueCountryOrig, absPct, dir, matchedStaleRound, cCode, 'percent');
+      if(Math.abs(savedCountryVal - rightDefault) > tol && Math.abs(savedCountryVal - rightExact) > tol){
+        item.countryPrice[cCode] = rightExact;
+        if(item.maxPrice && item.maxPrice > item.price){
+          const trueMaxIdr = Number(item.baseMaxPrice || item.maxPrice || 0);
+          if(trueMaxIdr > trueBaseIdr){
+            const trueMaxOrig = convertPrice(trueMaxIdr, cCode, null, true).amount;
+            item.countryMaxPrice = item.countryMaxPrice ? { ...item.countryMaxPrice } : {};
+            item.countryMaxPrice[cCode] = calculateNewPrice(trueMaxOrig, absPct, dir, matchedStaleRound, cCode, 'percent');
+          }
+        }
+        repairedAny = true;
+      }
+    });
+  });
+  return repairedAny;
+}
+
+function mergeProductsData(parsed, opts = {}){
+  const options = (opts && typeof opts === 'object') ? opts : {};
   let rawList = [];
   if(Array.isArray(parsed)){
     rawList = parsed.filter(Boolean);
@@ -10774,12 +10869,17 @@ function mergeProductsData(parsed){
   }
   if(rawList.length === 0) rawList = [...DEFAULT_PRODUCTS];
 
-  // Muat saved price adjustments agar perubahan admin tidak pernah tertimpa
+  // Muat saved price adjustments hanya jika belum tertutup pembaruan cloud yang lebih baru
   let savedPriceAdjustments = {};
-  try {
-    const rawAdj = safeGetItem('norxstore_price_adjustments', '');
-    if(rawAdj) savedPriceAdjustments = JSON.parse(rawAdj) || {};
-  } catch(e){}
+  const adjTs = Number(safeGetItem('norxstore_price_adjustments_updated_at', '0')) || 0;
+  const sourceTs = Number(options.sourceTs || 0) || 0;
+  const shouldApplyLocalAdj = !options.fromCloud || (adjTs > 0 && adjTs >= sourceTs);
+  if(shouldApplyLocalAdj){
+    try {
+      const rawAdj = safeGetItem('norxstore_price_adjustments', '');
+      if(rawAdj) savedPriceAdjustments = JSON.parse(rawAdj) || {};
+    } catch(e){}
+  }
 
   const merged = [];
   const seenIds = new Set();
@@ -10809,8 +10909,8 @@ function mergeProductsData(parsed){
     let item = dp ? {...dp, ...p, images: pImgs} : {...p, images: pImgs};
     item.serviceType = (item.serviceType === 'topup') ? 'topup' : 'joki';
 
-    // Terapkan override harga admin jika ada (hanya untuk produk bawaan yang belum dikustomisasi admin secara eksplisit)
-    if(savedPriceAdjustments[pid] && !item.isCustom){
+    // Terapkan override harga admin jika masih relevan (tidak menimpa cloud yang lebih baru)
+    if(shouldApplyLocalAdj && savedPriceAdjustments[pid]){
       const adj = savedPriceAdjustments[pid];
       if(adj.price !== undefined) item.price = Number(adj.price);
       if(adj.maxPrice !== undefined) item.maxPrice = Number(adj.maxPrice);
@@ -10839,6 +10939,7 @@ function mergeProductsData(parsed){
     }
   });
 
+  repairMismatchedCustomCountryPrices(merged);
   return merged;
 }
 
@@ -10864,6 +10965,108 @@ function pushProductsPayloadToCloudRest(cloudPayload){
   } catch(e){
     console.warn('Serialize __config_products__ error:', e);
   }
+}
+
+function syncCartPricesFromProducts(){
+  if(!Array.isArray(cart) || cart.length === 0 || !Array.isArray(products)) return;
+  let updated = false;
+  cart = cart.map(item => {
+    const prod = products.find(p => Number(p.id) === Number(item.id));
+    if(!prod) return item;
+    updated = true;
+    return {
+      ...item,
+      name: prod.name,
+      price: prod.price,
+      maxPrice: prod.maxPrice || 0,
+      priceRaw: prod.priceRaw || '',
+      countryPrice: prod.countryPrice ? { ...prod.countryPrice } : null,
+      countryMaxPrice: prod.countryMaxPrice ? { ...prod.countryMaxPrice } : null,
+      countryMarkup: prod.countryMarkup ? { ...prod.countryMarkup } : null
+    };
+  });
+  if(updated){
+    try { safeSetItem('norxstore_cart', JSON.stringify(cart)); } catch(e){}
+  }
+}
+
+function applyCloudProductsConfig(cloudCfg){
+  if(!cloudCfg || !Array.isArray(cloudCfg.products)) return false;
+  const cloudTs = Number(cloudCfg.updatedAt || 0);
+  const localTs = Number(safeGetItem('norxstore_products_updated_at', '0')) || 0;
+
+  if(localTs > 0 && cloudTs > 0 && cloudTs < localTs - 1500){
+    if(!window._norxAutoRepushedProducts){
+      window._norxAutoRepushedProducts = true;
+      setProducts(products, { updatedAt: localTs });
+    }
+    productsDataReady = true;
+    tryHideSplash();
+    return false;
+  }
+
+  if(Array.isArray(cloudCfg.deletedIds)){
+    cloudCfg.deletedIds.forEach(id => deletedProductIds.add(Number(id)));
+  }
+  if(Array.isArray(cloudCfg.customProducts)){
+    customProductsCache = cloudCfg.customProducts.filter(p => p && p.id && !deletedProductIds.has(Number(p.id)) && (!p.name || !p.name.includes('(Salinan)')));
+  }
+  const nextProducts = mergeProductsData(cloudCfg.products, { fromCloud: true, sourceTs: cloudTs });
+  const effTs = cloudTs || Date.now();
+  setProducts(nextProducts, { skipCloud: true, updatedAt: effTs });
+
+  // Sinkronkan cache penyesuaian harga lokal agar cocok dengan data cloud terbaru
+  const cloudAdjMap = {};
+  nextProducts.forEach(p => {
+    if(p.countryPrice || p.countryMarkup || p.countryMaxPrice){
+      cloudAdjMap[p.id] = {
+        price: p.price,
+        maxPrice: p.maxPrice,
+        priceRaw: p.priceRaw,
+        countryPrice: p.countryPrice,
+        countryMaxPrice: p.countryMaxPrice,
+        countryMarkup: p.countryMarkup
+      };
+    }
+  });
+  safeSetItem('norxstore_price_adjustments', JSON.stringify(cloudAdjMap));
+  safeSetItem('norxstore_price_adjustments_updated_at', String(effTs));
+
+  syncCartPricesFromProducts();
+  productsDataReady = true;
+  renderProducts();
+  if(typeof renderCart === 'function' && cart.length > 0) renderCart();
+  if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+  tryHideSplash();
+  if(isAdminOpen()){
+    renderAdminProductList();
+    if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
+    if(typeof updatePriceAdjustPreview === 'function') updatePriceAdjustPreview();
+    if(typeof refreshSubgroupFormUI === 'function') refreshSubgroupFormUI();
+    const sel = document.getElementById('imgProductSelect');
+    const curVal = sel ? sel.value : '';
+    if(sel){
+      sel.innerHTML = '<option value="">-- Pilih produk --</option>' + products.map(p => `<option value="${p.id}">${p.icon} ${p.name}</option>`).join('');
+      if(curVal && products.some(p => p.id === parseInt(curVal))){
+        sel.value = curVal;
+      }
+    }
+    if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
+  }
+  return true;
+}
+
+function syncProductsFromCloudRest(){
+  try {
+    if(typeof fetch !== 'function') return;
+    fetch(RTDB_CONFIG_PRODUCTS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(val => {
+        if(val && Array.isArray(val.products)){
+          applyCloudProductsConfig(val);
+        }
+      }).catch(()=>{});
+  } catch(e){}
 }
 
 function setProducts(data, opts){
@@ -12028,8 +12231,9 @@ function setPriceAdjustBaseline(mode){
 function getOriginalPriceForCountry(p, cCode, isMax = false){
   if(!p) return 0;
   let origIdr = 0;
-  const dp = (typeof DEFAULT_PRODUCTS !== 'undefined' && Array.isArray(DEFAULT_PRODUCTS))
-    ? DEFAULT_PRODUCTS.find(d => d.id === p.id)
+  const isCustomized = !!(p.isCustom || (p.basePrice && Number(p.basePrice) > 0));
+  const dp = (!isCustomized && typeof DEFAULT_PRODUCTS !== 'undefined' && Array.isArray(DEFAULT_PRODUCTS))
+    ? DEFAULT_PRODUCTS.find(d => Number(d.id) === Number(p.id))
     : null;
   if(dp){
     origIdr = isMax ? (dp.maxPrice || 0) : dp.price;
@@ -12104,7 +12308,52 @@ function getActiveCountrySettings(){
   return list;
 }
 
+function updateCountryMarkupBadges(){
+  const defaultSub = {
+    ID: 'Kurs Acuan Toko',
+    MY: 'Ringgit (RM)',
+    SG: 'Dollar (S$)'
+  };
+  const allProds = Array.isArray(products) ? products : [];
+  ['ID', 'MY', 'SG'].forEach(cCode => {
+    const el = document.getElementById(`badgeCountryMarkup_${cCode}`);
+    if(!el) return;
+    let adjustedCount = 0;
+    const pctSet = new Set();
+    allProds.forEach(p => {
+      if(!p) return;
+      const mVal = p.countryMarkup && typeof p.countryMarkup[cCode] === 'number' ? p.countryMarkup[cCode] : null;
+      const hasOverride = cCode === 'ID'
+        ? (p.basePrice && Number(p.basePrice) > 0 && Number(p.price) !== Number(p.basePrice))
+        : !!(p.countryPrice && p.countryPrice[cCode] !== undefined && Number(p.countryPrice[cCode]) > 0);
+      if((mVal !== null && mVal !== 0) || hasOverride){
+        adjustedCount++;
+        if(mVal !== null && mVal !== 0) pctSet.add(mVal);
+      }
+    });
+    if(adjustedCount > 0){
+      const pcts = Array.from(pctSet);
+      let pctSummary = 'Disesuaikan';
+      if(pcts.length === 1){
+        pctSummary = `${pcts[0] > 0 ? '+' : ''}${pcts[0]}%`;
+      } else if(pcts.length > 1){
+        const minP = Math.min(...pcts);
+        const maxP = Math.max(...pcts);
+        pctSummary = `${minP > 0 ? '+' : ''}${minP}% ~ ${maxP > 0 ? '+' : ''}${maxP}%`;
+      }
+      el.textContent = `✓ Aktif di katalog: ${pctSummary} (${adjustedCount} produk)`;
+      el.style.color = '#15803d';
+      el.style.fontWeight = '700';
+    } else {
+      el.textContent = `${defaultSub[cCode]} • Belum dinaikkan (0%)`;
+      el.style.color = '';
+      el.style.fontWeight = '';
+    }
+  });
+}
+
 function updatePriceAdjustPreview(){
+  updateCountryMarkupBadges();
   const activeCountries = getActiveCountrySettings();
   const targets = getTargetProductsForPriceAdjust();
   const badgeEl = document.getElementById('pricePreviewTargetBadge');
@@ -12214,8 +12463,12 @@ function updatePriceAdjustPreview(){
       }
 
       let activePriceNote = '';
-      if(priceAdjustBaseline === 'original' && currentVal !== baseVal && currentVal !== newVal){
-        activePriceNote = `<div style="font-size:9px;color:#6b21a8;margin-top:2px;display:flex;align-items:center;justify-content:space-between"><span>Harga aktif sekarang: <strong>${currStr}</strong></span><span style="color:#16a34a;font-weight:700">➔ Diperbarui ke ${newStr}</span></div>`;
+      if(priceAdjustBaseline === 'original'){
+        if(currentVal !== baseVal && currentVal !== newVal){
+          activePriceNote = `<div style="font-size:9px;color:#6b21a8;margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:6px"><span>Harga aktif katalog: <strong>${currStr}</strong></span><span style="color:#16a34a;font-weight:700">➔ Diperbarui ke ${newStr}</span></div>`;
+        } else if(currentVal !== baseVal && currentVal === newVal){
+          activePriceNote = `<div style="font-size:9px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:4px;padding:3px 6px;margin-top:3px;line-height:1.35">✓ Katalog saat ini sudah <strong>${currStr}</strong> (Mode Anti-Numpuk). Pilih <b>"Dari Harga Saat Ini"</b> jika ingin naikkan lagi di atas ${currStr}.</div>`;
+        }
       }
 
       return `
@@ -12223,7 +12476,7 @@ function updatePriceAdjustPreview(){
           <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px">
             <span style="font-weight:700;color:#334155">${c.flag} ${c.code} (${signLabel}${c.value}${unitLabel}):</span>
             <div style="display:flex;align-items:center;gap:6px">
-              <span style="color:#94a3b8;text-decoration:line-through;font-size:10px" title="Harga Asli Dasar">${oldStr}</span>
+              <span style="color:#94a3b8;text-decoration:line-through;font-size:10px" title="${priceAdjustBaseline === 'original' ? 'Harga Asli Dasar' : 'Harga Aktif Saat Ini'}">${oldStr}</span>
               <span style="font-weight:800;color:#0f172a">${newStr}</span>
               <span style="font-weight:700;color:${diffColor};font-size:10px">(${diffStr})</span>
             </div>
@@ -12296,10 +12549,19 @@ function applyPriceAdjustmentMultiCountry(){
   safeSetItem('norxstore_price_undo_snapshot', JSON.stringify(snapshot));
 
   // 2. Terapkan harga ke produk
-  const targetIdSet = new Set(targets.map(p => p.id));
+  const targetIdSet = new Set(targets.map(p => Number(p.id)));
+  let changedProductsCount = 0;
+
   products = products.map(p => {
-    if(!targetIdSet.has(p.id)) return p;
+    if(!targetIdSet.has(Number(p.id))) return p;
+    const prevSnapshotJson = JSON.stringify({
+      price: p.price,
+      maxPrice: p.maxPrice || 0,
+      countryPrice: p.countryPrice || null,
+      countryMaxPrice: p.countryMaxPrice || null
+    });
     const cloned = { ...p };
+    const hadRange = !!(cloned.maxPrice && cloned.maxPrice > cloned.price);
 
     // Simpan harga acuan tiap negara terlebih dahulu sebelum modifikasi
     const oldPrices = {};
@@ -12308,7 +12570,7 @@ function applyPriceAdjustmentMultiCountry(){
       let o = getProductBaselinePrice(cloned, c.code, false);
       if(typeof o !== 'number' || isNaN(o)) o = parseFloat(String(o).replace(/[^0-9.]/g, '')) || 0;
       oldPrices[c.code] = o;
-      if(cloned.maxPrice && cloned.maxPrice > cloned.price){
+      if(hadRange){
         let om = getProductBaselinePrice(cloned, c.code, true);
         if(typeof om !== 'number' || isNaN(om)) om = parseFloat(String(om).replace(/[^0-9.]/g, '')) || 0;
         oldMaxPrices[c.code] = om;
@@ -12321,9 +12583,10 @@ function applyPriceAdjustmentMultiCountry(){
       const newVal = calculateNewPrice(oldVal, c.value, c.direction, c.rounding, c.code, c.adjustType);
 
       if(c.code === 'ID'){
-        // Pastikan harga dasar asli tercatat
-        const dp = (typeof DEFAULT_PRODUCTS !== 'undefined' && Array.isArray(DEFAULT_PRODUCTS))
-          ? DEFAULT_PRODUCTS.find(d => d.id === cloned.id)
+        // Pastikan harga dasar asli tercatat tanpa menimpa produk yang sudah dikustomisasi admin
+        const isCustomized = !!(cloned.isCustom || (cloned.basePrice && Number(cloned.basePrice) > 0));
+        const dp = (!isCustomized && typeof DEFAULT_PRODUCTS !== 'undefined' && Array.isArray(DEFAULT_PRODUCTS))
+          ? DEFAULT_PRODUCTS.find(d => Number(d.id) === Number(cloned.id))
           : null;
         if(dp){
           cloned.basePrice = dp.price;
@@ -12335,7 +12598,7 @@ function applyPriceAdjustmentMultiCountry(){
 
         // Indonesia mengupdate harga master base IDR toko
         cloned.price = newVal;
-        if(cloned.maxPrice && cloned.maxPrice > cloned.price && oldMaxPrices['ID']){
+        if(hadRange && oldMaxPrices['ID']){
           cloned.maxPrice = calculateNewPrice(oldMaxPrices['ID'], c.value, c.direction, c.rounding, 'ID', c.adjustType);
           cloned.priceRaw = `${cloned.price} - ${cloned.maxPrice}`;
         } else {
@@ -12361,17 +12624,25 @@ function applyPriceAdjustmentMultiCountry(){
           cloned.countryMarkup[c.code] = 0;
         }
 
-        if(cloned.maxPrice && cloned.maxPrice > cloned.price && oldMaxPrices[c.code]){
+        if(hadRange && oldMaxPrices[c.code]){
           cloned.countryMaxPrice = cloned.countryMaxPrice ? { ...cloned.countryMaxPrice } : {};
           cloned.countryMaxPrice[c.code] = calculateNewPrice(oldMaxPrices[c.code], c.value, c.direction, c.rounding, c.code, c.adjustType);
         }
       }
     });
 
+    const nextSnapshotJson = JSON.stringify({
+      price: cloned.price,
+      maxPrice: cloned.maxPrice || 0,
+      countryPrice: cloned.countryPrice || null,
+      countryMaxPrice: cloned.countryMaxPrice || null
+    });
+    if(nextSnapshotJson !== prevSnapshotJson) changedProductsCount++;
+
     return cloned;
   });
 
-  // 3. Simpan persistensi ke norxstore_price_adjustments agar tidak tertimpa cloud/sync
+  // 3. Simpan persistensi ke norxstore_price_adjustments agar tidak tertimpa cache lama
   let adjMap = {};
   try {
     const rawAdj = safeGetItem('norxstore_price_adjustments', '');
@@ -12379,7 +12650,7 @@ function applyPriceAdjustmentMultiCountry(){
   } catch(e){}
 
   products.forEach(p => {
-    if(p.countryPrice || p.countryMarkup || p.countryMaxPrice || targetIdSet.has(p.id)){
+    if(p.countryPrice || p.countryMarkup || p.countryMaxPrice || targetIdSet.has(Number(p.id))){
       adjMap[p.id] = {
         price: p.price,
         maxPrice: p.maxPrice,
@@ -12390,16 +12661,32 @@ function applyPriceAdjustmentMultiCountry(){
       };
     }
   });
+  const applyTs = Date.now();
   safeSetItem('norxstore_price_adjustments', JSON.stringify(adjMap));
+  safeSetItem('norxstore_price_adjustments_updated_at', String(applyTs));
 
-  // 4. Simpan dan sinkronkan ke Firebase & cache lokal
-  setProducts(products);
+  // 4. Simpan dan sinkronkan ke Firebase & cache lokal + segarkan seluruh tampilan
+  setProducts(products, { updatedAt: applyTs });
+  syncCartPricesFromProducts();
   if(window.fbAvailable && fbDB && fbDB.ref){
     fbDB.ref('norxstore/priceAdjustments').set(adjMap).catch(e=>{});
   }
   renderProducts();
-  if(isAdminOpen()) renderAdminProductList();
+  if(isAdminOpen()){
+    renderAdminProductList();
+    if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
+  }
   if(cart.length > 0) renderCart();
+  if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+  if(typeof renderModalPaymentMethods === 'function'){
+    const modalOv = document.getElementById('modalOverlay');
+    if(modalOv && modalOv.classList.contains('open') && selectedProduct){
+      const updatedSel = products.find(pr => Number(pr.id) === Number(selectedProduct.id));
+      if(updatedSel) selectedProduct = updatedSel;
+      renderModalPaymentMethods(selectedPayment);
+    }
+  }
+  if(typeof renderMyOrders === 'function') renderMyOrders();
 
   updatePriceUndoButtonState();
   updatePriceAdjustPreview();
@@ -12409,13 +12696,25 @@ function applyPriceAdjustmentMultiCountry(){
     const unit = c.adjustType === 'percent' ? '%' : ' ' + c.symbol;
     return `${c.flag} ${c.code} ${c.direction === 'up' ? '+' : '-'}${c.value}${unit}`;
   }).join(' | ');
+
+  if(changedProductsCount === 0 && priceAdjustBaseline === 'original'){
+    const infoMsg = `ℹ️ Harga ${targets.length} produk sudah berada di (${summaryShort}) dalam Mode Anti-Numpuk. Pilih "📈 Dari Harga Saat Ini" jika ingin menaikkan lagi di atas harga sekarang.`;
+    if(statusEl){
+      statusEl.textContent = infoMsg;
+      statusEl.classList.add('show');
+      setTimeout(() => statusEl.classList.remove('show'), 5000);
+    }
+    showToast(infoMsg);
+    return;
+  }
+
   if(statusEl){
-    statusEl.textContent = `✅ Berhasil menerapkan penyesuaian harga ke ${targets.length} produk (${summaryShort})!`;
+    statusEl.textContent = `✅ Berhasil menerapkan penyesuaian harga ke ${changedProductsCount} produk (${summaryShort})!`;
     statusEl.classList.add('show');
     setTimeout(() => statusEl.classList.remove('show'), 3500);
   }
 
-  showToast(`✅ Berhasil! Penyesuaian harga ${summaryShort} telah diterapkan.`);
+  showToast(`✅ Berhasil! ${changedProductsCount} produk diperbarui (${summaryShort}).`);
 }
 
 // Alias untuk kompatibilitas
@@ -12444,7 +12743,7 @@ function resetPricesToOriginalState(){
   };
   safeSetItem('norxstore_price_undo_snapshot', JSON.stringify(priceAdjustUndoSnapshot));
 
-  const targetIdSet = new Set(targets.map(p => p.id));
+  const targetIdSet = new Set(targets.map(p => Number(p.id)));
   const cCodes = activeCountries.length > 0 ? activeCountries.map(c => c.code) : ['ID', 'MY', 'SG'];
 
   let adjMap = {};
@@ -12461,19 +12760,20 @@ function resetPricesToOriginalState(){
   }
 
   products = products.map(p => {
-    if(!targetIdSet.has(p.id)) return p;
+    if(!targetIdSet.has(Number(p.id))) return p;
     const cloned = { ...p };
 
-    // Reset Indonesia jika termasuk dalam cCodes
+    // Reset Indonesia jika termasuk dalam cCodes (jangan timpa produk yang sudah dikustomisasi admin)
     if(cCodes.includes('ID')){
-      if(defaultPriceMap[cloned.id]){
+      const isCustomized = !!(cloned.isCustom || (cloned.basePrice && Number(cloned.basePrice) > 0));
+      if(!isCustomized && defaultPriceMap[cloned.id]){
         cloned.price = defaultPriceMap[cloned.id].price;
         cloned.maxPrice = defaultPriceMap[cloned.id].maxPrice;
         cloned.priceRaw = defaultPriceMap[cloned.id].priceRaw;
       } else if(cloned.basePrice){
         cloned.price = cloned.basePrice;
         if(cloned.baseMaxPrice) cloned.maxPrice = cloned.baseMaxPrice;
-        cloned.priceRaw = `${cloned.price}`;
+        cloned.priceRaw = (cloned.maxPrice && cloned.maxPrice > cloned.price) ? `${cloned.price} - ${cloned.maxPrice}` : `${cloned.price}`;
       }
       if(cloned.countryPrice) {
         cloned.countryPrice = { ...cloned.countryPrice };
@@ -12529,8 +12829,11 @@ function resetPricesToOriginalState(){
     return cloned;
   });
 
+  const resetTs = Date.now();
   safeSetItem('norxstore_price_adjustments', JSON.stringify(adjMap));
-  setProducts(products);
+  safeSetItem('norxstore_price_adjustments_updated_at', String(resetTs));
+  setProducts(products, { updatedAt: resetTs });
+  syncCartPricesFromProducts();
   if(window.fbAvailable && fbDB && fbDB.ref){
     fbDB.ref('norxstore/priceAdjustments').set(adjMap).catch(e=>{});
   }
@@ -12544,7 +12847,7 @@ function resetPricesToOriginalState(){
         inp.style.borderColor = '#ddd6fe';
         inp.style.background = '#fff';
       }
-      const pContainer = document.getElementById(`pctPills_${code}`);
+      const pContainer = document.getElementById(`pills_${code}`);
       if(pContainer){
         pContainer.querySelectorAll('.price-pct-pill').forEach(btn => btn.classList.remove('active'));
       }
@@ -12552,8 +12855,21 @@ function resetPricesToOriginalState(){
   });
 
   renderProducts();
-  if(isAdminOpen()) renderAdminProductList();
+  if(isAdminOpen()){
+    renderAdminProductList();
+    if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
+  }
   if(cart.length > 0) renderCart();
+  if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+  if(typeof renderModalPaymentMethods === 'function'){
+    const modalOv = document.getElementById('modalOverlay');
+    if(modalOv && modalOv.classList.contains('open') && selectedProduct){
+      const updatedSel = products.find(pr => Number(pr.id) === Number(selectedProduct.id));
+      if(updatedSel) selectedProduct = updatedSel;
+      renderModalPaymentMethods(selectedPayment);
+    }
+  }
+  if(typeof renderMyOrders === 'function') renderMyOrders();
 
   updatePriceUndoButtonState();
   updatePriceAdjustPreview();
@@ -12599,14 +12915,30 @@ function undoPriceAdjustment(){
       };
     }
   });
+  const undoTs = Date.now();
   safeSetItem('norxstore_price_adjustments', JSON.stringify(adjMap));
-  setProducts(products);
+  safeSetItem('norxstore_price_adjustments_updated_at', String(undoTs));
+  setProducts(products, { updatedAt: undoTs });
+  syncCartPricesFromProducts();
   if(window.fbAvailable && fbDB && fbDB.ref){
     fbDB.ref('norxstore/priceAdjustments').set(adjMap).catch(e=>{});
   }
   renderProducts();
-  if(isAdminOpen()) renderAdminProductList();
+  if(isAdminOpen()){
+    renderAdminProductList();
+    if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
+  }
   if(cart.length > 0) renderCart();
+  if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+  if(typeof renderModalPaymentMethods === 'function'){
+    const modalOv = document.getElementById('modalOverlay');
+    if(modalOv && modalOv.classList.contains('open') && selectedProduct){
+      const updatedSel = products.find(pr => Number(pr.id) === Number(selectedProduct.id));
+      if(updatedSel) selectedProduct = updatedSel;
+      renderModalPaymentMethods(selectedPayment);
+    }
+  }
+  if(typeof renderMyOrders === 'function') renderMyOrders();
 
   priceAdjustUndoSnapshot = null;
   try { localStorage.removeItem('norxstore_price_undo_snapshot'); } catch(e){}
@@ -12640,6 +12972,7 @@ function resetPricesToMasterDefault(){
 
   try {
     localStorage.removeItem('norxstore_price_adjustments');
+    safeSetItem('norxstore_price_adjustments_updated_at', String(Date.now()));
     if(window.fbAvailable && fbDB && fbDB.ref) fbDB.ref('norxstore/priceAdjustments').remove().catch(e=>{});
   } catch(e){}
 
@@ -12672,16 +13005,22 @@ function resetPricesToMasterDefault(){
       inp.style.borderColor = '#ddd6fe';
       inp.style.background = '#fff';
     }
-    const pContainer = document.getElementById(`pctPills_${code}`);
+    const pContainer = document.getElementById(`pills_${code}`);
     if(pContainer){
       pContainer.querySelectorAll('.price-pct-pill').forEach(btn => btn.classList.remove('active'));
     }
   });
 
   setProducts(products);
+  syncCartPricesFromProducts();
   renderProducts();
-  if(isAdminOpen()) renderAdminProductList();
+  if(isAdminOpen()){
+    renderAdminProductList();
+    if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
+  }
   if(cart.length > 0) renderCart();
+  if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+  if(typeof renderMyOrders === 'function') renderMyOrders();
 
   updatePriceUndoButtonState();
   updatePriceAdjustPreview();
@@ -15919,6 +16258,15 @@ function applyAdminConfigSettings(data, cloudTs = 0){
     currencyConfigCache = data.currency;
     safeSetItem('norxstore_currency_config', JSON.stringify(data.currency));
     if(typeof updateNavCountryBtn === 'function') updateNavCountryBtn();
+    if(typeof renderProducts === 'function') renderProducts();
+    if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
+    if(typeof renderModalPaymentMethods === 'function' && typeof selectedProduct !== 'undefined' && selectedProduct) renderModalPaymentMethods(selectedPayment);
+    if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+    if(typeof isAdminOpen === 'function' && isAdminOpen()){
+      if(typeof onAdminCountrySelectChange === 'function') onAdminCountrySelectChange();
+      if(typeof updatePriceAdjustPreview === 'function') updatePriceAdjustPreview();
+      if(typeof updateCountryMarkupBadges === 'function') updateCountryMarkupBadges();
+    }
   }
   if(data.social && typeof data.social === 'object'){
     const normalizedSocial = (typeof normalizeSocialConfigObject === 'function')
@@ -16445,8 +16793,7 @@ function syncModalHeaderPriceForMethod(methodName){
 function syncCartStepTotalForMethod(methodName){
   const stepTotalEl = document.getElementById('cartTotalStep');
   if(!stepTotalEl) return;
-  const totals = getCartBaseTotalsIdr();
-  const info = formatMethodCheckoutDisplay(totals.total, 0, methodName || selectedCartPayment, null);
+  const info = formatCartMethodCheckoutDisplay(methodName || selectedCartPayment);
   stepTotalEl.textContent = info.priceText;
 }
 
@@ -16523,7 +16870,7 @@ function renderCartPaymentMethods(preserveMethod = null){
 
   grid.innerHTML = methods.map((m, idx) => {
     const isSel = activeMethod ? (m.name === activeMethod) : (idx === 0);
-    const info = hasCart ? formatMethodCheckoutDisplay(totals.total, 0, m.name, null) : null;
+    const info = hasCart ? formatCartMethodCheckoutDisplay(m.name) : null;
     const priceHtml = info ? escapeHtml(info.priceText) : '-';
     const subClass = info && info.isFreeFee ? 'pay-fee-sub free' : 'pay-fee-sub';
     const instantTxt = (currentSelectedCountry === 'SG') ? 'Instant Process' : ((currentSelectedCountry === 'MY') ? 'Proses Segera' : 'Proses Instan');
@@ -19903,48 +20250,7 @@ setTimeout(hideSplash, 350);
 // Sumber data produk terkini & sinkron (termasuk produk kustom admin) adalah norxstore/orders/__config_products__.
 fbDB.ref('norxstore/orders/__config_products__').on('value', snap=>{
   try {
-    const cloudCfg = snap.val();
-    if(cloudCfg && Array.isArray(cloudCfg.products)){
-      const cloudTs = Number(cloudCfg.updatedAt || 0);
-      const localTs = Number(safeGetItem('norxstore_products_updated_at', '0')) || 0;
-
-      // Jangan biarkan snapshot cloud yang lebih lama menimpa perubahan lokal terbaru!
-      if(localTs > 0 && cloudTs < localTs - 1500){
-        if(!window._norxAutoRepushedProducts){
-          window._norxAutoRepushedProducts = true;
-          setProducts(products, { updatedAt: localTs });
-        }
-        productsDataReady = true;
-        tryHideSplash();
-        return;
-      }
-
-      if(Array.isArray(cloudCfg.deletedIds)){
-        cloudCfg.deletedIds.forEach(id => deletedProductIds.add(Number(id)));
-      }
-      if(Array.isArray(cloudCfg.customProducts)){
-        customProductsCache = cloudCfg.customProducts.filter(p => p && p.id && !deletedProductIds.has(Number(p.id)) && (!p.name || !p.name.includes('(Salinan)')));
-      }
-      const nextProducts = mergeProductsData(cloudCfg.products);
-      setProducts(nextProducts, { skipCloud: true, updatedAt: cloudTs || Date.now() });
-      productsDataReady = true;
-      renderProducts();
-      tryHideSplash();
-      if(isAdminOpen()){
-        renderAdminProductList();
-        if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
-        if(typeof refreshSubgroupFormUI === 'function') refreshSubgroupFormUI();
-        const sel = document.getElementById('imgProductSelect');
-        const curVal = sel ? sel.value : '';
-        if(sel){
-          sel.innerHTML = '<option value="">-- Pilih produk --</option>' + products.map(p => `<option value="${p.id}">${p.icon} ${p.name}</option>`).join('');
-          if(curVal && products.some(p => p.id === parseInt(curVal))){
-            sel.value = curVal;
-          }
-        }
-        if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
-      }
-    }
+    applyCloudProductsConfig(snap.val());
   } catch(e){ console.warn('__config_products__ sync notice:', e); }
 });
 fbDB.ref('norxstore/carousel').on('value', snap=>{
@@ -26651,14 +26957,15 @@ function checkoutCart(){
     }
   }
 
-  const subtotal = cart.reduce((sum,item)=>sum+(item.price*1),0);
+  let subtotal = 0;
   let totalDiscountAmount = 0;
   let countrySubtotal = 0;
   let countryTotal = 0;
   const itemsText = cart.map(item=>{
-    const prod = products.find(p => p.id === item.id) || item;
+    const prod = products.find(p => Number(p.id) === Number(item.id)) || item;
     const itemDisc = getDiscount(prod);
-    const itemSub = item.price * 1;
+    const itemSub = Math.max(0, Number(prod.price) || 0);
+    subtotal += itemSub;
     const itemDiscAmount = itemDisc > 0 ? Math.round(itemSub * itemDisc / 100) : 0;
     totalDiscountAmount += itemDiscAmount;
     const hasDisc = itemDisc > 0;
@@ -26666,25 +26973,21 @@ function checkoutCart(){
     const discCountry = getCountryDiscountedPrice(prod, currentSelectedCountry, false);
     countrySubtotal += origCountry;
     countryTotal += (hasDisc ? discCountry : origCountry);
-    const locItemName = getProductName(item);
+    const locItemName = getProductName(prod);
     const priceDisplay = formatProductPrice(prod, hasDisc);
     return `• ${locItemName} = ${priceDisplay}${hasDisc ? ` (${t('cartDiscount')} ${itemDisc}%)` : ''}`;
   }).join('\n');
   const baseTotal = Math.max(0, subtotal - totalDiscountAmount);
-  const methodDisplay = formatMethodCheckoutDisplay(baseTotal, 0, selectedCartPayment, null);
+  const methodDisplay = formatCartMethodCheckoutDisplay(selectedCartPayment);
   const total = methodDisplay.minAdjIdr;
   const methodFeeIdr = Math.max(0, total - baseTotal);
   const countryDiscAmount = Math.max(0, countrySubtotal - countryTotal);
   const cCodeCart = currentSelectedCountry || 'ID';
-  const cCountryCart = (typeof getCountryConfig === 'function') ? getCountryConfig(cCodeCart) : { rate: 1 };
-  const extraCartForeign = (cCodeCart !== 'ID' && methodFeeIdr > 0 && cCountryCart && cCountryCart.rate > 0)
-    ? Math.max(0.01, Math.round((methodFeeIdr / cCountryCart.rate) * 100) / 100)
-    : methodFeeIdr;
-  const adjustedCountryTotal = (cCodeCart === 'ID') ? total : Math.round((countryTotal + extraCartForeign) * 100) / 100;
+  const adjustedCountryTotal = (cCodeCart === 'ID') ? total : methodDisplay.minCountryAmt;
 
   const mappedItems = cart.map(item => {
-    const pr = products.find(p => p.id === item.id) || item;
-    return {id: item.id, name: getProductName(item), qty:item.qty, price:item.price, cat: item.cat, serviceType: getProductSideMode(pr)};
+    const pr = products.find(p => Number(p.id) === Number(item.id)) || item;
+    return {id: item.id, name: getProductName(pr), qty:item.qty, price: Math.max(0, Number(pr.price) || 0), cat: item.cat, serviceType: getProductSideMode(pr)};
   });
 
   if(isPureTopup){
@@ -26769,14 +27072,15 @@ function confirmCartMapStepAndSendWA(){
     topupServer = srvEl ? srvEl.value : 'Asia';
   }
 
-  const subtotal = cart.reduce((sum,item)=>sum+(item.price*1),0);
+  let subtotal = 0;
   let totalDiscountAmount = 0;
   let countrySubtotal = 0;
   let countryTotal = 0;
   const itemsText = cart.map(item=>{
-    const prod = products.find(p => p.id === item.id) || item;
+    const prod = products.find(p => Number(p.id) === Number(item.id)) || item;
     const itemDisc = getDiscount(prod);
-    const itemSub = item.price * 1;
+    const itemSub = Math.max(0, Number(prod.price) || 0);
+    subtotal += itemSub;
     const itemDiscAmount = itemDisc > 0 ? Math.round(itemSub * itemDisc / 100) : 0;
     totalDiscountAmount += itemDiscAmount;
     const hasDisc = itemDisc > 0;
@@ -26784,25 +27088,21 @@ function confirmCartMapStepAndSendWA(){
     const discCountry = getCountryDiscountedPrice(prod, currentSelectedCountry, false);
     countrySubtotal += origCountry;
     countryTotal += (hasDisc ? discCountry : origCountry);
-    const locItemName = getProductName(item);
+    const locItemName = getProductName(prod);
     const priceDisplay = formatProductPrice(prod, hasDisc);
     return `• ${locItemName} = ${priceDisplay}${hasDisc ? ` (${t('cartDiscount')} ${itemDisc}%)` : ''}`;
   }).join('\n');
   const baseTotal = Math.max(0, subtotal - totalDiscountAmount);
-  const methodDisplay = formatMethodCheckoutDisplay(baseTotal, 0, selectedCartPayment, null);
+  const methodDisplay = formatCartMethodCheckoutDisplay(selectedCartPayment);
   const total = methodDisplay.minAdjIdr;
   const methodFeeIdr = Math.max(0, total - baseTotal);
   const countryDiscAmount = Math.max(0, countrySubtotal - countryTotal);
   const cCodeCart = currentSelectedCountry || 'ID';
-  const cCountryCart = (typeof getCountryConfig === 'function') ? getCountryConfig(cCodeCart) : { rate: 1 };
-  const extraCartForeign = (cCodeCart !== 'ID' && methodFeeIdr > 0 && cCountryCart && cCountryCart.rate > 0)
-    ? Math.max(0.01, Math.round((methodFeeIdr / cCountryCart.rate) * 100) / 100)
-    : methodFeeIdr;
-  const adjustedCountryTotal = (cCodeCart === 'ID') ? total : Math.round((countryTotal + extraCartForeign) * 100) / 100;
+  const adjustedCountryTotal = (cCodeCart === 'ID') ? total : methodDisplay.minCountryAmt;
 
   const mappedItems = cart.map(item => {
-    const pr = products.find(p => p.id === item.id) || item;
-    return {id: item.id, name: getProductName(item), qty:item.qty, price:item.price, cat: item.cat, serviceType: getProductSideMode(pr)};
+    const pr = products.find(p => Number(p.id) === Number(item.id)) || item;
+    return {id: item.id, name: getProductName(pr), qty:item.qty, price: Math.max(0, Number(pr.price) || 0), cat: item.cat, serviceType: getProductSideMode(pr)};
   });
 
   let text = `${t('waGreeting')}:\n\n${itemsText}\n\n`;
@@ -27126,7 +27426,7 @@ function onImageProductChange(){
   }
   const prod = products.find(p => p.id === id);
   if(banner && prod){
-    banner.textContent = `🎯 Produk Terpilih: ${prod.icon || '🛍️'} ${prod.name} (${formatPrice(prod.price)})`;
+    banner.textContent = `🎯 Produk Terpilih: ${prod.icon || '🛍️'} ${prod.name} (${formatProductPrice(prod, false)})`;
   }
   if(sec) sec.style.display = 'block';
   renderAdminImgList();
@@ -30997,7 +31297,7 @@ function filterBulkProductList(){
         <div style="flex:1;min-width:0">
           <div class="bulk-prod-title">${p.name}${p.isAccount ? ' 🔑' : ''}</div>
           <div class="bulk-prod-meta">
-            <span>${formatPrice(p.price)}</span>
+            <span>${formatProductPrice(p, false)}</span>
             <span>•</span>
             ${subLabel}
           </div>
@@ -31226,6 +31526,7 @@ function addNewProduct(){
           delete adjMap[savedId];
           delete adjMap[String(savedId)];
           safeSetItem('norxstore_price_adjustments', JSON.stringify(adjMap));
+          safeSetItem('norxstore_price_adjustments_updated_at', String(Date.now()));
           if(window.fbAvailable && fbDB && fbDB.ref){
             fbDB.ref('norxstore/priceAdjustments/' + savedId).remove().catch(()=>{});
           }
@@ -31245,6 +31546,8 @@ function addNewProduct(){
       }
     }
     setProducts(products);
+    if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+    if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
     showToast('Produk "' + name + '" berhasil diperbarui!');
     cancelEditProduct();
   } else {
@@ -32336,6 +32639,21 @@ function saveTopupProductFromAdmin(){
         countryMarkup: {}
       };
     }
+    try {
+      const rawAdj = safeGetItem('norxstore_price_adjustments', '');
+      if(rawAdj){
+        const adjMap = JSON.parse(rawAdj) || {};
+        if(adjMap[savedId] || adjMap[String(savedId)]){
+          delete adjMap[savedId];
+          delete adjMap[String(savedId)];
+          safeSetItem('norxstore_price_adjustments', JSON.stringify(adjMap));
+          safeSetItem('norxstore_price_adjustments_updated_at', String(Date.now()));
+          if(window.fbAvailable && fbDB && fbDB.ref){
+            fbDB.ref('norxstore/priceAdjustments/' + savedId).remove().catch(()=>{});
+          }
+        }
+      }
+    } catch(e){}
     if(!isNaN(soldVal) && soldVal >= 0){
       salesBankState.counts[String(savedId)] = soldVal;
       saveSalesBankLocal();
@@ -32344,6 +32662,8 @@ function saveTopupProductFromAdmin(){
       }
     }
     setProducts(products);
+    if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+    if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
     showToast('✅ Paket Top Up "' + name + '" diperbarui!');
     cancelTopupProductEdit();
   } else {
@@ -32467,6 +32787,7 @@ function quickSaveProductPrice(prodId, inputId){
         delete adjMap[idNum];
         delete adjMap[String(idNum)];
         safeSetItem('norxstore_price_adjustments', JSON.stringify(adjMap));
+        safeSetItem('norxstore_price_adjustments_updated_at', String(Date.now()));
         if(window.fbAvailable && fbDB && fbDB.ref){
           fbDB.ref('norxstore/priceAdjustments/' + idNum).remove().catch(()=>{});
         }
@@ -32474,6 +32795,8 @@ function quickSaveProductPrice(prodId, inputId){
     }
   } catch(e){}
   setProducts(products);
+  if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+  if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
   renderProducts();
   renderAdminProductList();
   renderAdminTopupProductList();
@@ -32850,6 +33173,7 @@ initQuickTopupFromStorage();
 if(typeof initAutoCountryDetection === 'function') initAutoCountryDetection();
 if(typeof syncTopupPaymentConfigFromCloudRest === 'function') syncTopupPaymentConfigFromCloudRest();
 if(typeof syncAdminSettingsFromCloudRest === 'function') syncAdminSettingsFromCloudRest();
+if(typeof syncProductsFromCloudRest === 'function') syncProductsFromCloudRest();
 if(typeof syncGameRegionRulesFromCloudRest === 'function') syncGameRegionRulesFromCloudRest();
 if(typeof syncAdminNotifHistoryFromCloudRest === 'function') syncAdminNotifHistoryFromCloudRest();
 if(typeof fetchPaymentGatewayConfig === 'function') fetchPaymentGatewayConfig();
