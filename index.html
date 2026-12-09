@@ -2170,6 +2170,53 @@ body.dark-mode .modal-sold-pill{background:rgba(245,158,11,0.14);border-color:rg
 .sub-chip-more{background:#fff;border:1.5px dashed #c4b5fd;color:#7c3aed}
 .sub-chip-more:hover{background:#f5f3ff;border-style:solid}
 
+/* ============ JOKI SLOW & FAST UI SWITCHER ============ */
+.joki-speed-bar{padding:0 16px 12px;margin:0 auto;max-width:1200px;box-sizing:border-box}
+.joki-speed-track{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:14px}
+.joki-speed-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 10px;border-radius:10px;border:1.5px solid transparent;background:transparent;cursor:pointer;text-align:center;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .14s ease;-webkit-tap-highlight-color:transparent}
+.joki-speed-tab-title{font-size:12.5px;font-weight:800;color:#475569;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.joki-speed-tab-sub{font-size:10px;font-weight:600;color:#64748b;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.joki-speed-tab.active{background:#ffffff;border-color:#c4b5fd;box-shadow:0 2px 10px rgba(124,58,237,0.14)}
+.joki-speed-tab.active .joki-speed-tab-title{color:#6d28d9}
+.joki-speed-tab.active .joki-speed-tab-sub{color:#7c3aed}
+.joki-speed-tab.is-fast.active{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#f59e0b;box-shadow:0 2px 10px rgba(245,158,11,0.18)}
+.joki-speed-tab.is-fast.active .joki-speed-tab-title{color:#b45309}
+.joki-speed-tab.is-fast.active .joki-speed-tab-sub{color:#d97706}
+@media (hover: hover) and (pointer: fine){
+  .joki-speed-tab:not(.active):hover{background:rgba(255,255,255,0.65)}
+}
+
+.prod-speed-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;margin:5px 0 6px}
+.prod-speed-btn{border:none;border-radius:7px;padding:5px 4px;font-size:10.5px;font-weight:700;color:#475569;background:transparent;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;min-height:28px;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.prod-speed-btn.active{background:#ffffff;color:#6d28d9;box-shadow:0 1px 4px rgba(15,23,42,0.1);font-weight:800}
+.prod-speed-btn.is-fast.active{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#ffffff;box-shadow:0 2px 6px rgba(234,88,12,0.28)}
+.product-card.is-fast-tier{border-color:#fcd34d;box-shadow:0 3px 12px rgba(245,158,11,0.12)}
+.product-speed-chip{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.product-speed-chip.fast{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.product-speed-chip.slow{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}
+
+.modal-speed-box{margin:0 0 12px;padding:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px}
+.modal-speed-head{font-size:11px;font-weight:800;color:#334155;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.modal-speed-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal-speed-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;cursor:pointer;text-align:left;transition:all .15s ease;-webkit-tap-highlight-color:transparent}
+.modal-speed-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;font-weight:800;color:#1e293b}
+.modal-speed-card-price{font-size:13px;font-weight:800;color:#6d28d9;font-variant-numeric:tabular-nums}
+.modal-speed-card-sub{font-size:10px;color:#64748b;line-height:1.25;font-weight:600}
+.modal-speed-card.active{border-color:#7c3aed;background:#f5f3ff;box-shadow:0 2px 10px rgba(124,58,237,0.14)}
+.modal-speed-card.is-fast .modal-speed-card-price{color:#d97706}
+.modal-speed-card.is-fast.active{border-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7);box-shadow:0 2px 10px rgba(245,158,11,0.18)}
+.modal-speed-card.is-fast.active .modal-speed-card-top{color:#9a3412}
+
+.cart-speed-switch{display:inline-flex;gap:3px;padding:2px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;margin-top:5px}
+.cart-speed-btn{border:none;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;color:#475569;background:transparent;cursor:pointer;white-space:nowrap}
+.cart-speed-btn.active{background:#ffffff;color:#6d28d9;box-shadow:0 1px 3px rgba(0,0,0,0.1);font-weight:800}
+.cart-speed-btn.is-fast.active{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff}
+
+.admin-speed-box{background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:14px;box-sizing:border-box}
+.speed-calc-mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.speed-calc-mode-btn{padding:8px 6px;border-radius:9px;border:1.5px solid #fde68a;background:#fff;color:#475569;font-size:11px;font-weight:700;cursor:pointer;text-align:center;line-height:1.25}
+.speed-calc-mode-btn.active{border-color:#d97706;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 2px 8px rgba(234,88,12,0.22)}
+
 /* ============ PERLINDUNGAN ANTI-DOWNLOAD & PENCURIAN GAMBAR ============ */
 img, 
 .product-img-slide img, 
@@ -5789,6 +5836,7 @@ body.dark-mode .genshin-region-banner.unavailable{
 <div id="selectedGameFocusBanner" class="game-focus-banner" style="display:none"></div>
 <div id="genshinRegionPolicyBanner" style="display:none"></div>
 <div id="catalogSubFilterBar" class="catalog-subfilter-bar" style="display:none"></div>
+<div id="jokiSpeedSwitchBar" class="joki-speed-bar" style="display:none"></div>
 <div class="product-grid" id="productGrid">
   <div class="skel-card"><div class="skel skel-img"></div><div class="skel-body"><div class="skel skel-line" style="width:80%"></div><div class="skel-line" style="width:50%"></div><div class="skel skel-line" style="width:100%;height:28px;margin-top:4px"></div></div></div>
   <div class="skel-card"><div class="skel skel-img"></div><div class="skel-body"><div class="skel skel-line" style="width:80%"></div><div class="skel-line" style="width:50%"></div><div class="skel skel-line" style="width:100%;height:28px;margin-top:4px"></div></div></div>
@@ -6144,6 +6192,8 @@ body.dark-mode .genshin-region-banner.unavailable{
   </div>
   <div id="modalGenshinRegionHint" class="genshin-inline-hint" style="display:none;margin-top:8px"></div>
 </div>
+
+<div id="modalSpeedSelector" class="modal-speed-box" style="display:none"></div>
 
 <div class="modal-label" id="modalPayMethodLabel">Metode Pembayaran</div>
 <div class="pay-grid" id="modalPayGrid">
@@ -7207,6 +7257,96 @@ body.dark-mode .genshin-region-banner.unavailable{
     </div>
   </div>
   <div class="admin-status" id="priceAdjustStatus"></div>
+</div>
+
+<div class="admin-divider"></div>
+
+<!-- ==================== FITUR LAYANAN & HARGA SLOW / FAST (JOKI) ==================== -->
+<div class="admin-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+  <span>⚡ Layanan &amp; Harga Slow / Fast (Joki)</span>
+  <span id="adminSpeedActiveBadge" style="font-size:10px;font-weight:800;color:#b45309;background:#fef3c7;border:1px solid #fde68a;padding:2px 8px;border-radius:9px">⚡ +20% (1 IF: 3k)</span>
+</div>
+
+<div class="admin-speed-box">
+  <p class="admin-hint" style="margin:0 0 10px;line-height:1.45;color:#78350f">
+    Menyalin tampilan produk joki dengan <strong>foto yang sama persis</strong> untuk mode <strong>🐢 Slow</strong> dan <strong>⚡ Fast</strong>. Atur kenaikan harga Fast secara otomatis (contoh: <strong>1 IF 2,5k ➔ 3k</strong> = +20%) dan otomatis menyesuaikan ke IDR, MYR, &amp; SGD.
+  </p>
+
+  <label style="display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid #fde68a;border-radius:10px;padding:9px 12px;margin-bottom:10px;cursor:pointer">
+    <span style="font-size:12px;font-weight:800;color:#1e293b">Tampilkan UI Slow &amp; Fast di Katalog</span>
+    <input type="checkbox" id="chkJokiSpeedEnabled" checked onchange="renderAdminJokiSpeedPreview()" style="accent-color:#d97706;width:17px;height:17px">
+  </label>
+
+  <div class="admin-label" style="font-size:11px">Produk Target UI Slow &amp; Fast:</div>
+  <select class="admin-select" id="selJokiSpeedScope" onchange="renderAdminJokiSpeedPreview()" style="font-weight:700;margin-bottom:10px">
+    <option value="if_and_explore">💎 Khusus Eksplorasi Peta &amp; Item Gacha (IF / RT / SP / SD)</option>
+  </select>
+
+  <div class="admin-label" style="font-size:11px">Cara Hitung Harga Fast Otomatis:</div>
+  <div class="speed-calc-mode-tabs">
+    <button type="button" class="speed-calc-mode-btn active" id="btnSpeedMode_percent" onclick="setAdminJokiFastMode('percent')">📈 Persentase (%)</button>
+    <button type="button" class="speed-calc-mode-btn" id="btnSpeedMode_per_if_rate" onclick="setAdminJokiFastMode('per_if_rate')">🎯 Patokan 1 IF (Rp)</button>
+    <button type="button" class="speed-calc-mode-btn" id="btnSpeedMode_nominal" onclick="setAdminJokiFastMode('nominal')">➕ Tambah Nominal</button>
+  </div>
+
+  <div id="adminSpeedPctGroup">
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px" id="adminSpeedPctPills">
+      <button type="button" class="price-pct-pill" data-val="10" onclick="setAdminJokiFastPctQuick(10)">+10%</button>
+      <button type="button" class="price-pct-pill" data-val="15" onclick="setAdminJokiFastPctQuick(15)">+15%</button>
+      <button type="button" class="price-pct-pill active" data-val="20" onclick="setAdminJokiFastPctQuick(20)">+20%</button>
+      <button type="button" class="price-pct-pill" data-val="25" onclick="setAdminJokiFastPctQuick(25)">+25%</button>
+      <button type="button" class="price-pct-pill" data-val="30" onclick="setAdminJokiFastPctQuick(30)">+30%</button>
+      <button type="button" class="price-pct-pill" data-val="50" onclick="setAdminJokiFastPctQuick(50)">+50%</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div>
+        <label class="admin-label" style="font-size:11px">Kenaikan Fast (%):</label>
+        <input type="number" id="inpJokiFastPercent" class="admin-input" min="0" max="500" step="any" value="20" oninput="onAdminJokiFastPercentInput()" style="font-weight:800;margin-bottom:0">
+      </div>
+      <div>
+        <label class="admin-label" style="font-size:11px">Patokan 1 IF Fast (Slow 2.500):</label>
+        <input type="number" id="inpJokiFastUnitIf" class="admin-input" min="1000" max="100000" step="100" value="3000" oninput="onAdminJokiFastUnitIfInput()" style="font-weight:800;margin-bottom:0">
+      </div>
+    </div>
+  </div>
+
+  <div id="adminSpeedNominalGroup" style="display:none;margin-bottom:10px">
+    <label class="admin-label" style="font-size:11px">Tambahan Nominal Fast per Produk (Rp):</label>
+    <input type="number" id="inpJokiFastNominal" class="admin-input" min="0" max="1000000" step="500" value="5000" oninput="renderAdminJokiSpeedPreview()" style="font-weight:800;margin-bottom:0">
+  </div>
+
+  <div style="margin-bottom:10px">
+    <label class="admin-label" style="font-size:11px">Pembulatan Harga Fast (IDR):</label>
+    <select class="admin-select" id="selJokiFastRoundIdr" onchange="renderAdminJokiSpeedPreview()" style="font-weight:700;margin-bottom:0">
+      <option value="500" selected>Bulatkan ke Rp 500 terdekat</option>
+      <option value="1000">Bulatkan ke Rp 1.000 terdekat</option>
+      <option value="100">Bulatkan ke Rp 100 terdekat</option>
+      <option value="none">Tanpa Pembulatan</option>
+    </select>
+  </div>
+
+  <!-- PRATINJAU OTOMATIS HARGA SLOW vs FAST -->
+  <div style="background:#ffffff;border:1.5px solid #fde68a;border-radius:10px;padding:10px;margin-bottom:10px">
+    <div style="font-size:11px;font-weight:800;color:#92400e;margin-bottom:6px">🔍 Pratinjau Otomatis Harga Slow vs Fast:</div>
+    <div id="adminJokiSpeedPreviewList" style="display:flex;flex-direction:column;gap:6px;font-size:11px"></div>
+  </div>
+
+  <!-- OVERRIDE MANUAL PER PRODUK (OPSIONAL) -->
+  <div style="background:#fff;border:1px dashed #fcd34d;border-radius:10px;padding:9px 10px;margin-bottom:10px">
+    <div style="font-size:11px;font-weight:800;color:#78350f;margin-bottom:6px">🎯 Atur Harga Fast Khusus 1 Produk (Opsional):</div>
+    <select class="admin-select" id="selJokiSpeedOverrideProd" onchange="onAdminJokiSpeedOverrideProdChange()" style="font-size:11.5px;font-weight:700;margin-bottom:6px"></select>
+    <div style="display:flex;gap:6px;align-items:center">
+      <input type="number" id="inpJokiSpeedOverridePrice" class="admin-input" placeholder="Harga Fast (Rp), misal 30000" style="margin-bottom:0;font-weight:700;flex:1">
+      <button type="button" class="admin-btn-sm" style="background:#d97706;color:#fff;font-weight:700;padding:8px 10px" onclick="saveAdminProductFastOverride()">💾 Set</button>
+      <button type="button" class="admin-btn-sm" style="background:#f1f5f9;color:#475569;font-weight:700;padding:8px 10px" onclick="clearAdminProductFastOverride()">↺</button>
+    </div>
+    <div id="adminSpeedOverrideCountInfo" style="font-size:10px;color:#64748b;margin-top:4px">Belum ada override manual per produk.</div>
+  </div>
+
+  <div style="display:flex;gap:8px">
+    <button type="button" class="admin-btn" style="flex:2;background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;font-weight:800" onclick="saveAdminJokiSpeedConfig()">💾 Simpan &amp; Terapkan Slow / Fast</button>
+    <button type="button" class="admin-btn-sm" style="flex:1;background:#f8fafc;color:#475569;border:1px solid #cbd5e1;font-weight:700" onclick="resetAdminJokiSpeedConfig()">🔄 Reset Default</button>
+  </div>
 </div>
 
 <div class="admin-divider"></div>
@@ -9702,9 +9842,12 @@ function getCartBaseTotalsIdr(){
   let subtotal = 0;
   let discountTotal = 0;
   (Array.isArray(cart) ? cart : []).forEach(item => {
-    const prod = (typeof products !== 'undefined' && Array.isArray(products))
+    const rawProd = (typeof products !== 'undefined' && Array.isArray(products))
       ? (products.find(p => Number(p.id) === Number(item.id)) || item)
       : item;
+    const prod = (typeof getProductVariantForSpeed === 'function')
+      ? getProductVariantForSpeed(rawProd, item.speedTier === 'fast' ? 'fast' : 'slow')
+      : rawProd;
     const itemSub = Math.max(0, Number(prod.price) || 0);
     const disc = (typeof getDiscount === 'function') ? getDiscount(prod) : 0;
     const discAmt = disc > 0 ? Math.round(itemSub * disc / 100) : 0;
@@ -9719,9 +9862,12 @@ function getCartCountryTotals(countryCode = null){
   let subtotalCountry = 0;
   let totalCountry = 0;
   (Array.isArray(cart) ? cart : []).forEach(item => {
-    const prod = (typeof products !== 'undefined' && Array.isArray(products))
+    const rawProd = (typeof products !== 'undefined' && Array.isArray(products))
       ? (products.find(p => Number(p.id) === Number(item.id)) || item)
       : item;
+    const prod = (typeof getProductVariantForSpeed === 'function')
+      ? getProductVariantForSpeed(rawProd, item.speedTier === 'fast' ? 'fast' : 'slow')
+      : rawProd;
     const disc = (typeof getDiscount === 'function') ? getDiscount(prod) : 0;
     const origC = (typeof getCountryOriginalPrice === 'function')
       ? getCountryOriginalPrice(prod, cCode, false)
@@ -10973,15 +11119,22 @@ function syncCartPricesFromProducts(){
   cart = cart.map(item => {
     const prod = products.find(p => Number(p.id) === Number(item.id));
     if(!prod) return item;
+    const itemSpeed = (item.speedTier === 'fast' && typeof isProductEligibleForSpeedTier === 'function' && isProductEligibleForSpeedTier(prod))
+      ? 'fast'
+      : 'slow';
+    const effProd = (typeof getProductVariantForSpeed === 'function')
+      ? getProductVariantForSpeed(prod, itemSpeed)
+      : prod;
     updated = true;
     return {
       ...item,
       name: prod.name,
-      price: prod.price,
-      maxPrice: prod.maxPrice || 0,
-      priceRaw: prod.priceRaw || '',
-      countryPrice: prod.countryPrice ? { ...prod.countryPrice } : null,
-      countryMaxPrice: prod.countryMaxPrice ? { ...prod.countryMaxPrice } : null,
+      speedTier: effProd.speedTier || itemSpeed,
+      price: effProd.price,
+      maxPrice: effProd.maxPrice || 0,
+      priceRaw: effProd.priceRaw || '',
+      countryPrice: effProd.countryPrice ? { ...effProd.countryPrice } : null,
+      countryMaxPrice: effProd.countryMaxPrice ? { ...effProd.countryMaxPrice } : null,
       countryMarkup: prod.countryMarkup ? { ...prod.countryMarkup } : null
     };
   });
@@ -16212,6 +16365,7 @@ function syncAdminSettingsToCloud(){
     social: (typeof getSocialConfig === 'function') ? getSocialConfig() : null,
     waChannel: (typeof getWaChannelConfig === 'function') ? getWaChannelConfig() : null,
     jokiRules: (typeof getJokiRulesConfig === 'function') ? getJokiRulesConfig() : null,
+    jokiSpeed: (typeof getJokiSpeedConfig === 'function') ? getJokiSpeedConfig() : null,
     updatedAt: nowTs
   };
   const envelope = {
@@ -16268,6 +16422,19 @@ function applyAdminConfigSettings(data, cloudTs = 0){
       if(typeof updateCountryMarkupBadges === 'function') updateCountryMarkupBadges();
     }
   }
+  if(data.jokiSpeed && typeof data.jokiSpeed === 'object'){
+    jokiSpeedConfigCache = {
+      ...DEFAULT_JOKI_SPEED_CONFIG,
+      ...data.jokiSpeed,
+      overrides: (data.jokiSpeed.overrides && typeof data.jokiSpeed.overrides === 'object') ? data.jokiSpeed.overrides : {}
+    };
+    safeSetItem('norxstore_joki_speed_config', JSON.stringify(jokiSpeedConfigCache));
+    if(typeof renderProducts === 'function') renderProducts();
+    if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
+    if(typeof renderModalPaymentMethods === 'function' && typeof selectedProduct !== 'undefined' && selectedProduct) renderModalPaymentMethods(selectedPayment);
+    if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+    if(typeof isAdminOpen === 'function' && isAdminOpen() && typeof renderAdminJokiSpeedPanel === 'function') renderAdminJokiSpeedPanel();
+  }
   if(data.social && typeof data.social === 'object'){
     const normalizedSocial = (typeof normalizeSocialConfigObject === 'function')
       ? normalizeSocialConfigObject(data.social)
@@ -16288,6 +16455,487 @@ function applyAdminConfigSettings(data, cloudTs = 0){
     jokiRulesConfigCache = data.jokiRules;
     safeSetItem('norxstore_joki_rules_config', JSON.stringify(data.jokiRules));
   }
+}
+
+// ==================== MESIN LAYANAN & HARGA SLOW / FAST (JOKI) ====================
+const DEFAULT_JOKI_SPEED_CONFIG = {
+  enabled: true,
+  scope: 'if_and_explore',
+  fastCalcMode: 'percent',
+  fastPercent: 20,
+  fastUnitIfIdr: 3000,
+  fastNominalIdr: 5000,
+  roundingIdr: '500',
+  overrides: {}
+};
+
+let jokiSpeedConfigCache = null;
+let globalJokiSpeedMode = (safeGetItem('norxstore_joki_speed_mode', 'slow') === 'fast') ? 'fast' : 'slow';
+let cardSpeedSelections = {};
+let selectedProductSpeed = 'slow';
+let adminEditingFastMode = 'percent';
+
+function getJokiSpeedConfig(){
+  if(jokiSpeedConfigCache) return jokiSpeedConfigCache;
+  try {
+    const raw = safeGetItem('norxstore_joki_speed_config', '');
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === 'object'){
+        jokiSpeedConfigCache = {
+          ...DEFAULT_JOKI_SPEED_CONFIG,
+          ...parsed,
+          scope: 'if_and_explore',
+          overrides: (parsed.overrides && typeof parsed.overrides === 'object') ? parsed.overrides : {}
+        };
+        return jokiSpeedConfigCache;
+      }
+    }
+  } catch(e){}
+  jokiSpeedConfigCache = { ...DEFAULT_JOKI_SPEED_CONFIG, overrides: {} };
+  return jokiSpeedConfigCache;
+}
+
+function saveJokiSpeedConfig(cfg){
+  jokiSpeedConfigCache = {
+    ...DEFAULT_JOKI_SPEED_CONFIG,
+    ...cfg,
+    scope: 'if_and_explore',
+    overrides: (cfg && cfg.overrides && typeof cfg.overrides === 'object') ? cfg.overrides : {}
+  };
+  safeSetItem('norxstore_joki_speed_config', JSON.stringify(jokiSpeedConfigCache));
+  if(typeof saveAdminSettingsToCloud === 'function') saveAdminSettingsToCloud();
+}
+
+function isProductEligibleForSpeedTier(p, cfgOverride = null){
+  if(!p || typeof p !== 'object') return false;
+  if(typeof getProductSideMode === 'function' && getProductSideMode(p) !== 'joki') return false;
+  if(p.isAccount || String(p.cat || '').toLowerCase() === 'lainnya') return false;
+  const cfg = cfgOverride || getJokiSpeedConfig();
+  if(!cfg || cfg.enabled === false) return false;
+
+  const sub = String(p.subgroup || '').toUpperCase().trim();
+  const nm = String(p.name || '').toUpperCase().trim();
+
+  if(
+    sub.includes('QUEST') || sub.includes('RAWAT') || sub.includes('OTHER') ||
+    sub.includes('AKUN') || sub.includes('ACCOUNT') || sub.includes('EVENT') ||
+    sub.includes('ENDGAME') || sub.includes('ABYSS')
+  ){
+    return false;
+  }
+  if(
+    nm.includes('QUEST') || nm.includes('ARCHON') || nm.includes('HANGOUT') ||
+    nm.includes('ARANARA') || nm.includes('DAILY') || nm.includes('WEEKLY') ||
+    nm.includes('MONTHLY') || nm.includes('LVL ') || nm.includes('ARTIFACT') ||
+    nm.includes('CULUS') || nm.includes('MONSTER DROP') || nm.includes('MATERIAL') ||
+    nm === 'EVENT'
+  ){
+    return false;
+  }
+
+  if(
+    sub.includes('EKSPLOR') || sub.includes('EXPLOR') ||
+    sub.includes('INTERTWINED') || sub.includes('RADIANT') ||
+    sub.includes('SOLID DISK') || sub.includes('SPECIAL PASS') ||
+    sub.includes('MASTER TAPE') || sub.includes('GACHA')
+  ){
+    return true;
+  }
+  if(!sub){
+    return (
+      /\b\d+\s*(IF|RT|SP|SD|MT|EMT|PULL|TAPE)\b/i.test(nm) ||
+      nm.includes('EKSPLORE') || nm.includes('EXPLORE')
+    );
+  }
+  return false;
+}
+
+function roundFastIdrPrice(rawVal, roundMode, slowIdr){
+  const raw = Math.max(0, Number(rawVal) || 0);
+  const slow = Math.max(0, Number(slowIdr) || 0);
+  if(raw <= 0) return 0;
+  let step = 0;
+  if(roundMode === '1000') step = 1000;
+  else if(roundMode === '500') step = 500;
+  else if(roundMode === '100') step = 100;
+  let res = step > 0 ? Math.round(raw / step) * step : Math.round(raw);
+  if(raw > slow && res <= slow){
+    res = step > 0 ? Math.ceil(raw / step) * step : Math.ceil(raw);
+    if(res <= slow) res = slow + (step > 0 ? Math.min(step, 500) : 500);
+  }
+  return Math.max(100, res);
+}
+
+function getProductFastPriceIdr(prod, isMax = false, cfgOverride = null){
+  if(!prod) return 0;
+  const slowIdr = Math.max(0, Number(isMax ? (prod.maxPrice || 0) : (prod.price || 0)) || 0);
+  if(slowIdr <= 0) return 0;
+  const cfg = cfgOverride || getJokiSpeedConfig();
+  const ov = cfg.overrides && (cfg.overrides[prod.id] || cfg.overrides[String(prod.id)]);
+  if(ov){
+    const ovVal = Number(isMax ? (ov.maxPrice || 0) : (ov.price || 0));
+    if(ovVal > 0) return Math.round(ovVal);
+  }
+  let raw = slowIdr;
+  const mode = cfg.fastCalcMode || 'percent';
+  if(mode === 'nominal'){
+    raw = slowIdr + Math.max(0, Number(cfg.fastNominalIdr) || 0);
+  } else if(mode === 'per_if_rate'){
+    const unitFast = Math.max(100, Number(cfg.fastUnitIfIdr) || 3000);
+    const ratio = unitFast / 2500;
+    raw = slowIdr * ratio;
+  } else {
+    const pct = Math.max(0, Number(cfg.fastPercent) || 0);
+    raw = slowIdr * (1 + pct / 100);
+  }
+  return roundFastIdrPrice(raw, cfg.roundingIdr || '500', slowIdr);
+}
+
+function getProductVariantForSpeed(prod, speedTier = 'slow', cfgOverride = null){
+  if(!prod || typeof prod !== 'object') return prod;
+  const cfg = cfgOverride || getJokiSpeedConfig();
+  const tier = (speedTier === 'fast' && isProductEligibleForSpeedTier(prod, cfg)) ? 'fast' : 'slow';
+  if(tier !== 'fast'){
+    return prod.speedTier === 'slow' ? prod : { ...prod, speedTier: 'slow' };
+  }
+
+  const slowMin = Math.max(0, Number(prod.price) || 0);
+  const fastMin = getProductFastPriceIdr(prod, false, cfg);
+  const hasRange = !!(prod.maxPrice && prod.maxPrice > prod.price);
+  const fastMax = hasRange ? getProductFastPriceIdr(prod, true, cfg) : 0;
+  const ratio = slowMin > 0 ? (fastMin / slowMin) : 1;
+
+  const fastCountryPrice = {};
+  const fastCountryMaxPrice = {};
+  ['MY', 'SG'].forEach(cCode => {
+    const slowOverrideC = (prod.countryPrice && prod.countryPrice[cCode] > 0) ? Number(prod.countryPrice[cCode]) : 0;
+    if(slowOverrideC > 0){
+      let scaled = slowOverrideC * ratio;
+      if(cCode === 'MY'){
+        let r = Math.round(scaled);
+        if(ratio > 1.01 && r <= slowOverrideC) r = Math.max(slowOverrideC + 1, Math.ceil(scaled));
+        fastCountryPrice[cCode] = r;
+      } else {
+        let r = Math.round(scaled * 2) / 2;
+        if(ratio > 1.01 && r <= slowOverrideC) r = Math.max(slowOverrideC + 0.5, Math.ceil(scaled * 2) / 2);
+        fastCountryPrice[cCode] = r;
+      }
+      if(hasRange){
+        const slowMaxOverrideC = (prod.countryMaxPrice && prod.countryMaxPrice[cCode] > 0) ? Number(prod.countryMaxPrice[cCode]) : 0;
+        const maxRatio = (prod.maxPrice > 0) ? (fastMax / prod.maxPrice) : ratio;
+        if(slowMaxOverrideC > 0){
+          let mScaled = slowMaxOverrideC * maxRatio;
+          fastCountryMaxPrice[cCode] = cCode === 'MY' ? Math.round(mScaled) : (Math.round(mScaled * 2) / 2);
+        }
+      }
+    } else if(typeof convertPrice === 'function'){
+      const slowConv = convertPrice(slowMin, cCode, prod, false).amount;
+      let fastConv = convertPrice(fastMin, cCode, null, false).amount;
+      if(fastConv < slowConv) fastConv = slowConv;
+      fastCountryPrice[cCode] = fastConv;
+      if(hasRange){
+        fastCountryMaxPrice[cCode] = Math.max(fastConv, convertPrice(fastMax, cCode, null, true).amount);
+      }
+    }
+  });
+
+  return {
+    ...prod,
+    price: fastMin,
+    maxPrice: fastMax,
+    priceRaw: hasRange ? `${fastMin}-${fastMax}` : String(fastMin),
+    countryPrice: Object.keys(fastCountryPrice).length ? fastCountryPrice : null,
+    countryMaxPrice: Object.keys(fastCountryMaxPrice).length ? fastCountryMaxPrice : null,
+    speedTier: 'fast'
+  };
+}
+
+function getEffectiveSpeedProductName(prod, speedTier = 'slow', cCodeOverride = null){
+  const baseName = (typeof getProductName === 'function') ? getProductName(prod) : ((prod && prod.name) || '');
+  if(speedTier === 'fast' && isProductEligibleForSpeedTier(prod)){
+    return `${baseName} [⚡ Fast]`;
+  }
+  return baseName;
+}
+
+function getSpeedTierTexts(cCode = null){
+  const lang = cCode || (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry ? currentSelectedCountry : 'ID');
+  if(lang === 'SG'){
+    return {
+      slowTitle: '🐢 Slow',
+      fastTitle: '⚡ Fast',
+      slowSub: 'Standard queue · Best value',
+      fastSubPrefix: 'Priority express',
+      chooseLabel: 'Select Speed Tier:',
+      slowBadge: '🐢 Slow',
+      fastBadge: '⚡ Fast'
+    };
+  }
+  if(lang === 'MY'){
+    return {
+      slowTitle: '🐢 Slow',
+      fastTitle: '⚡ Fast',
+      slowSub: 'Giliran biasa · Harga jimat',
+      fastSubPrefix: 'Keutamaan kilat',
+      chooseLabel: 'Pilih Kelajuan Pengerjaan:',
+      slowBadge: '🐢 Slow',
+      fastBadge: '⚡ Fast'
+    };
+  }
+  return {
+    slowTitle: '🐢 Slow',
+    fastTitle: '⚡ Fast',
+    slowSub: 'Antrean standar · Harga hemat',
+    fastSubPrefix: 'Prioritas kilat',
+    chooseLabel: 'Pilih Kecepatan Joki:',
+    slowBadge: '🐢 Slow',
+    fastBadge: '⚡ Fast'
+  };
+}
+
+function getFastIncrementBadgeText(cfgOverride = null){
+  const cfg = cfgOverride || getJokiSpeedConfig();
+  if(cfg.fastCalcMode === 'nominal'){
+    return `+Rp${Math.round(Number(cfg.fastNominalIdr) || 0).toLocaleString('id-ID')}`;
+  }
+  const pct = cfg.fastCalcMode === 'per_if_rate'
+    ? Math.round((((Number(cfg.fastUnitIfIdr) || 3000) - 2500) / 2500) * 1000) / 10
+    : (Number(cfg.fastPercent) || 0);
+  return pct > 0 ? `+${pct}%` : 'Express';
+}
+
+function readDraftJokiSpeedConfigFromDom(){
+  const base = getJokiSpeedConfig();
+  const chk = document.getElementById('chkJokiSpeedEnabled');
+  const scopeEl = document.getElementById('selJokiSpeedScope');
+  const pctEl = document.getElementById('inpJokiFastPercent');
+  const unitEl = document.getElementById('inpJokiFastUnitIf');
+  const nomEl = document.getElementById('inpJokiFastNominal');
+  const roundEl = document.getElementById('selJokiFastRoundIdr');
+  return {
+    ...base,
+    enabled: chk ? !!chk.checked : base.enabled,
+    scope: scopeEl ? scopeEl.value : base.scope,
+    fastCalcMode: adminEditingFastMode || base.fastCalcMode || 'percent',
+    fastPercent: pctEl ? Math.max(0, parseFloat(pctEl.value) || 0) : base.fastPercent,
+    fastUnitIfIdr: unitEl ? Math.max(100, parseFloat(unitEl.value) || 3000) : base.fastUnitIfIdr,
+    fastNominalIdr: nomEl ? Math.max(0, parseFloat(nomEl.value) || 0) : base.fastNominalIdr,
+    roundingIdr: roundEl ? roundEl.value : base.roundingIdr
+  };
+}
+
+function setAdminJokiFastMode(mode){
+  adminEditingFastMode = (mode === 'nominal' || mode === 'per_if_rate') ? mode : 'percent';
+  ['percent', 'per_if_rate', 'nominal'].forEach(m => {
+    const btn = document.getElementById('btnSpeedMode_' + m);
+    if(btn) btn.classList.toggle('active', m === adminEditingFastMode);
+  });
+  const pctG = document.getElementById('adminSpeedPctGroup');
+  const nomG = document.getElementById('adminSpeedNominalGroup');
+  if(pctG) pctG.style.display = (adminEditingFastMode === 'nominal') ? 'none' : 'block';
+  if(nomG) nomG.style.display = (adminEditingFastMode === 'nominal') ? 'block' : 'none';
+  renderAdminJokiSpeedPreview();
+}
+
+function setAdminJokiFastPctQuick(pct){
+  const pctEl = document.getElementById('inpJokiFastPercent');
+  if(pctEl) pctEl.value = pct;
+  onAdminJokiFastPercentInput();
+}
+
+function onAdminJokiFastPercentInput(){
+  const pctEl = document.getElementById('inpJokiFastPercent');
+  const unitEl = document.getElementById('inpJokiFastUnitIf');
+  const pct = Math.max(0, parseFloat(pctEl ? pctEl.value : 20) || 0);
+  if(unitEl){
+    unitEl.value = Math.round(2500 * (1 + pct / 100));
+  }
+  document.querySelectorAll('#adminSpeedPctPills .price-pct-pill').forEach(btn => {
+    btn.classList.toggle('active', parseFloat(btn.dataset.val) === pct);
+  });
+  renderAdminJokiSpeedPreview();
+}
+
+function onAdminJokiFastUnitIfInput(){
+  const pctEl = document.getElementById('inpJokiFastPercent');
+  const unitEl = document.getElementById('inpJokiFastUnitIf');
+  const unitVal = Math.max(100, parseFloat(unitEl ? unitEl.value : 3000) || 3000);
+  const derivedPct = Math.max(0, Math.round(((unitVal - 2500) / 2500) * 1000) / 10);
+  if(pctEl) pctEl.value = derivedPct;
+  document.querySelectorAll('#adminSpeedPctPills .price-pct-pill').forEach(btn => {
+    btn.classList.toggle('active', parseFloat(btn.dataset.val) === derivedPct);
+  });
+  renderAdminJokiSpeedPreview();
+}
+
+function renderAdminJokiSpeedPreview(){
+  const draft = readDraftJokiSpeedConfigFromDom();
+  const badge = document.getElementById('adminSpeedActiveBadge');
+  if(badge){
+    if(!draft.enabled){
+      badge.textContent = '⏸ Nonaktif';
+    } else if(draft.fastCalcMode === 'nominal'){
+      badge.textContent = `⚡ +Rp${Math.round(draft.fastNominalIdr).toLocaleString('id-ID')}`;
+    } else {
+      const pctShown = draft.fastCalcMode === 'per_if_rate'
+        ? Math.round(((draft.fastUnitIfIdr - 2500) / 2500) * 1000) / 10
+        : draft.fastPercent;
+      const unitShown = Math.round(2500 * (1 + pctShown / 100));
+      badge.textContent = `⚡ +${pctShown}% (1 IF: ${(unitShown / 1000).toFixed(unitShown % 1000 === 0 ? 0 : 1)}k)`;
+    }
+  }
+
+  const listEl = document.getElementById('adminJokiSpeedPreviewList');
+  if(!listEl || !Array.isArray(products)) return;
+  const eligible = products.filter(p => isProductEligibleForSpeedTier(p, { ...draft, enabled: true }));
+  const samplePick = [];
+  const p1 = eligible.find(p => Number(p.id) === 1);
+  const p2 = eligible.find(p => Number(p.id) === 2);
+  const pExp1 = eligible.find(p => Number(p.id) === 9 || /MONDSTADT/i.test(p.name));
+  const pExp2 = eligible.find(p => Number(p.id) === 10 || /LIYUE/i.test(p.name));
+  [p1, p2, pExp1, pExp2].forEach(it => { if(it && !samplePick.includes(it)) samplePick.push(it); });
+  eligible.forEach(it => { if(samplePick.length < 4 && !samplePick.includes(it)) samplePick.push(it); });
+
+  const cCode = (typeof currentSelectedCountry !== 'undefined' && currentSelectedCountry) ? currentSelectedCountry : 'ID';
+  const unitSlow1If = 2500;
+  const unitFast1If = getProductFastPriceIdr({ id: 0, price: unitSlow1If, cat: 'genshin' }, false, draft);
+  let rowsHtml = `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:5px 8px">
+      <span style="font-weight:800;color:#78350f">Patokan 1 IF</span>
+      <span style="font-weight:800;color:#1e293b">🐢 Rp${unitSlow1If.toLocaleString('id-ID')} ➔ <span style="color:#d97706">⚡ Rp${unitFast1If.toLocaleString('id-ID')}</span></span>
+    </div>
+  `;
+  rowsHtml += samplePick.map(p => {
+    const fastVar = getProductVariantForSpeed(p, 'fast', { ...draft, enabled: true });
+    const idrSlow = `Rp${Math.round(p.price).toLocaleString('id-ID')}`;
+    const idrFast = `Rp${Math.round(fastVar.price).toLocaleString('id-ID')}`;
+    const fxSlow = (cCode !== 'ID' && typeof formatProductPrice === 'function') ? ` (${formatProductPrice(p, false, cCode)})` : '';
+    const fxFast = (cCode !== 'ID' && typeof formatProductPrice === 'function') ? ` (${formatProductPrice(fastVar, false, cCode)})` : '';
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px;border-bottom:1px solid #f1f5f9">
+        <span style="font-weight:700;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.icon || '✨'} ${escapeHtml(p.name)}</span>
+        <span style="font-weight:700;white-space:nowrap">🐢 ${idrSlow}${fxSlow} ➔ <strong style="color:#d97706">⚡ ${idrFast}${fxFast}</strong></span>
+      </div>
+    `;
+  }).join('');
+  listEl.innerHTML = rowsHtml;
+
+  const ovInfo = document.getElementById('adminSpeedOverrideCountInfo');
+  if(ovInfo){
+    const ovKeys = Object.keys(draft.overrides || {});
+    ovInfo.textContent = ovKeys.length > 0
+      ? `✓ ${ovKeys.length} produk memakai harga Fast manual khusus.`
+      : 'Belum ada override manual per produk.';
+  }
+}
+
+function renderAdminJokiSpeedPanel(){
+  const cfg = getJokiSpeedConfig();
+  adminEditingFastMode = cfg.fastCalcMode || 'percent';
+  const chk = document.getElementById('chkJokiSpeedEnabled');
+  const scopeEl = document.getElementById('selJokiSpeedScope');
+  const pctEl = document.getElementById('inpJokiFastPercent');
+  const unitEl = document.getElementById('inpJokiFastUnitIf');
+  const nomEl = document.getElementById('inpJokiFastNominal');
+  const roundEl = document.getElementById('selJokiFastRoundIdr');
+  if(chk) chk.checked = cfg.enabled !== false;
+  if(scopeEl) scopeEl.value = 'if_and_explore';
+  if(pctEl) pctEl.value = cfg.fastPercent !== undefined ? cfg.fastPercent : 20;
+  if(unitEl) unitEl.value = cfg.fastUnitIfIdr !== undefined ? cfg.fastUnitIfIdr : Math.round(2500 * (1 + (Number(cfg.fastPercent) || 20) / 100));
+  if(nomEl) nomEl.value = cfg.fastNominalIdr !== undefined ? cfg.fastNominalIdr : 5000;
+  if(roundEl) roundEl.value = cfg.roundingIdr || '500';
+  document.querySelectorAll('#adminSpeedPctPills .price-pct-pill').forEach(btn => {
+    btn.classList.toggle('active', parseFloat(btn.dataset.val) === Number(cfg.fastPercent));
+  });
+
+  const selOv = document.getElementById('selJokiSpeedOverrideProd');
+  if(selOv && Array.isArray(products)){
+    const cur = selOv.value;
+    const jokiItems = products.filter(p => isProductEligibleForSpeedTier(p, { ...cfg, enabled: true }));
+    selOv.innerHTML = '<option value="">-- Pilih Produk Eksplorasi / Item Gacha --</option>' + jokiItems.map(p => {
+      const hasOv = cfg.overrides && (cfg.overrides[p.id] || cfg.overrides[String(p.id)]);
+      return `<option value="${p.id}">${p.icon || '✨'} ${escapeHtml(p.name)} (Slow: Rp${Math.round(p.price).toLocaleString('id-ID')})${hasOv ? ' ★' : ''}</option>`;
+    }).join('');
+    if(cur && jokiItems.some(p => String(p.id) === String(cur))) selOv.value = cur;
+  }
+
+  setAdminJokiFastMode(adminEditingFastMode);
+}
+
+function onAdminJokiSpeedOverrideProdChange(){
+  const selOv = document.getElementById('selJokiSpeedOverrideProd');
+  const inp = document.getElementById('inpJokiSpeedOverridePrice');
+  if(!selOv || !inp) return;
+  const pid = selOv.value;
+  if(!pid){ inp.value = ''; return; }
+  const cfg = getJokiSpeedConfig();
+  const ov = cfg.overrides && (cfg.overrides[pid] || cfg.overrides[String(pid)]);
+  inp.value = ov && ov.price ? ov.price : '';
+}
+
+function saveAdminProductFastOverride(){
+  const selOv = document.getElementById('selJokiSpeedOverrideProd');
+  const inp = document.getElementById('inpJokiSpeedOverridePrice');
+  const pid = selOv ? selOv.value : '';
+  const val = Math.round(parseFloat(inp ? inp.value : 0) || 0);
+  if(!pid || val <= 0){
+    showToast('⚠️ Pilih produk dan masukkan harga Fast (Rp) yang valid!');
+    return;
+  }
+  const cfg = getJokiSpeedConfig();
+  const next = {
+    ...cfg,
+    overrides: { ...(cfg.overrides || {}), [pid]: { price: val } }
+  };
+  saveJokiSpeedConfig(next);
+  renderAdminJokiSpeedPanel();
+  if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+  if(typeof renderProducts === 'function') renderProducts();
+  if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
+  showToast(`✅ Harga Fast khusus tersimpan (Rp${val.toLocaleString('id-ID')})!`);
+}
+
+function clearAdminProductFastOverride(){
+  const selOv = document.getElementById('selJokiSpeedOverrideProd');
+  const inp = document.getElementById('inpJokiSpeedOverridePrice');
+  const pid = selOv ? selOv.value : '';
+  if(!pid) return;
+  const cfg = getJokiSpeedConfig();
+  const ov = { ...(cfg.overrides || {}) };
+  delete ov[pid];
+  delete ov[String(pid)];
+  saveJokiSpeedConfig({ ...cfg, overrides: ov });
+  if(inp) inp.value = '';
+  renderAdminJokiSpeedPanel();
+  if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+  if(typeof renderProducts === 'function') renderProducts();
+  if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
+  showToast('🔄 Override produk dihapus, kembali ke rumus otomatis.');
+}
+
+function saveAdminJokiSpeedConfig(){
+  const draft = readDraftJokiSpeedConfigFromDom();
+  saveJokiSpeedConfig(draft);
+  renderAdminJokiSpeedPanel();
+  if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+  if(typeof renderProducts === 'function') renderProducts();
+  if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
+  if(typeof renderCartPaymentMethods === 'function') renderCartPaymentMethods(selectedCartPayment);
+  if(typeof renderModalPaymentMethods === 'function' && typeof selectedProduct !== 'undefined' && selectedProduct){
+    renderModalPaymentMethods(selectedPayment);
+  }
+  showToast('✅ Pengaturan & harga Slow / Fast berhasil disimpan & disinkronkan!');
+}
+
+function resetAdminJokiSpeedConfig(){
+  const resetCfg = { ...DEFAULT_JOKI_SPEED_CONFIG, overrides: {} };
+  saveJokiSpeedConfig(resetCfg);
+  renderAdminJokiSpeedPanel();
+  if(typeof syncCartPricesFromProducts === 'function') syncCartPricesFromProducts();
+  if(typeof renderProducts === 'function') renderProducts();
+  if(typeof renderCart === 'function' && Array.isArray(cart) && cart.length > 0) renderCart();
+  showToast('🔄 Pengaturan Slow / Fast dikembalikan ke default (+20% / 1 IF Fast = Rp 3.000).');
 }
 
 function getCountryConfig(code){
@@ -16775,14 +17423,92 @@ function getActivePaymentMethods(){
   return DEFAULT_CURRENCY_CONFIG.countries.ID.paymentMethods;
 }
 
+function getActiveModalSpeedProduct(){
+  if(!selectedProduct) return null;
+  if(typeof getProductVariantForSpeed === 'function' && typeof isProductEligibleForSpeedTier === 'function' && isProductEligibleForSpeedTier(selectedProduct)){
+    return getProductVariantForSpeed(selectedProduct, selectedProductSpeed === 'fast' ? 'fast' : 'slow');
+  }
+  return selectedProduct;
+}
+
+function renderModalSpeedSelector(){
+  const box = document.getElementById('modalSpeedSelector');
+  if(!box) return;
+  if(!selectedProduct || typeof isProductEligibleForSpeedTier !== 'function' || !isProductEligibleForSpeedTier(selectedProduct)){
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  const tier = selectedProductSpeed === 'fast' ? 'fast' : 'slow';
+  const slowVar = getProductVariantForSpeed(selectedProduct, 'slow');
+  const fastVar = getProductVariantForSpeed(selectedProduct, 'fast');
+  const disc = getDiscount(selectedProduct);
+  const hasDisc = disc > 0;
+  const slowPrice = formatProductPrice(slowVar, hasDisc);
+  const fastPrice = formatProductPrice(fastVar, hasDisc);
+  const txt = (typeof getSpeedTierTexts === 'function') ? getSpeedTierTexts() : {
+    slowTitle: '🐢 Slow', fastTitle: '⚡ Fast', slowSub: 'Antrean standar', fastSubPrefix: 'Prioritas kilat', chooseLabel: 'Pilih Kecepatan Joki:'
+  };
+  const incTag = (typeof getFastIncrementBadgeText === 'function') ? getFastIncrementBadgeText() : 'Express';
+
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div class="modal-speed-head">
+      <span>⚡ ${escapeHtml(txt.chooseLabel)}</span>
+      <span style="font-size:10px;color:#b45309;background:#fef3c7;padding:2px 7px;border-radius:6px;border:1px solid #fde68a">Fast ${escapeHtml(incTag)}</span>
+    </div>
+    <div class="modal-speed-grid">
+      <button type="button" class="modal-speed-card ${tier === 'slow' ? 'active' : ''}" onclick="setModalProductSpeed('slow')">
+        <div class="modal-speed-card-top">
+          <span>${escapeHtml(txt.slowTitle)}</span>
+          <span class="modal-speed-card-price">${escapeHtml(slowPrice)}</span>
+        </div>
+        <div class="modal-speed-card-sub">${escapeHtml(txt.slowSub)}</div>
+      </button>
+      <button type="button" class="modal-speed-card is-fast ${tier === 'fast' ? 'active' : ''}" onclick="setModalProductSpeed('fast')">
+        <div class="modal-speed-card-top">
+          <span>${escapeHtml(txt.fastTitle)}</span>
+          <span class="modal-speed-card-price">${escapeHtml(fastPrice)}</span>
+        </div>
+        <div class="modal-speed-card-sub">${escapeHtml(txt.fastSubPrefix)} (${escapeHtml(incTag)})</div>
+      </button>
+    </div>
+  `;
+}
+
+function setModalProductSpeed(speed){
+  if(!selectedProduct) return;
+  selectedProductSpeed = (speed === 'fast' && typeof isProductEligibleForSpeedTier === 'function' && isProductEligibleForSpeedTier(selectedProduct))
+    ? 'fast'
+    : 'slow';
+  if(typeof cardSpeedSelections === 'object' && cardSpeedSelections){
+    cardSpeedSelections[selectedProduct.id] = selectedProductSpeed;
+  }
+  const activeProd = getActiveModalSpeedProduct();
+  const disc = getDiscount(selectedProduct);
+  const hasDisc = disc > 0;
+  const oldEl = document.getElementById('modalProductOldPriceText');
+  if(oldEl) oldEl.textContent = formatProductPrice(activeProd, false);
+  const badgeEl = document.getElementById('modalProductSpeedBadge');
+  if(badgeEl){
+    badgeEl.className = `product-speed-chip ${selectedProductSpeed}`;
+    badgeEl.textContent = selectedProductSpeed === 'fast' ? '⚡ Fast' : '🐢 Slow';
+  }
+  renderModalSpeedSelector();
+  renderModalPaymentMethods(selectedPayment);
+  const isTopup = getProductSideMode(selectedProduct) === 'topup';
+  if(!isTopup && typeof updateWA === 'function') updateWA();
+}
+
 function syncModalHeaderPriceForMethod(methodName){
   if(!selectedProduct) return;
   const priceEl = document.getElementById('modalProductPriceText');
   if(!priceEl) return;
-  const baseMinIdr = getDiscountedPrice(selectedProduct.price, selectedProduct);
-  const hasRange = selectedProduct.maxPrice && selectedProduct.maxPrice > selectedProduct.price;
-  const baseMaxIdr = hasRange ? getDiscountedPrice(selectedProduct.maxPrice, selectedProduct) : 0;
-  const info = formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, methodName || selectedPayment, selectedProduct);
+  const activeProd = getActiveModalSpeedProduct();
+  const baseMinIdr = getDiscountedPrice(activeProd.price, activeProd);
+  const hasRange = activeProd.maxPrice && activeProd.maxPrice > activeProd.price;
+  const baseMaxIdr = hasRange ? getDiscountedPrice(activeProd.maxPrice, activeProd) : 0;
+  const info = formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, methodName || selectedPayment, activeProd);
   priceEl.textContent = info.priceText;
   const rangeHintEl = document.getElementById('modalProductRangeHint');
   if(rangeHintEl && hasRange){
@@ -16805,14 +17531,15 @@ function renderModalPaymentMethods(preserveMethod = null){
     ? preserveMethod
     : (methods.length > 0 ? methods[0].name : null);
 
-  const hasProd = typeof selectedProduct !== 'undefined' && selectedProduct;
-  const baseMinIdr = hasProd ? getDiscountedPrice(selectedProduct.price, selectedProduct) : 0;
-  const hasRange = hasProd && selectedProduct.maxPrice && selectedProduct.maxPrice > selectedProduct.price;
-  const baseMaxIdr = hasRange ? getDiscountedPrice(selectedProduct.maxPrice, selectedProduct) : 0;
+  const activeProd = getActiveModalSpeedProduct();
+  const hasProd = !!(activeProd);
+  const baseMinIdr = hasProd ? getDiscountedPrice(activeProd.price, activeProd) : 0;
+  const hasRange = hasProd && activeProd.maxPrice && activeProd.maxPrice > activeProd.price;
+  const baseMaxIdr = hasRange ? getDiscountedPrice(activeProd.maxPrice, activeProd) : 0;
 
   grid.innerHTML = methods.map((m, idx) => {
     const isSel = activeMethod ? (m.name === activeMethod) : (idx === 0);
-    const info = hasProd ? formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, m.name, selectedProduct) : null;
+    const info = hasProd ? formatMethodCheckoutDisplay(baseMinIdr, baseMaxIdr, m.name, activeProd) : null;
     const priceHtml = info ? escapeHtml(info.priceText) : '-';
     const subClass = info && info.isFreeFee ? 'pay-fee-sub free' : 'pay-fee-sub';
     const instantTxt = (currentSelectedCountry === 'SG') ? 'Instant Process' : ((currentSelectedCountry === 'MY') ? 'Proses Segera' : 'Proses Instan');
@@ -26516,7 +27243,7 @@ function updateCartBadge(){
   updateOrderNotifDot();
 }
 
-function addToCart(id, event){
+function addToCart(id, event, speedOverride = null){
   if(event) event.stopPropagation();
   const product = products.find(p=>p.id===id);
   if(!product) return;
@@ -26527,9 +27254,34 @@ function addToCart(id, event){
     return;
   }
   normalizeCartItems();
+  const isEligible = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(product);
+  const resolvedSpeed = isEligible
+    ? ((speedOverride === 'fast' || speedOverride === 'slow') ? speedOverride : (cardSpeedSelections[id] || globalJokiSpeedMode || 'slow'))
+    : 'slow';
+  const effProd = (typeof getProductVariantForSpeed === 'function') ? getProductVariantForSpeed(product, resolvedSpeed) : product;
   const prodName = getProductName(product) || product.name;
+  const speedTag = isEligible ? (resolvedSpeed === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+
   const existingIdx = cart.findIndex(item=>item.id===id);
   if(existingIdx > -1){
+    const prevTier = (cart[existingIdx].speedTier === 'fast') ? 'fast' : 'slow';
+    if(isEligible && speedOverride && prevTier !== resolvedSpeed){
+      cart[existingIdx] = {
+        ...cart[existingIdx],
+        speedTier: resolvedSpeed,
+        price: effProd.price,
+        maxPrice: effProd.maxPrice || 0,
+        priceRaw: effProd.priceRaw || '',
+        countryPrice: effProd.countryPrice || null,
+        countryMaxPrice: effProd.countryMaxPrice || null
+      };
+      saveCart();
+      updateCartBadge();
+      renderCart();
+      renderProducts();
+      showToast(resolvedSpeed === 'fast' ? `⚡ ${prodName} → Fast` : `🐢 ${prodName} → Slow`);
+      return;
+    }
     cart.splice(existingIdx, 1);
     saveCart();
     updateCartBadge();
@@ -26562,11 +27314,12 @@ function addToCart(id, event){
   cart.push({
     id: product.id,
     name: product.name,
-    price: product.price,
-    maxPrice: product.maxPrice || 0,
-    priceRaw: product.priceRaw || '',
-    countryPrice: product.countryPrice || null,
-    countryMaxPrice: product.countryMaxPrice || null,
+    speedTier: resolvedSpeed,
+    price: effProd.price,
+    maxPrice: effProd.maxPrice || 0,
+    priceRaw: effProd.priceRaw || '',
+    countryPrice: effProd.countryPrice || null,
+    countryMaxPrice: effProd.countryMaxPrice || null,
     countryMarkup: product.countryMarkup || null,
     icon: product.icon,
     cat: product.cat,
@@ -26578,11 +27331,40 @@ function addToCart(id, event){
   updateCartBadge();
   renderProducts();
   const toastAdded = (currentSelectedCountry === 'SG')
-    ? `✅ ${prodName} added to cart`
+    ? `✅ ${prodName}${speedTag} added to cart`
     : ((currentSelectedCountry === 'MY')
-      ? `✅ ${prodName} ditambah ke troli`
-      : `✅ ${prodName} ditambahkan ke keranjang`);
+      ? `✅ ${prodName}${speedTag} ditambah ke troli`
+      : `✅ ${prodName}${speedTag} ditambahkan ke keranjang`);
   showToast(toastAdded);
+}
+
+function switchCartItemSpeed(id, newSpeed, opts = {}){
+  const idx = cart.findIndex(item => Number(item.id) === Number(id));
+  if(idx < 0) return;
+  const prod = products.find(p => Number(p.id) === Number(id));
+  if(!prod || typeof isProductEligibleForSpeedTier !== 'function' || !isProductEligibleForSpeedTier(prod)) return;
+  const tier = (newSpeed === 'fast') ? 'fast' : 'slow';
+  if((cart[idx].speedTier || 'slow') === tier) return;
+  const effProd = getProductVariantForSpeed(prod, tier);
+  cart[idx] = {
+    ...cart[idx],
+    speedTier: tier,
+    price: effProd.price,
+    maxPrice: effProd.maxPrice || 0,
+    priceRaw: effProd.priceRaw || '',
+    countryPrice: effProd.countryPrice || null,
+    countryMaxPrice: effProd.countryMaxPrice || null
+  };
+  if(typeof cardSpeedSelections === 'object' && cardSpeedSelections){
+    cardSpeedSelections[prod.id] = tier;
+  }
+  saveCart();
+  updateCartBadge();
+  renderCart();
+  renderProducts();
+  if(!opts.silent){
+    showToast(`${getProductName(prod)} → ${tier === 'fast' ? '⚡ Fast' : '🐢 Slow'}`);
+  }
 }
 
 function removeFromCart(id){
@@ -26637,15 +27419,20 @@ function renderCart(){
     footer.style.display = 'none';
     return;
   }
-  const subtotal = cart.reduce((sum,item)=>sum+(item.price*1),0);
   let totalDiscountAmount = 0;
   let countrySubtotal = 0;
   let countryTotal = 0;
 
   body.innerHTML = cart.map(item=>{
-    const prod = products.find(p => p.id === item.id) || item;
+    const rawProd = products.find(p => p.id === item.id) || item;
+    const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(rawProd);
+    const itemSpeed = (isSpeedElig && item.speedTier === 'fast') ? 'fast' : 'slow';
+    const prod = (typeof getProductVariantForSpeed === 'function')
+      ? getProductVariantForSpeed(rawProd, itemSpeed)
+      : rawProd;
+
     const itemDisc = getDiscount(prod);
-    const itemSub = item.price * 1;
+    const itemSub = Math.max(0, Number(prod.price) || 0);
     const itemDiscAmount = itemDisc > 0 ? Math.round(itemSub * itemDisc / 100) : 0;
     totalDiscountAmount += itemDiscAmount;
     const hasDisc = itemDisc > 0;
@@ -26657,7 +27444,7 @@ function renderCart(){
 
     const imgs = getImagesForProduct(item.id);
     const thumb = imgs.length > 0 ? `<img src="${imgs[0]}" alt="">` : `<span style="font-size:20px">${item.icon}</span>`;
-    const lockState = (typeof getGameLockState === 'function') ? getGameLockState(prod) : { locked: false };
+    const lockState = (typeof getGameLockState === 'function') ? getGameLockState(rawProd) : { locked: false };
     const isItemLockedByRule = !!lockState.locked;
     const isItemRegionLocked = isItemLockedByRule && lockState.reason === 'region_locked';
     const isItemUnavailable = isItemLockedByRule && lockState.reason === 'unavailable';
@@ -26680,18 +27467,28 @@ function renderCart(){
     ` : ''));
     const oldPriceDisplay = formatProductPrice(prod, false);
     const finalPriceDisplay = formatProductPrice(prod, hasDisc);
+    const speedSwitchHtml = isSpeedElig ? `
+      <div class="cart-speed-switch">
+        <button type="button" class="cart-speed-btn ${itemSpeed === 'slow' ? 'active' : ''}" onclick="switchCartItemSpeed(${item.id},'slow')">🐢 Slow</button>
+        <button type="button" class="cart-speed-btn is-fast ${itemSpeed === 'fast' ? 'active' : ''}" onclick="switchCartItemSpeed(${item.id},'fast')">⚡ Fast</button>
+      </div>
+    ` : '';
+    const speedChipHtml = isSpeedElig
+      ? `<span class="product-speed-chip ${itemSpeed}">${itemSpeed === 'fast' ? '⚡ Fast' : '🐢 Slow'}</span>`
+      : '';
 
     return `
-    <div class="cart-item" style="${isItemRegionLocked ? 'background:#fff5f5;border:1px solid #fca5a5;' : (isItemUnavailable ? 'background:#f8fafc;border:1px solid #cbd5e1;' : (isBusy ? 'background:#f8fafc;border:1px solid #bfdbfe;' : ''))}">
+    <div class="cart-item" style="${isItemRegionLocked ? 'background:#fff5f5;border:1px solid #fca5a5;' : (isItemUnavailable ? 'background:#f8fafc;border:1px solid #cbd5e1;' : (isBusy ? 'background:#f8fafc;border:1px solid #bfdbfe;' : (itemSpeed === 'fast' ? 'border:1px solid #fcd34d;background:#fffdf5;' : '')))}">
       <div class="cart-item-thumb">${thumb}</div>
       <div class="cart-item-info">
-        <p class="cart-item-name">${getProductName(item)}</p>
-        <p class="cart-item-meta" style="font-size:11px;color:#64748b;margin:2px 0 4px">${getProductDesc(item)}</p>
+        <p class="cart-item-name">${getProductName(rawProd)}${speedChipHtml}</p>
+        <p class="cart-item-meta" style="font-size:11px;color:#64748b;margin:2px 0 4px">${getProductDesc(rawProd)}</p>
         <div class="cart-item-price-row">
           ${hasDisc ? `<span class="cart-item-price-old">${oldPriceDisplay}</span>` : ''}
           <span class="${hasDisc ? 'cart-item-price-discount' : 'cart-item-price'}">${finalPriceDisplay}</span>
           ${hasDisc ? `<span style="font-size:10px;color:#ef4444;font-weight:700">-${itemDisc}%</span>` : ''}
         </div>
+        ${speedSwitchHtml}
         <div class="cart-item-qty" style="margin-top:5px;display:flex;align-items:center;gap:6px">
           <span style="font-size:11px;font-weight:700;color:#6b7280;background:#f3f4f6;padding:3px 8px;border-radius:6px;border:1px solid #e5e7eb">${t('cartItemQty')}: 1</span>
           <span style="font-size:10px;color:#9ca3af">• ${t('cartItemMax')}</span>
@@ -26962,7 +27759,12 @@ function checkoutCart(){
   let countrySubtotal = 0;
   let countryTotal = 0;
   const itemsText = cart.map(item=>{
-    const prod = products.find(p => Number(p.id) === Number(item.id)) || item;
+    const rawProd = products.find(p => Number(p.id) === Number(item.id)) || item;
+    const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(rawProd);
+    const itemSpeed = (isSpeedElig && item.speedTier === 'fast') ? 'fast' : 'slow';
+    const prod = (typeof getProductVariantForSpeed === 'function')
+      ? getProductVariantForSpeed(rawProd, itemSpeed)
+      : rawProd;
     const itemDisc = getDiscount(prod);
     const itemSub = Math.max(0, Number(prod.price) || 0);
     subtotal += itemSub;
@@ -26973,7 +27775,8 @@ function checkoutCart(){
     const discCountry = getCountryDiscountedPrice(prod, currentSelectedCountry, false);
     countrySubtotal += origCountry;
     countryTotal += (hasDisc ? discCountry : origCountry);
-    const locItemName = getProductName(prod);
+    const speedTag = isSpeedElig ? (itemSpeed === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+    const locItemName = `${getProductName(rawProd)}${speedTag}`;
     const priceDisplay = formatProductPrice(prod, hasDisc);
     return `• ${locItemName} = ${priceDisplay}${hasDisc ? ` (${t('cartDiscount')} ${itemDisc}%)` : ''}`;
   }).join('\n');
@@ -26986,8 +27789,20 @@ function checkoutCart(){
   const adjustedCountryTotal = (cCodeCart === 'ID') ? total : methodDisplay.minCountryAmt;
 
   const mappedItems = cart.map(item => {
-    const pr = products.find(p => Number(p.id) === Number(item.id)) || item;
-    return {id: item.id, name: getProductName(pr), qty:item.qty, price: Math.max(0, Number(pr.price) || 0), cat: item.cat, serviceType: getProductSideMode(pr)};
+    const rawPr = products.find(p => Number(p.id) === Number(item.id)) || item;
+    const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(rawPr);
+    const itemSpeed = (isSpeedElig && item.speedTier === 'fast') ? 'fast' : 'slow';
+    const pr = (typeof getProductVariantForSpeed === 'function') ? getProductVariantForSpeed(rawPr, itemSpeed) : rawPr;
+    const speedTag = isSpeedElig ? (itemSpeed === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+    return {
+      id: item.id,
+      name: `${getProductName(rawPr)}${speedTag}`,
+      speedTier: itemSpeed,
+      qty: item.qty,
+      price: Math.max(0, Number(pr.price) || 0),
+      cat: item.cat,
+      serviceType: getProductSideMode(rawPr)
+    };
   });
 
   if(isPureTopup){
@@ -27077,7 +27892,12 @@ function confirmCartMapStepAndSendWA(){
   let countrySubtotal = 0;
   let countryTotal = 0;
   const itemsText = cart.map(item=>{
-    const prod = products.find(p => Number(p.id) === Number(item.id)) || item;
+    const rawProd = products.find(p => Number(p.id) === Number(item.id)) || item;
+    const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(rawProd);
+    const itemSpeed = (isSpeedElig && item.speedTier === 'fast') ? 'fast' : 'slow';
+    const prod = (typeof getProductVariantForSpeed === 'function')
+      ? getProductVariantForSpeed(rawProd, itemSpeed)
+      : rawProd;
     const itemDisc = getDiscount(prod);
     const itemSub = Math.max(0, Number(prod.price) || 0);
     subtotal += itemSub;
@@ -27088,7 +27908,8 @@ function confirmCartMapStepAndSendWA(){
     const discCountry = getCountryDiscountedPrice(prod, currentSelectedCountry, false);
     countrySubtotal += origCountry;
     countryTotal += (hasDisc ? discCountry : origCountry);
-    const locItemName = getProductName(prod);
+    const speedTag = isSpeedElig ? (itemSpeed === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+    const locItemName = `${getProductName(rawProd)}${speedTag}`;
     const priceDisplay = formatProductPrice(prod, hasDisc);
     return `• ${locItemName} = ${priceDisplay}${hasDisc ? ` (${t('cartDiscount')} ${itemDisc}%)` : ''}`;
   }).join('\n');
@@ -27099,10 +27920,23 @@ function confirmCartMapStepAndSendWA(){
   const countryDiscAmount = Math.max(0, countrySubtotal - countryTotal);
   const cCodeCart = currentSelectedCountry || 'ID';
   const adjustedCountryTotal = (cCodeCart === 'ID') ? total : methodDisplay.minCountryAmt;
+  const extraCartForeign = (cCodeCart !== 'ID') ? Math.max(0, Math.round((adjustedCountryTotal - countryTotal) * 100) / 100) : methodFeeIdr;
 
   const mappedItems = cart.map(item => {
-    const pr = products.find(p => Number(p.id) === Number(item.id)) || item;
-    return {id: item.id, name: getProductName(pr), qty:item.qty, price: Math.max(0, Number(pr.price) || 0), cat: item.cat, serviceType: getProductSideMode(pr)};
+    const rawPr = products.find(p => Number(p.id) === Number(item.id)) || item;
+    const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(rawPr);
+    const itemSpeed = (isSpeedElig && item.speedTier === 'fast') ? 'fast' : 'slow';
+    const pr = (typeof getProductVariantForSpeed === 'function') ? getProductVariantForSpeed(rawPr, itemSpeed) : rawPr;
+    const speedTag = isSpeedElig ? (itemSpeed === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+    return {
+      id: item.id,
+      name: `${getProductName(rawPr)}${speedTag}`,
+      speedTier: itemSpeed,
+      qty: item.qty,
+      price: Math.max(0, Number(pr.price) || 0),
+      cat: item.cat,
+      serviceType: getProductSideMode(rawPr)
+    };
   });
 
   let text = `${t('waGreeting')}:\n\n${itemsText}\n\n`;
@@ -27335,6 +28169,7 @@ function openAdmin(){
     renderAdminSocialInputs();
     renderAdminFooterInputs();
     renderAdminJokiRulesInputs();
+    if(typeof renderAdminJokiSpeedPanel === 'function') renderAdminJokiSpeedPanel();
     switchAdminSocialSubTab('social');
     onAdminCountrySelectChange();
     if(typeof updateSnapshotStatusUI === 'function') updateSnapshotStatusUI();
@@ -29029,10 +29864,75 @@ function formatProductSoldText(count){
 // Muat cache bank data lokal
 loadSalesBankLocal();
 
+function setGlobalJokiSpeedMode(mode){
+  globalJokiSpeedMode = (mode === 'fast') ? 'fast' : 'slow';
+  safeSetItem('norxstore_joki_speed_mode', globalJokiSpeedMode);
+  cardSpeedSelections = {};
+  renderProducts();
+}
+
+function setCardSpeedSelection(pid, speed, event){
+  if(event) event.stopPropagation();
+  const prod = Array.isArray(products) ? products.find(p => Number(p.id) === Number(pid)) : null;
+  if(!prod || typeof isProductEligibleForSpeedTier !== 'function' || !isProductEligibleForSpeedTier(prod)) return;
+  const tier = (speed === 'fast') ? 'fast' : 'slow';
+  cardSpeedSelections[prod.id] = tier;
+
+  const inCartItem = Array.isArray(cart) ? cart.find(it => Number(it.id) === Number(pid)) : null;
+  if(inCartItem && typeof switchCartItemSpeed === 'function'){
+    switchCartItemSpeed(prod.id, tier, { silent: true });
+    return;
+  }
+
+  const cardEl = document.getElementById('prodCard_' + prod.id);
+  if(cardEl){
+    cardEl.outerHTML = renderProductCard(prod, getDiscount(prod), 0);
+    if(typeof initProdTouch === 'function') initProdTouch(prod.id);
+  } else {
+    renderProducts();
+  }
+}
+
+function renderJokiSpeedBar(activeSide, filteredItems){
+  const bar = document.getElementById('jokiSpeedSwitchBar');
+  if(!bar) return;
+  const cfg = (typeof getJokiSpeedConfig === 'function') ? getJokiSpeedConfig() : null;
+  const hasEligible = Array.isArray(filteredItems) && filteredItems.some(p => typeof isProductEligibleForSpeedTier === 'function' && isProductEligibleForSpeedTier(p, cfg));
+  if(activeSide !== 'joki' || !cfg || cfg.enabled === false || !hasEligible){
+    bar.style.display = 'none';
+    bar.innerHTML = '';
+    return;
+  }
+  const txt = (typeof getSpeedTierTexts === 'function') ? getSpeedTierTexts() : {
+    slowTitle: '🐢 Slow', fastTitle: '⚡ Fast', slowSub: 'Antrean standar · Harga hemat', fastSubPrefix: 'Prioritas kilat'
+  };
+  const incTag = (typeof getFastIncrementBadgeText === 'function') ? getFastIncrementBadgeText(cfg) : 'Express';
+  const mode = (globalJokiSpeedMode === 'fast') ? 'fast' : 'slow';
+  bar.style.display = 'block';
+  bar.innerHTML = `
+    <div class="joki-speed-track">
+      <button type="button" class="joki-speed-tab ${mode === 'slow' ? 'active' : ''}" onclick="setGlobalJokiSpeedMode('slow')">
+        <span class="joki-speed-tab-title">${escapeHtml(txt.slowTitle)}</span>
+        <span class="joki-speed-tab-sub">${escapeHtml(txt.slowSub)}</span>
+      </button>
+      <button type="button" class="joki-speed-tab is-fast ${mode === 'fast' ? 'active' : ''}" onclick="setGlobalJokiSpeedMode('fast')">
+        <span class="joki-speed-tab-title">${escapeHtml(txt.fastTitle)} <span style="font-size:10px;background:#fef3c7;color:#b45309;padding:1px 6px;border-radius:6px;border:1px solid #fde68a">${escapeHtml(incTag)}</span></span>
+        <span class="joki-speed-tab-sub">${escapeHtml(txt.fastSubPrefix)}</span>
+      </button>
+    </div>
+  `;
+}
+
 function renderProductCard(p, discount, idx){
   const disc = (discount !== undefined && discount !== null) ? discount : getDiscount(p);
   const hasDisc = disc > 0;
   const isTopup = getProductSideMode(p) === 'topup';
+  const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(p);
+  const cardSpeed = (isSpeedElig && globalJokiSpeedMode === 'fast') ? 'fast' : 'slow';
+  const displayProd = (isSpeedElig && typeof getProductVariantForSpeed === 'function')
+    ? getProductVariantForSpeed(p, cardSpeed)
+    : p;
+
   const imgs = getImagesForProduct(p.id);
   const hasImgs = imgs.length > 0;
   const isAboveFold = (idx === undefined || idx < 8);
@@ -29044,14 +29944,14 @@ function renderProductCard(p, discount, idx){
   `).join('') : (!imagesDataReady ? `
     <div class="product-img-slide"><div class="skel" style="width:100%;height:100%;position:absolute;inset:0"></div></div>
   ` : (isTopup ? `
-    <div class="product-img-slide" onclick="openModal(${p.id})">
+    <div class="product-img-slide" onclick="openModal(${p.id}, '${cardSpeed}')">
       <div class="topup-art-tile" data-cat="${escapeHtml(p.cat || 'all')}">
         <div class="topup-art-icon-ring">${p.icon || '💎'}</div>
         <span class="topup-art-tag">${escapeHtml(p.subgroup ? localizeSubgroupName(p.subgroup) : (t('viaUidTag') || '⚡ Via UID & Server'))}</span>
       </div>
     </div>
   ` : `
-    <div class="product-img-slide" onclick="openModal(${p.id})"><span class="emoji-fallback">${p.icon}</span></div>
+    <div class="product-img-slide" onclick="openModal(${p.id}, '${cardSpeed}')"><span class="emoji-fallback">${p.icon}</span></div>
   `));
   const imgDots = hasImgs && imgs.length > 1 ? `
     <div class="img-nav-dots">${imgs.map((_,i)=>`<button class="img-nav-dot ${i===0?'active':''}" onclick="scrollProdImg(${p.id},${i},event)"></button>`).join('')}</div>
@@ -29108,7 +30008,10 @@ function renderProductCard(p, discount, idx){
 
   const infoOnclick = isGameLocked
     ? `showToast(getGameLockState('${escapeHtml(p.cat)}','${escapeHtml(getProductSideMode(p))}').toast)`
-    : (isLocked ? (isSold ? `showToast('${t('soldBadge')} - ${t('soldBtn')}')` : (isReserved ? `showToast(t('accountReservedToast'))` : `showToast(t('orderProcessingNotice'))`)) : `openModal(${p.id})`);
+    : (isLocked ? (isSold ? `showToast('${t('soldBadge')} - ${t('soldBtn')}')` : (isReserved ? `showToast(t('accountReservedToast'))` : `showToast(t('orderProcessingNotice'))`)) : `openModal(${p.id}, '${cardSpeed}')`);
+
+  const speedCardSwitchHtml = '';
+  const speedChipHtml = '';
 
   return `
   <div class="product-card ${hasDisc ? 'has-discount' : ''}" id="prodCard_${p.id}" style="${isLocked ? 'opacity:.85' : ''}">
@@ -29123,12 +30026,13 @@ function renderProductCard(p, discount, idx){
       ${imgDots}
     </div>
     <div class="product-info" onclick="${infoOnclick}" style="cursor:${isLocked ? 'default' : 'pointer'}">
-      <p class="product-name">${getProductName(p)}</p>
+      <p class="product-name">${getProductName(p)}${speedChipHtml}</p>
       <div class="price-row">
-        ${hasDisc ? `<span class="product-price-old">${formatProductPrice(p, false)}</span>` : ''}
-        <span class="${hasDisc ? 'product-price-discount' : 'product-price'}">${formatProductPrice(p, hasDisc)}</span>
+        ${hasDisc ? `<span class="product-price-old">${formatProductPrice(displayProd, false)}</span>` : ''}
+        <span class="${hasDisc ? 'product-price-discount' : 'product-price'}" ${cardSpeed === 'fast' && !hasDisc ? 'style="color:#d97706"' : ''}>${formatProductPrice(displayProd, hasDisc)}</span>
         ${hasDisc ? `<span class="product-disc-pill">🔥 -${disc}%</span>` : ''}
       </div>
+      ${speedCardSwitchHtml}
       <div class="product-sold-row">
         <span class="product-sold-pill">
           <span class="product-sold-fire">🔥</span>
@@ -29141,11 +30045,11 @@ function renderProductCard(p, discount, idx){
           ? `<button type="button" class="buy-now-btn" style="background:${lockedBtnBg};color:#fff;font-weight:800;cursor:pointer" onclick="switchToAllowedRegionForGame('${escapeHtml(p.cat)}','${escapeHtml(getProductSideMode(p))}')">${escapeHtml(lockedBtnText)}</button>`
           : (isLocked
             ? `<button class="buy-now-btn" style="background:${lockedBtnBg};cursor:not-allowed;color:#fff;font-weight:700;opacity:.95" disabled>${lockedBtnText}</button>`
-            : `<button class="buy-now-btn" onclick="openModal(${p.id})">${t('btnBuy')}</button>
+            : `<button class="buy-now-btn" onclick="openModal(${p.id}, '${cardSpeed}')">${t('btnBuy')}</button>
                ${p.isAccount ? '' : (
                   cart.some(item => item.id === p.id)
-                    ? `<button class="add-cart-btn added" onclick="addToCart(${p.id}, event)" title="${t('btnInCart')}" style="background:#f3f4f6;color:#374151;border-color:#d1d5db"><span style="font-size:12px;font-weight:800;line-height:1;margin-right:3px">✓</span>${t('btnInCart')}</button>`
-                    : `<button class="add-cart-btn" onclick="addToCart(${p.id}, event)"><span style="font-size:12px;font-weight:800;line-height:1;margin-right:2px">+</span>${t('btnAddCart')}</button>`
+                    ? `<button class="add-cart-btn added" onclick="addToCart(${p.id}, event, '${cardSpeed}')" title="${t('btnInCart')}" style="background:#f3f4f6;color:#374151;border-color:#d1d5db"><span style="font-size:12px;font-weight:800;line-height:1;margin-right:3px">✓</span>${t('btnInCart')}</button>`
+                    : `<button class="add-cart-btn" onclick="addToCart(${p.id}, event, '${cardSpeed}')"><span style="font-size:12px;font-weight:800;line-height:1;margin-right:2px">+</span>${t('btnAddCart')}</button>`
                )}`)
         }
       </div>
@@ -29247,6 +30151,7 @@ function renderProducts(filter, subFilter){
 
   if(activeSide === 'topup' && currentCatFilter === 'all' && !query && !isExplicitAllCatalogView){
     renderGenshinRegionPolicyBanner([], activeSide);
+    renderJokiSpeedBar(activeSide, []);
     renderGameSelectorHub(sideProducts, activeSide, grid);
     return;
   }
@@ -29272,6 +30177,7 @@ function renderProducts(filter, subFilter){
     );
   }
   renderGenshinRegionPolicyBanner(filtered, activeSide);
+  renderJokiSpeedBar(activeSide, filtered);
 
   if(filtered.length === 0){
     const emptyMsg = (currentSelectedCountry === 'SG')
@@ -30209,7 +31115,7 @@ function renderOrderMapConditionBlock(order){
   return noteHtml ? `<div class="order-map-photos-wrap">${noteHtml}</div>` : '';
 }
 
-function openModal(id){
+function openModal(id, initialSpeed = null){
   const candProd = products.find(p=>p.id===id);
   if(!candProd) return;
   const modalLockState = (typeof getGameLockState === 'function') ? getGameLockState(candProd) : { locked: false };
@@ -30233,25 +31139,35 @@ function openModal(id){
     return;
   }
   selectedProduct = candProd;
+  const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(candProd);
+  const initCandidate = (initialSpeed === 'fast' || initialSpeed === 'slow')
+    ? initialSpeed
+    : (cardSpeedSelections[id] || globalJokiSpeedMode || 'slow');
+  selectedProductSpeed = (isSpeedElig && initCandidate === 'fast') ? 'fast' : 'slow';
+
   selectedPayment = null;
   resetMapConditionStep('modal');
   const isTopup = getProductSideMode(selectedProduct) === 'topup';
+  const activeModalProd = getActiveModalSpeedProduct();
   const discount = getDiscount(selectedProduct);
   const hasDisc = discount > 0;
-  const hasRange = selectedProduct.maxPrice && selectedProduct.maxPrice > selectedProduct.price;
-  const oldPriceFormatted = formatProductPrice(selectedProduct, false);
-  const finalPriceFormatted = formatProductPrice(selectedProduct, hasDisc);
+  const hasRange = activeModalProd.maxPrice && activeModalProd.maxPrice > activeModalProd.price;
+  const oldPriceFormatted = formatProductPrice(activeModalProd, false);
+  const finalPriceFormatted = formatProductPrice(activeModalProd, hasDisc);
   const imgs = getImagesForProduct(id);
   const hasProdImgs = imgs.length > 0;
   const thumbImg = hasProdImgs ? `<img src="${imgs[0]}" alt="" title="${t('viewFullPhoto')}">` : `<span style="font-size:22px">${selectedProduct.icon}</span>`;
   const soldCount = getProductSoldCount(selectedProduct);
   const soldText = formatProductSoldText(soldCount);
+  const speedChipHtml = isSpeedElig
+    ? `<span id="modalProductSpeedBadge" class="product-speed-chip ${selectedProductSpeed}">${selectedProductSpeed === 'fast' ? '⚡ Fast' : '🐢 Slow'}</span>`
+    : '';
   document.getElementById('modalProduct').innerHTML=`
     <div class="modal-thumb" ${hasProdImgs ? `onclick="openProductImageViewer(${id},0)" style="cursor:pointer" title="${t('viewFullPhoto')}"` : (isTopup ? 'style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)"' : '')}>${thumbImg}</div>
     <div class="modal-detail">
-      <p class="name">${getProductName(selectedProduct)}</p>
+      <p class="name">${getProductName(selectedProduct)}${speedChipHtml}</p>
       <div class="price-row" style="align-items:center;flex-wrap:wrap;gap:6px">
-        ${hasDisc ? `<span class="price-old">${oldPriceFormatted}</span>` : ''}
+        ${hasDisc ? `<span class="price-old" id="modalProductOldPriceText">${oldPriceFormatted}</span>` : ''}
         <p class="${hasDisc ? 'price-discount' : 'price'}" id="modalProductPriceText" ${isTopup && !hasDisc ? 'style="color:#0284c7"' : ''}>${finalPriceFormatted}</p>
         ${hasDisc ? `<span class="discount-tag">-${discount}%</span>` : ''}
         <span class="modal-sold-pill">🔥 ${soldText}</span>
@@ -30303,6 +31219,7 @@ function openModal(id){
 
   if(typeof updateCheckoutTopupStaticLabels === 'function') updateCheckoutTopupStaticLabels();
 
+  if(typeof renderModalSpeedSelector === 'function') renderModalSpeedSelector();
   renderModalPaymentMethods();
   document.querySelectorAll('#adminGridModal .admin-option').forEach(el=>el.classList.remove('selected'));
   selectedModalAdmin=null;
@@ -30338,13 +31255,18 @@ function updateWA(){
   if(!selectedProduct||!selectedPayment||!selectedModalAdmin)return;
   const isTopup = getProductSideMode(selectedProduct) === 'topup';
   if(isTopup) return;
+  const activeModalProd = getActiveModalSpeedProduct();
+  const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(selectedProduct);
+  const tier = (isSpeedElig && selectedProductSpeed === 'fast') ? 'fast' : 'slow';
+  const speedTag = isSpeedElig ? (tier === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+
   const discount = getDiscount(selectedProduct);
-  const hasRange = selectedProduct.maxPrice && selectedProduct.maxPrice > selectedProduct.price;
-  const discMin = getDiscountedPrice(selectedProduct.price, selectedProduct);
-  const discMax = hasRange ? getDiscountedPrice(selectedProduct.maxPrice, selectedProduct) : 0;
-  const methodInfo = formatMethodCheckoutDisplay(discMin, discMax, selectedPayment, selectedProduct);
+  const hasRange = activeModalProd.maxPrice && activeModalProd.maxPrice > activeModalProd.price;
+  const discMin = getDiscountedPrice(activeModalProd.price, activeModalProd);
+  const discMax = hasRange ? getDiscountedPrice(activeModalProd.maxPrice, activeModalProd) : 0;
+  const methodInfo = formatMethodCheckoutDisplay(discMin, discMax, selectedPayment, activeModalProd);
   const priceDisplay = methodInfo.priceText;
-  let text = `${t('waGreeting')} ${getProductName(selectedProduct)}`;
+  let text = `${t('waGreeting')} ${getProductName(selectedProduct)}${speedTag}`;
   if(discount > 0){
     text += ` (${t('cartDiscount')} ${discount}%)`;
   }
@@ -30539,12 +31461,25 @@ function confirmModalMapStepAndSendWA(){
       renderCart();
     }
     renderProducts();
-    const baseDiscPrice = getDiscountedPrice(selectedProduct.price, selectedProduct);
-    const methodInfo = formatMethodCheckoutDisplay(baseDiscPrice, 0, selectedPayment, selectedProduct);
+    const activeModalProd = getActiveModalSpeedProduct();
+    const isSpeedElig = (typeof isProductEligibleForSpeedTier === 'function') && isProductEligibleForSpeedTier(selectedProduct);
+    const tier = (isSpeedElig && selectedProductSpeed === 'fast') ? 'fast' : 'slow';
+    const speedTag = isSpeedElig ? (tier === 'fast' ? ' [⚡ Fast]' : ' [🐢 Slow]') : '';
+
+    const baseDiscPrice = getDiscountedPrice(activeModalProd.price, activeModalProd);
+    const methodInfo = formatMethodCheckoutDisplay(baseDiscPrice, 0, selectedPayment, activeModalProd);
     const finalPriceIdr = methodInfo.minAdjIdr;
     const adminObj = WA_NUMBERS.find(a => a.number === selectedModalAdmin);
     createOrder(
-      [{id: selectedProduct.id, name: (getProductName(selectedProduct) || selectedProduct.name), qty:1, price:selectedProduct.price, cat: selectedProduct.cat, serviceType: 'joki'}],
+      [{
+        id: selectedProduct.id,
+        name: `${getProductName(selectedProduct) || selectedProduct.name}${speedTag}`,
+        speedTier: tier,
+        qty: 1,
+        price: activeModalProd.price,
+        cat: selectedProduct.cat,
+        serviceType: 'joki'
+      }],
       finalPriceIdr,
       selectedPayment,
       adminObj ? adminObj.name : '',
@@ -32335,6 +33270,9 @@ function switchAdminJokiSubTab(subtab){
     if(typeof adminGameRulesActiveSide !== 'undefined') adminGameRulesActiveSide = 'joki';
     if(typeof renderAdminGameRulesUI === 'function') renderAdminGameRulesUI();
     renderAdminProductList();
+  } else if(currentAdminJokiSubTab === 'pricing'){
+    if(typeof renderAdminJokiSpeedPanel === 'function') renderAdminJokiSpeedPanel();
+    if(typeof updatePriceAdjustPreview === 'function') updatePriceAdjustPreview();
   }
 }
 
