@@ -10776,13 +10776,14 @@ const DEFAULT_PASSWORD = 'norxstore2026';
 function safeSetItem(key, value){
   try { localStorage.setItem(key, value); return true; }
   catch(e) {
+    // Jangan pernah menghapus norxstore_custom_images agar foto produk admin tetap instan saat refresh
     const heavyCacheKeys = [
       'norxstore_backup_snapshot',
       'norxstore_images_cache',
       'norxstore_reviews_cache',
-      'norxstore_custom_images'
+      'norxstore_orders_cache'
     ];
-    if(!heavyCacheKeys.includes(key)){
+    if(!heavyCacheKeys.includes(key) && key !== 'norxstore_custom_images'){
       for(const evictKey of heavyCacheKeys){
         try {
           localStorage.removeItem(evictKey);
@@ -10831,12 +10832,28 @@ function openNorxIDB(){
 function saveImagesCache(data){
   if(!data || typeof data !== 'object') return;
   try {
-    const serialized = JSON.stringify(data);
-    safeSetItem('norxstore_images_cache', serialized);
+    // Simpan ke localStorage hanya entri non-default yang belum ada di norxstore_custom_images agar tidak menggandakan base64 & memenuhi kuota 5MB
+    const leanCache = {};
+    for(const k in data){
+      if(!Array.isArray(data[k])) continue;
+      if(typeof customProductImages === 'object' && customProductImages && (Array.isArray(customProductImages[k]) || Array.isArray(customProductImages[String(k)]))){
+        continue;
+      }
+      const def = (typeof DEFAULT_PRODUCT_IMAGES === 'object' && DEFAULT_PRODUCT_IMAGES) ? DEFAULT_PRODUCT_IMAGES[k] : null;
+      if(Array.isArray(def) && def.length === data[k].length && def.every((v, idx) => v === data[k][idx])){
+        continue;
+      }
+      leanCache[k] = data[k];
+    }
+    if(Object.keys(leanCache).length > 0){
+      safeSetItem('norxstore_images_cache', JSON.stringify(leanCache));
+    } else {
+      safeRemoveItem('norxstore_images_cache');
+    }
   } catch(e){
     console.warn('LocalStorage notice for images cache:', e);
   }
-  // Selalu simpan ke IndexedDB (kapasitas puluhan MB tanpa batasan 5MB browser)
+  // Selalu simpan lengkap ke IndexedDB (kapasitas puluhan MB tanpa batasan 5MB browser)
   openNorxIDB().then(db => {
     if(!db) return;
     try {
@@ -20334,6 +20351,15 @@ function resetAdminSocialAndFooterConfig(){
 
 const DEFAULT_REVIEW_PHOTOS = ['/rev_0.jpg', '/rev_1.jpg', '/rev_2.jpg', '/rev_3.jpg', '/rev_4.jpg'];
 
+let hasLocalCustomImgsCache = (function(){
+  try {
+    const raw = safeGetItem('norxstore_custom_images', null);
+    if(!raw) return false;
+    const parsed = JSON.parse(raw);
+    return !!(parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0);
+  } catch(e){ return false; }
+})();
+
 let customProductImages = (function(){
   try {
     const raw = safeGetItem('norxstore_custom_images', null);
@@ -20362,7 +20388,9 @@ function saveCustomImagesLocal(preserveTs){
 }
 
 function syncCustomImagesToCloud(targetProdId){
-  const nowTs = Number(safeGetItem('norxstore_images_updated_at', '0')) || Date.now();
+  const nowTs = Date.now();
+  window._norxPendingImagesWriteTs = nowTs;
+  window._norxPendingImagesWriteAt = Date.now();
   safeSetItem('norxstore_images_updated_at', String(nowTs));
   const emptyIds = Object.keys(customProductImages || {}).filter(k => Array.isArray(customProductImages[k]) && customProductImages[k].length === 0);
   const fullPayload = {
@@ -20409,6 +20437,97 @@ function syncCustomImagesToCloud(targetProdId){
       fbDB.ref('norxstore/images').set(productImagesCache).catch(()=>{});
     } catch(e){}
   }
+}
+
+function applyCloudImagesConfig(val){
+  const wasReady = !!imagesDataReady;
+  if(!val || typeof val !== 'object'){
+    if(!imagesDataReady){
+      imagesDataReady = true;
+      renderProducts();
+      tryHideSplash();
+    }
+    return false;
+  }
+  const cloudImgTs = Number(val.updatedAt || 0);
+  const pendingImgWriteTs = Number(window._norxPendingImagesWriteTs || 0);
+  const pendingImgWriteAt = Number(window._norxPendingImagesWriteAt || 0);
+  // Lindungi penulisan foto yang sedang berlangsung di sesi ini agar tidak tertimpa echo cache lama
+  if(pendingImgWriteTs > 0 && (Date.now() - pendingImgWriteAt) < 10000 && cloudImgTs > 0 && cloudImgTs < pendingImgWriteTs - 500){
+    if(!imagesDataReady){
+      imagesDataReady = true;
+      renderProducts();
+      tryHideSplash();
+    }
+    return false;
+  }
+  if(pendingImgWriteTs > 0 && cloudImgTs >= pendingImgWriteTs - 500){
+    window._norxPendingImagesWriteTs = 0;
+  }
+
+  const cloudCustomImgs = val.images;
+  const emptyIds = Array.isArray(val.emptyIds) ? val.emptyIds : [];
+  let hasImgChange = false;
+  if(cloudCustomImgs && typeof cloudCustomImgs === 'object'){
+    for(const k in cloudCustomImgs){
+      if(Array.isArray(cloudCustomImgs[k])){
+        customProductImages[k] = [...cloudCustomImgs[k]];
+        productImagesCache[k] = [...cloudCustomImgs[k]];
+        const p = Array.isArray(products) ? products.find(p => p.id == k) : null;
+        if(p) p.images = [...cloudCustomImgs[k]];
+        hasImgChange = true;
+      }
+    }
+  }
+  emptyIds.forEach(k => {
+    customProductImages[k] = [];
+    productImagesCache[k] = [];
+    const p = Array.isArray(products) ? products.find(p => p.id == k) : null;
+    if(p) p.images = [];
+    hasImgChange = true;
+  });
+
+  imagesDataReady = true;
+  if(hasImgChange){
+    if(cloudImgTs) safeSetItem('norxstore_images_updated_at', String(cloudImgTs));
+    saveCustomImagesLocal(true);
+    saveImagesCache(productImagesCache);
+    preloadVisibleProductImages();
+    renderProducts();
+    if(isAdminOpen()){
+      if(typeof renderAdminImgList === 'function') renderAdminImgList();
+      if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
+      if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
+    }
+  } else if(!wasReady){
+    preloadVisibleProductImages();
+    renderProducts();
+  }
+  tryHideSplash();
+  return hasImgChange;
+}
+
+let _lastRestImagesSyncAt = 0;
+function syncCustomImagesFromCloudRest(force = false){
+  try {
+    if(typeof fetch !== 'function') return;
+    const now = Date.now();
+    if(!force && (now - _lastRestImagesSyncAt) < 1500) return;
+    _lastRestImagesSyncAt = now;
+    fetch(RTDB_CONFIG_IMAGES_URL + '?t=' + now, { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(val => {
+        applyCloudImagesConfig(val);
+      })
+      .catch(()=>{})
+      .finally(()=>{
+        if(!imagesDataReady){
+          imagesDataReady = true;
+          renderProducts();
+          tryHideSplash();
+        }
+      });
+  } catch(e){}
 }
 
 function getProductImages(){
@@ -20482,6 +20601,8 @@ function preloadVisibleProductImages(){
   try {
     const list = (Array.isArray(products) ? products : []).slice(0, 4);
     list.forEach(p => {
+      const hasConfirmedCustomImg = !!(customProductImages && (Array.isArray(customProductImages[p.id]) || Array.isArray(customProductImages[String(p.id)])));
+      if(!imagesDataReady && !hasConfirmedCustomImg) return;
       const imgs = getImagesForProduct(p.id);
       if(imgs && imgs[0]){
         const img = new Image();
@@ -20930,15 +21051,26 @@ function isAdminOpen(){
 
 let splashHidden = false;
 let productsDataReady = Array.isArray(products) && products.length > 0;
-let imagesDataReady = true;
+let imagesDataReady = !!hasLocalCustomImgsCache;
 
-preloadVisibleProductImages();
+// Safety timeout: jika perangkat offline dan belum ada cache lokal/IDB, tetap tampilkan gambar setelah 1.8 detik
+setTimeout(() => {
+  if(!imagesDataReady){
+    imagesDataReady = true;
+    if(typeof renderProducts === 'function') renderProducts();
+    tryHideSplash();
+  }
+}, 1800);
+
+if(imagesDataReady) preloadVisibleProductImages();
 
 function idlePreloadRemainingImages(){
   const run = () => {
     try {
       const list = (Array.isArray(products) ? products : []).slice(4, 16);
       list.forEach(p => {
+        const hasConfirmedCustomImg = !!(customProductImages && (Array.isArray(customProductImages[p.id]) || Array.isArray(customProductImages[String(p.id)])));
+        if(!imagesDataReady && !hasConfirmedCustomImg) return;
         const imgs = getImagesForProduct(p.id);
         if(imgs && imgs[0]){
           const img = new Image();
@@ -20970,10 +21102,15 @@ function idlePreloadRemainingImages(){
             if(Array.isArray(customData[k])){
               customProductImages[k] = [...customData[k]];
               productImagesCache[k] = [...customData[k]];
+              const p = Array.isArray(products) ? products.find(pr => pr.id == k) : null;
+              if(p) p.images = [...customData[k]];
             }
           }
           imagesDataReady = true;
+          saveCustomImagesLocal(true);
+          preloadVisibleProductImages();
           renderProducts();
+          tryHideSplash();
           if(isAdminOpen()){
             if(typeof renderAdminImgList === 'function') renderAdminImgList();
             if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
@@ -20991,9 +21128,10 @@ function idlePreloadRemainingImages(){
               productImagesCache[k] = idbData[k];
             }
           }
-          imagesDataReady = true;
-          preloadVisibleProductImages();
-          renderProducts();
+          if(imagesDataReady){
+            preloadVisibleProductImages();
+            renderProducts();
+          }
         }
       };
     } catch(e){}
@@ -21105,15 +21243,17 @@ fbDB.ref('norxstore/images').on('value', snap=>{
       }
     }
   }
-  imagesDataReady = true;
   saveImagesCache(productImagesCache);
-  preloadProductImages();
-  renderProducts();
-  if(isAdminOpen()){
-    if(typeof renderAdminImgList === 'function') renderAdminImgList();
-    if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
+  // Jangan buka imagesDataReady dari node lama norxstore/images agar tidak memunculkan foto AI sejenak sebelum __config_images__ tiba
+  if(imagesDataReady){
+    preloadProductImages();
+    renderProducts();
+    if(isAdminOpen()){
+      if(typeof renderAdminImgList === 'function') renderAdminImgList();
+      if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
+    }
+    tryHideSplash();
   }
-  tryHideSplash();
 });
 fbDB.ref('norxstore/reviewPhotos').on('value', snap=>{
   const val = snap.val();
@@ -25538,50 +25678,7 @@ fbDB.ref('norxstore/orders/__config_admin_notif_history__').on('value', snap => 
 
 fbDB.ref('norxstore/orders/__config_images__').on('value', snap => {
   try {
-    const val = snap.val();
-    if(!val || typeof val !== 'object') return;
-    const cloudImgTs = Number(val.updatedAt || 0);
-    const localImgTs = Number(safeGetItem('norxstore_images_updated_at', '0')) || 0;
-    if(localImgTs > 0 && cloudImgTs < localImgTs - 1500){
-      if(!window._norxAutoRepushedImages){
-        window._norxAutoRepushedImages = true;
-        if(typeof syncCustomImagesToCloud === 'function') syncCustomImagesToCloud();
-      }
-      return;
-    }
-
-    const cloudCustomImgs = val.images;
-    const emptyIds = Array.isArray(val.emptyIds) ? val.emptyIds : [];
-    let hasImgChange = false;
-    if(cloudCustomImgs && typeof cloudCustomImgs === 'object'){
-      for(const k in cloudCustomImgs){
-        if(Array.isArray(cloudCustomImgs[k])){
-          customProductImages[k] = [...cloudCustomImgs[k]];
-          productImagesCache[k] = [...cloudCustomImgs[k]];
-          const p = products.find(p => p.id == k);
-          if(p) p.images = [...cloudCustomImgs[k]];
-          hasImgChange = true;
-        }
-      }
-    }
-    emptyIds.forEach(k => {
-      customProductImages[k] = [];
-      productImagesCache[k] = [];
-      const p = products.find(p => p.id == k);
-      if(p) p.images = [];
-      hasImgChange = true;
-    });
-    if(hasImgChange){
-      if(cloudImgTs) safeSetItem('norxstore_images_updated_at', String(cloudImgTs));
-      saveCustomImagesLocal(true);
-      saveImagesCache(productImagesCache);
-      renderProducts();
-      if(isAdminOpen()){
-        if(typeof renderAdminImgList === 'function') renderAdminImgList();
-        if(typeof renderFormProductImagesUI === 'function') renderFormProductImagesUI();
-        if(typeof renderAdminTopupProductList === 'function') renderAdminTopupProductList();
-      }
-    }
+    applyCloudImagesConfig(snap.val());
   } catch(e){}
 });
 
@@ -30004,7 +30101,8 @@ function renderProductCard(p, discount, idx){
     ? getProductVariantForSpeed(p, cardSpeed)
     : p;
 
-  const imgs = getImagesForProduct(p.id);
+  const hasConfirmedCustomImg = !!(customProductImages && (Array.isArray(customProductImages[p.id]) || Array.isArray(customProductImages[String(p.id)])));
+  const imgs = (!imagesDataReady && !hasConfirmedCustomImg) ? [] : getImagesForProduct(p.id);
   const hasImgs = imgs.length > 0;
   const isAboveFold = (idx === undefined || idx < 8);
   const imgSlides = hasImgs ? imgs.map((url,i)=>`
@@ -34233,17 +34331,22 @@ initQuickTopupFromStorage();
 if(typeof initAutoCountryDetection === 'function') initAutoCountryDetection();
 if(typeof syncTopupPaymentConfigFromCloudRest === 'function') syncTopupPaymentConfigFromCloudRest();
 if(typeof syncAdminSettingsFromCloudRest === 'function') syncAdminSettingsFromCloudRest();
+if(typeof syncCustomImagesFromCloudRest === 'function'){
+  syncCustomImagesFromCloudRest(true);
+}
 if(typeof syncProductsFromCloudRest === 'function'){
   syncProductsFromCloudRest(true);
   document.addEventListener('visibilitychange', () => {
     if(document.visibilityState === 'visible'){
       syncProductsFromCloudRest(false);
+      if(typeof syncCustomImagesFromCloudRest === 'function') syncCustomImagesFromCloudRest(false);
       if(typeof syncAdminSettingsFromCloudRest === 'function') syncAdminSettingsFromCloudRest();
     }
   });
   window.addEventListener('pageshow', (e) => {
     if(e && e.persisted){
       syncProductsFromCloudRest(true);
+      if(typeof syncCustomImagesFromCloudRest === 'function') syncCustomImagesFromCloudRest(true);
       if(typeof syncAdminSettingsFromCloudRest === 'function') syncAdminSettingsFromCloudRest();
     }
   });
