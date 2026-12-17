@@ -1132,29 +1132,36 @@ body.dark-mode #cartPayCrossBorderNote > div{
 }
 
 
-.carousel-wrap{position:relative;width:100vw;margin:0;border-radius:0;overflow:hidden;left:50%;transform:translateX(-50%);box-shadow:0 4px 20px rgba(124,58,237,.1)}
+.carousel-stage{width:100%;background:#fff;padding:14px 10px 14px;transition:background 0.4s ease}
+body.dark-mode .carousel-stage{background:#0a0a0f}
+.carousel-wrap{position:relative;width:100%;max-width:1200px;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(124,58,237,.12);background:#f5f3ff;touch-action:pan-y;transition:box-shadow 0.35s ease,background 0.35s ease}
+body.dark-mode .carousel-wrap{background:#161129;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+body.topup-side-active:not(.dark-mode) .carousel-wrap{background:#eff6ff;box-shadow:0 6px 20px rgba(2,132,199,.12)}
 .carousel-track{display:flex;transition:transform .5s cubic-bezier(0.25,1,0.5,1);width:100%;will-change:transform;transform:translateZ(0)}
-.carousel-slide{flex:0 0 100%;position:relative;height:260px}
+.carousel-slide{flex:0 0 100%;position:relative;height:auto;aspect-ratio:1.72 / 1;min-height:196px;max-height:248px}
 .slide-bg{width:100%;height:100%;position:relative;background-size:cover;background-position:center}
-.slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 50%,transparent 100%)}
-.slide-content{position:absolute;bottom:24px;left:16px;right:70px;color:#fff;z-index:2}
-.slide-tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:20px;margin-bottom:8px}
-.slide-title{font-size:20px;font-weight:800;margin:0 0 3px;line-height:1.15;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.slide-desc{font-size:12px;margin:0;opacity:.9;line-height:1.4}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.18) 54%,transparent 100%)}
+.slide-content{position:absolute;bottom:24px;left:16px;right:24px;color:#fff;z-index:2}
+.slide-tag{display:inline-block;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;padding:3px 8px;border-radius:20px;margin-bottom:5px}
+.slide-title{font-size:15.5px;font-weight:800;margin:0 0 3px;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.slide-desc{font-size:10.5px;margin:0;opacity:.9;line-height:1.35}
 .s1 .slide-tag{background:rgba(212,168,67,.3);color:#f5d78e;border:1px solid rgba(212,168,67,.5)}
 .s2 .slide-tag{background:rgba(107,78,230,.3);color:#c4b5fd;border:1px solid rgba(107,78,230,.5)}
 .s3 .slide-tag{background:rgba(45,212,191,.2);color:#5eead4;border:1px solid rgba(45,212,191,.4)}
 .s4 .slide-tag{background:rgba(236,72,153,.25);color:#f9a8d4;border:1px solid rgba(236,72,153,.4)}
 
 
-.carousel-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10}
+.carousel-dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10}
 .dot{width:6px;height:6px;border-radius:50%;border:none;background:rgba(255,255,255,.4);padding:0}
 .dot.active{background:#fff;width:18px;border-radius:3px}
-.slide-counter{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.4);color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:12px;z-index:10}
+.slide-counter{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.42);color:#fff;font-size:9.5px;font-weight:600;padding:2.5px 7.5px;border-radius:12px;z-index:10}
 
-.mode-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 16px;background:#fff;width:100vw;margin:0;border-radius:0;border-top:1px solid #ece9f7;border-bottom:1px solid #ece9f7;position:relative;left:50%;transform:translateX(-50%);transition:background 0.5s ease,border-color 0.5s ease}
+.mode-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 16px 14px;background:#fff;width:100vw;margin:0;border-radius:0;border-top:none;border-bottom:1px solid #ece9f7;position:relative;left:50%;transform:translateX(-50%);transition:background 0.5s ease,border-color 0.5s ease}
+body.dark-mode .mode-bar{background:#0a0a0f;border-color:#1f1938}
 .mode-label{font-size:13px;font-weight:600;color:#aaa;transition:color 0.35s ease}
 .mode-label.active{color:#1a1a1a}
+body.dark-mode .mode-label{color:#64748b}
+body.dark-mode .mode-label.active{color:#f8fafc}
 .toggle-switch{position:relative;width:46px;height:26px;border-radius:13px;background:#ddd;cursor:pointer;border:none;padding:0;flex-shrink:0;transition:background 0.35s ease}
 .toggle-switch.on{background:linear-gradient(135deg,#7c3aed,#c026d3)}
 .toggle-knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
@@ -2407,10 +2414,13 @@ button{cursor:pointer;font-family:inherit}
   .section-header{padding:0 24px}
   .review-list{padding:0 24px}
   .product-grid{grid-template-columns:repeat(3,1fr);gap:14px;padding:0 24px}
-  .carousel-slide{height:300px}
+  .carousel-stage{padding:16px 24px 14px}
+  .carousel-wrap{border-radius:18px}
+  .carousel-slide{aspect-ratio:auto;height:300px;min-height:0;max-height:none}
   .slide-content{right:90px}
-  .slide-title{font-size:24px}
-  .slide-desc{font-size:13px}
+  .slide-tag{font-size:9.5px;padding:3.5px 10px;margin-bottom:7px}
+  .slide-title{font-size:21px}
+  .slide-desc{font-size:12px}
   .dark-hero{height:auto;min-height:220px}
   .dark-hero h2{font-size:22px}
 }
@@ -2431,13 +2441,15 @@ button{cursor:pointer;font-family:inherit}
   .country-code-text{font-size:11px}
   .nav-icon:hover{background:#ede9fe;border-color:#c4b5fd;transform:translateY(-1px);box-shadow:0 3px 8px rgba(124,58,237,.1)}
 
-  .carousel-wrap{max-width:1200px;width:calc(100% - 32px);margin:20px auto 0;border-radius:18px;left:auto;transform:none}
-  .carousel-slide{height:400px}
+  .carousel-stage{background:transparent;padding:20px 16px 0}
+  body.dark-mode .carousel-stage{background:transparent}
+  .carousel-wrap{max-width:1200px;width:100%;margin:0 auto;border-radius:18px}
+  .carousel-slide{aspect-ratio:auto;height:410px;min-height:0;max-height:none}
   .slide-content{left:44px;right:130px;bottom:44px}
-  .slide-title{font-size:36px}
-  .slide-desc{font-size:15px;max-width:520px;line-height:1.5}
-  .slide-tag{font-size:11px;padding:5px 12px}
-  .mode-bar{max-width:1200px;width:calc(100% - 32px);margin:20px auto 0;border-radius:14px;left:auto;transform:none;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .slide-title{font-size:30px}
+  .slide-desc{font-size:13.5px;max-width:480px;line-height:1.45}
+  .slide-tag{font-size:10px;padding:4px 11px}
+  .mode-bar{max-width:1200px;width:calc(100% - 32px);margin:20px auto 0;padding:14px 16px;border-top:1px solid #ece9f7;border-radius:14px;left:auto;transform:none;box-shadow:0 1px 6px rgba(0,0,0,.04)}
   .mode-label{font-size:14px}
 
   .light-section,.dark-section,.footer{max-width:1200px;margin-left:auto;margin-right:auto}
@@ -5902,10 +5914,12 @@ body.dark-mode .genshin-region-banner.unavailable{
 </div>
 </nav>
 
-<div class="carousel-wrap">
+<div class="carousel-stage">
+<div class="carousel-wrap" id="heroCarouselWrap">
 <div class="carousel-track" id="track"><div class="carousel-slide"><div class="skel skel-carousel"></div></div></div>
 <span class="slide-counter" id="counter">1 / 4</span>
 <div class="carousel-dots" id="carouselDots"></div>
+</div>
 </div>
 
 <div class="mode-bar">
@@ -32328,6 +32342,25 @@ function renderCarousel(){
   currentSlide = 0;
   document.getElementById('counter').textContent = '1 / 4';
   track.style.transform = 'translateX(0%)';
+
+  const carouselWrap = document.getElementById('heroCarouselWrap');
+  if(carouselWrap && !carouselWrap.dataset.swipeInit){
+    carouselWrap.dataset.swipeInit = '1';
+    let startX = 0, startY = 0;
+    carouselWrap.addEventListener('touchstart', (e) => {
+      if(!e.touches || !e.touches[0]) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    carouselWrap.addEventListener('touchend', (e) => {
+      if(!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2){
+        goSlide(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
 }
 
 function renderCarouselAdmin(){
