@@ -1,6 +1,8 @@
 import express from 'express';
 import compression from 'compression';
+import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import pushPublicKeyHandler from './api/push-public-key.js';
 import pushSubscribeHandler from './api/push-subscribe.js';
@@ -163,8 +165,111 @@ app.get('/api/whatsapp-channel-info', async (req, res) => {
   }
 });
 
+const CRC_TABLE = (() => {
+  const tbl = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[i] = c >>> 0;
+  }
+  return tbl;
+})();
+
+function crc32Buf(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function buildLiveZipBuffer(rootDir) {
+  const rootFiles = fs.readdirSync(rootDir).filter((f) => {
+    if (f.startsWith('.') || f.endsWith('.zip')) return false;
+    if (['node_modules', 'public', 'dist', 'api'].includes(f)) return false;
+    const st = fs.statSync(path.join(rootDir, f));
+    return st.isFile();
+  });
+  const apiDir = path.join(rootDir, 'api');
+  const apiFiles = fs.existsSync(apiDir)
+    ? fs.readdirSync(apiDir).filter((f) => f.endsWith('.js')).map((f) => `api/${f}`)
+    : [];
+  const entries = [...rootFiles, ...apiFiles];
+
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const relName of entries) {
+    const fullPath = path.join(rootDir, relName);
+    const data = fs.readFileSync(fullPath);
+    const nameBuf = Buffer.from(relName, 'utf8');
+    const crc = crc32Buf(data);
+    const isAlreadyCompressed = /\.(jpg|jpeg|png|gif|webp|woff2?|zip)$/i.test(relName);
+    const method = isAlreadyCompressed ? 0 : 8;
+    const payload = isAlreadyCompressed ? data : zlib.deflateRawSync(data, { level: 6 });
+
+    const localHeader = Buffer.alloc(30 + nameBuf.length);
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(0x0800, 6);
+    localHeader.writeUInt16LE(method, 8);
+    localHeader.writeUInt16LE(0, 10);
+    localHeader.writeUInt16LE(0x5421, 12);
+    localHeader.writeUInt32LE(crc, 14);
+    localHeader.writeUInt32LE(payload.length, 18);
+    localHeader.writeUInt32LE(data.length, 22);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+    localHeader.writeUInt16LE(0, 28);
+    nameBuf.copy(localHeader, 30);
+
+    const centralHeader = Buffer.alloc(46 + nameBuf.length);
+    centralHeader.writeUInt32LE(0x02014b50, 0);
+    centralHeader.writeUInt16LE(20, 4);
+    centralHeader.writeUInt16LE(20, 6);
+    centralHeader.writeUInt16LE(0x0800, 8);
+    centralHeader.writeUInt16LE(method, 10);
+    centralHeader.writeUInt16LE(0, 12);
+    centralHeader.writeUInt16LE(0x5421, 14);
+    centralHeader.writeUInt32LE(crc, 16);
+    centralHeader.writeUInt32LE(payload.length, 20);
+    centralHeader.writeUInt32LE(data.length, 24);
+    centralHeader.writeUInt16LE(nameBuf.length, 28);
+    centralHeader.writeUInt16LE(0, 30);
+    centralHeader.writeUInt16LE(0, 32);
+    centralHeader.writeUInt16LE(0, 34);
+    centralHeader.writeUInt16LE(0, 36);
+    centralHeader.writeUInt32LE(0, 38);
+    centralHeader.writeUInt32LE(offset, 42);
+    nameBuf.copy(centralHeader, 46);
+
+    localParts.push(localHeader, payload);
+    centralParts.push(centralHeader);
+    offset += localHeader.length + payload.length;
+  }
+
+  const centralBuf = Buffer.concat(centralParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(0, 4);
+  eocd.writeUInt16LE(0, 6);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(centralBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  eocd.writeUInt16LE(0, 20);
+
+  return Buffer.concat([...localParts, centralBuf, eocd]);
+}
+
 app.get('/download-zip', (req, res) => {
-  res.download(path.join(__dirname, 'norxstore.zip'), 'norxstore.zip');
+  try {
+    const zipBuffer = buildLiveZipBuffer(__dirname);
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', 'attachment; filename="norxstore.zip"');
+    res.setHeader('Content-Length', zipBuffer.length);
+    res.send(zipBuffer);
+  } catch (err) {
+    res.status(500).json({ error: 'Gagal membuat arsip zip' });
+  }
 });
 
 app.get('/download-html', (req, res) => {

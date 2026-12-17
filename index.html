@@ -47,9 +47,97 @@ body{transition:background-color 0.4s ease,color 0.4s ease}
 .logo,.section-title,.side-mode-btn,.product-name,.product-price,.product-price-discount,.topup-wb-title,.topup-inv-title{font-family:'Outfit','Plus Jakarta Sans',sans-serif}
 .product-price,.product-price-discount,.topup-inv-amount,.topup-inv-timer,.topup-uid-mono{font-variant-numeric:tabular-nums}
 .navbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(255,255,255,.98);width:100%;position:sticky;top:0;z-index:50;transition:background-color 0.5s ease;box-shadow:0 2px 14px rgba(124,58,237,.06);flex-wrap:wrap}
-.logo{font-size:16.5px;font-weight:800;letter-spacing:-0.4px;white-space:nowrap;user-select:none;-webkit-user-select:none;cursor:pointer;display:flex;align-items:center;gap:3px;flex-shrink:0;order:1}
-.logo::before{content:'💠';font-size:14px}
-.logo span{background:linear-gradient(135deg,#7c3aed,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-size:16.5px;font-weight:800;letter-spacing:-0.4px;white-space:nowrap;user-select:none;-webkit-user-select:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex-shrink:0;order:1;position:relative;padding:2px 4px 2px 0;text-decoration:none}
+.norx-logo-mark{position:relative;width:34px;height:19px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible}
+.norx-logo-svg{width:100%;height:100%;display:block;overflow:visible}
+.norx-stop-1{stop-color:#d946ef;transition:stop-color .35s ease}
+.norx-stop-2{stop-color:#7c3aed;transition:stop-color .35s ease}
+.norx-stop-3{stop-color:#0ea5e9;transition:stop-color .35s ease}
+.norx-orbit-stop-1{stop-color:#a855f7;transition:stop-color .35s ease}
+.norx-orbit-stop-2{stop-color:#38bdf8;transition:stop-color .35s ease}
+.norx-energy-ray{transform-origin:center;transform-box:fill-box;animation:norxEnergyRay 7.2s cubic-bezier(.16,1,.3,1) infinite}
+.norx-energy-spark{transform-origin:center;transform-box:fill-box;animation:norxEnergySpark 7.2s cubic-bezier(.16,1,.3,1) infinite}
+.norx-n-wire{stroke-dasharray:210;stroke-dashoffset:210;animation:norxNWire 7.2s cubic-bezier(.22,1,.36,1) infinite}
+.norx-n-fill{transform-origin:center;transform-box:fill-box;animation:norxNFill 7.2s cubic-bezier(.16,1,.3,1) infinite}
+.norx-star-pop{transform-origin:center;transform-box:fill-box;animation:norxStarPop 7.2s cubic-bezier(.16,1,.3,1) infinite}
+.norx-mark-sweep{position:absolute;inset:-2px;pointer-events:none;overflow:hidden;border-radius:6px}
+.norx-mark-sweep::after{content:'';position:absolute;top:-30%;bottom:-30%;left:0;width:44%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.78) 50%,transparent 100%);transform:translateX(-180%) skewX(-20deg);animation:norxMarkSweep 7.2s ease-in-out infinite}
+.norx-logo-wordmark{position:relative;display:inline-flex;align-items:center;line-height:1;letter-spacing:-0.03em;margin-top:2px}
+.norx-word-norx{display:inline-block;color:#0f172a;font-weight:800;font-style:italic;letter-spacing:-0.035em;animation:norxWordOne 7.2s cubic-bezier(.16,1,.3,1) infinite}
+.norx-word-store{display:inline-block;font-weight:800;font-style:italic;letter-spacing:-0.025em;background:linear-gradient(105deg,#7c3aed 0%,#4f46e5 48%,#0284c7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px;animation:norxWordTwo 7.2s cubic-bezier(.16,1,.3,1) infinite}
+.norx-underline-beam{position:absolute;left:0;right:0;bottom:-3px;height:1.5px;border-radius:99px;background:linear-gradient(90deg,transparent 0%,#7c3aed 25%,#38bdf8 65%,transparent 100%);transform-origin:left center;animation:norxUnderlineSweep 7.2s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
+.norx-text-sheen{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.norx-text-sheen::after{content:'';position:absolute;top:-15%;bottom:-15%;left:0;width:36%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.72) 50%,transparent 100%);transform:translateX(-160%) skewX(-18deg);animation:norxTextSheen 7.2s ease-in-out infinite}
+body.dark-mode .norx-word-norx{color:#f8fafc}
+body.dark-mode .norx-word-store{background:linear-gradient(105deg,#c4b5fd 0%,#818cf8 48%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@keyframes norxEnergyRay{
+  0%,2%{opacity:0;transform:scaleX(.05)}
+  6%{opacity:.95;transform:scaleX(1)}
+  12%,100%{opacity:0;transform:scaleX(.2)}
+}
+@keyframes norxEnergySpark{
+  0%{opacity:0;transform:scale(0) rotate(0deg)}
+  5%{opacity:1;transform:scale(1.15) rotate(45deg)}
+  13%,100%{opacity:0;transform:scale(0) rotate(90deg)}
+}
+@keyframes norxNWire{
+  0%,6%{stroke-dashoffset:210;opacity:0}
+  9%{opacity:.95}
+  23%{stroke-dashoffset:0;opacity:.85}
+  29%,100%{stroke-dashoffset:0;opacity:0}
+}
+@keyframes norxNFill{
+  0%,14%{opacity:0;transform:scale(.92)}
+  26%{opacity:1;transform:scale(1)}
+  43%{filter:brightness(1)}
+  48%{filter:brightness(1.12)}
+  55%,92%{opacity:1;transform:scale(1);filter:brightness(1)}
+  97%,100%{opacity:0;transform:scale(.98)}
+}
+@keyframes norxStarPop{
+  0%,20%{opacity:0;transform:scale(0) rotate(-25deg)}
+  28%{opacity:1;transform:scale(1.18) rotate(0deg)}
+  33%{opacity:1;transform:scale(1) rotate(0deg)}
+  46%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.18) rotate(12deg)}
+  55%,92%{opacity:1;transform:scale(1) rotate(0deg)}
+  97%,100%{opacity:0;transform:scale(.4) rotate(20deg)}
+}
+@keyframes norxMarkSweep{
+  0%,25%{transform:translateX(-180%) skewX(-20deg);opacity:0}
+  28%{opacity:1}
+  37%{transform:translateX(260%) skewX(-20deg);opacity:0}
+  100%{transform:translateX(260%) skewX(-20deg);opacity:0}
+}
+@keyframes norxWordOne{
+  0%,21%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-6px)}
+  34%{opacity:1;clip-path:inset(0 0% 0 0);transform:translateX(0)}
+  92%{opacity:1;clip-path:inset(0 0% 0 0);transform:translateX(0)}
+  97%,100%{opacity:0;clip-path:inset(0 0% 0 0);transform:translateX(0)}
+}
+@keyframes norxWordTwo{
+  0%,26%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-6px)}
+  40%{opacity:1;clip-path:inset(0 0% 0 0);transform:translateX(0)}
+  92%{opacity:1;clip-path:inset(0 0% 0 0);transform:translateX(0)}
+  97%,100%{opacity:0;clip-path:inset(0 0% 0 0);transform:translateX(0)}
+}
+@keyframes norxUnderlineSweep{
+  0%,24%{opacity:0;transform:scaleX(0)}
+  34%{opacity:.9;transform:scaleX(1)}
+  48%{opacity:.45;transform:scaleX(1)}
+  58%,100%{opacity:0;transform:scaleX(1)}
+}
+@keyframes norxTextSheen{
+  0%,42%{transform:translateX(-160%) skewX(-18deg);opacity:0}
+  45%{opacity:.95}
+  56%{transform:translateX(320%) skewX(-18deg);opacity:0}
+  100%{transform:translateX(320%) skewX(-18deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .norx-energy-ray,.norx-energy-spark,.norx-n-wire,.norx-mark-sweep::after,.norx-text-sheen::after,.norx-underline-beam{animation:none !important;opacity:0 !important}
+  .norx-n-fill,.norx-star-pop,.norx-word-norx,.norx-word-store{animation:none !important;opacity:1 !important;clip-path:none !important;transform:none !important}
+}
 .nav-actions{display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto;order:2}
 .search-bar-wrap{width:100%;flex-basis:100%;display:flex;align-items:center;position:relative;min-width:0;order:3}
 .search-bar-icon{position:absolute;left:11px;font-size:12.5px;color:#9ca3af;pointer-events:none;z-index:2;line-height:1}
@@ -1267,9 +1355,10 @@ body.dark-mode .modal-sold-pill{background:rgba(245,158,11,0.14);border-color:rg
 /* ============ SPLASH SCREEN ============ */
 .splash-screen{position:fixed;inset:0;background:linear-gradient(145deg,#1a0b2e 0%,#3b1e6b 45%,#0f0a1e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s ease,visibility .5s ease}
 .splash-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-logo{font-size:56px;animation:splashPulse 1.4s ease-in-out infinite}
-.splash-text{font-size:24px;font-weight:800;color:#fff;margin-top:12px;letter-spacing:.5px}
-.splash-text span{background:linear-gradient(135deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash-logo{width:106px;height:58px;display:flex;align-items:center;justify-content:center;animation:splashPulse 1.4s ease-in-out infinite}
+.splash-logo svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 6px 18px rgba(56,189,248,.32))}
+.splash-text{font-size:24px;font-weight:800;font-style:italic;color:#fff;margin-top:10px;letter-spacing:-.02em}
+.splash-text span{background:linear-gradient(105deg,#c4b5fd 0%,#818cf8 48%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .splash-dots{display:flex;gap:6px;margin-top:20px}
 .splash-dots span{width:7px;height:7px;border-radius:50%;background:#a78bfa;animation:splashDot 1.2s ease-in-out infinite}
 .splash-dots span:nth-child(2){animation-delay:.15s}
@@ -1704,8 +1793,9 @@ body.dark-mode .modal-sold-pill{background:rgba(245,158,11,0.14);border-color:rg
 .footer-brand-title{
   font-size:22px;
   font-weight:900;
+  font-style:italic;
   color:#fff;
-  letter-spacing:0.5px;
+  letter-spacing:-0.02em;
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -1713,14 +1803,25 @@ body.dark-mode .modal-sold-pill{background:rgba(245,158,11,0.14);border-color:rg
   width:fit-content;
   user-select:none;
 }
-.footer-brand-title span{
-  background:linear-gradient(135deg,#c084fc,#e879f9);
+.footer-brand-title .footer-brand-store{
+  background:linear-gradient(105deg,#c4b5fd 0%,#818cf8 48%,#38bdf8 100%);
   -webkit-background-clip:text;
+  background-clip:text;
   -webkit-text-fill-color:transparent;
 }
 .footer-brand-badge{
-  font-size:22px;
-  filter:drop-shadow(0 0 10px rgba(192,132,252,0.6));
+  width:40px;
+  height:22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.footer-brand-badge svg{
+  width:100%;
+  height:100%;
+  display:block;
+  overflow:visible;
 }
 .footer-brand-desc{
   font-size:12.5px;
@@ -2318,8 +2419,8 @@ button{cursor:pointer;font-family:inherit}
 @media (min-width:900px){
   body{background:#f1f1f5}
   .navbar{max-width:1200px;width:calc(100% - 32px);margin:16px auto 0;padding:12px 24px;border-radius:16px;position:sticky;top:16px;z-index:60;display:flex;align-items:center;gap:16px;box-shadow:0 4px 20px rgba(124,58,237,.08);flex-wrap:nowrap}
-  .logo{font-size:22px;flex-shrink:0;order:1;gap:4px}
-  .logo::before{font-size:16px}
+  .logo{font-size:21px;flex-shrink:0;order:1;gap:7px}
+  .norx-logo-mark{width:44px;height:24px}
   .search-bar-wrap{flex:1;max-width:none;margin:0;width:auto;flex-basis:auto;order:2}
   .search-bar{height:42px;font-size:13.5px;padding:0 16px 0 38px;border-radius:14px}
   .search-bar-icon{left:14px;font-size:14px}
@@ -3305,7 +3406,13 @@ body.dark-mode .side-mode-btn:hover{
 }
 
 /* Top-Up Storefront Side Theme Tokens */
-body.topup-side-active:not(.dark-mode) .logo span{color:#0284c7}
+body.topup-side-active:not(.dark-mode) .logo .norx-word-store{background:linear-gradient(105deg,#0369a1 0%,#0284c7 52%,#06b6d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.topup-side-active .norx-stop-1{stop-color:#0369a1}
+body.topup-side-active .norx-stop-2{stop-color:#0284c7}
+body.topup-side-active .norx-stop-3{stop-color:#06b6d4}
+body.topup-side-active .norx-orbit-stop-1{stop-color:#0284c7}
+body.topup-side-active .norx-orbit-stop-2{stop-color:#22d3ee}
+body.topup-side-active .norx-underline-beam{background:linear-gradient(90deg,transparent 0%,#0284c7 25%,#22d3ee 65%,transparent 100%)}
 body.topup-side-active .section-link{color:#0284c7;background:#e0f2fe}
 body.topup-side-active .section-link:hover{background:#bae6fd;color:#0369a1}
 body.topup-side-active .cat-chip:hover{border-color:#7dd3fc;color:#0284c7;background:#f0f9ff}
@@ -5701,12 +5808,75 @@ body.dark-mode .genshin-region-banner.unavailable{
 </head>
 <body>
 <div class="splash-screen" id="splashScreen">
-  <div class="splash-logo">💠</div>
+  <div class="splash-logo" aria-hidden="true">
+    <svg viewBox="3.5 11.5 64 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="norxSplashGrad" x1="6" y1="36" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f0abfc"/>
+          <stop offset="45%" stop-color="#a78bfa"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+        <linearGradient id="norxSplashAccent" x1="22" y1="16" x2="62" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#c4b5fd"/>
+          <stop offset="55%" stop-color="#60a5fa"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+      </defs>
+      <path d="M4.2 36.8 L15.6 22.6 L16.8 26.2 L8.0 36.2 Z" fill="url(#norxSplashGrad)"/>
+      <path d="M11.2 43.6 Q14.6 34.8 18.8 28.6 L23.4 33.4 Q19.8 39.2 17.2 43.2 Z" fill="url(#norxSplashGrad)"/>
+      <path d="M13.8 22.5 C16.2 16.0 19.2 13.8 23.6 14.2 L40.8 43.2 L35.0 43.2 L19.2 24.4 Q16.6 22.2 13.8 22.5 Z" fill="url(#norxSplashGrad)"/>
+      <path d="M18.2 17.2 C21.2 13.4 25.8 13.6 29.8 17.6 L45.6 39.2 L56.4 23.6 L46.2 44.4 Q45.2 45.4 44.0 44.2 L24.8 21.0 Q22.0 18.0 18.2 17.2 Z" fill="url(#norxSplashAccent)"/>
+      <path d="M41.8 29.8 L48.2 19.6 Q52.8 18.2 57.2 16.4 L46.2 35.8 Z" fill="url(#norxSplashAccent)"/>
+      <path d="M62.2 9.6 Q62.9 13.7 66.8 14.4 Q62.9 15.1 62.2 19.2 Q61.5 15.1 57.6 14.4 Q61.5 13.7 62.2 9.6 Z" fill="#60a5fa"/>
+    </svg>
+  </div>
   <div class="splash-text">NORX<span>STORE</span></div>
   <div class="splash-dots"><span></span><span></span><span></span></div>
 </div>
 <nav class="navbar">
-<div class="logo" id="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">NORX<span>STORE</span></div>
+<div class="logo" id="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="NORX STORE">
+  <span class="norx-logo-mark" aria-hidden="true">
+    <svg class="norx-logo-svg" viewBox="3.5 11.5 64 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="norxLogoGrad" x1="6" y1="36" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" class="norx-stop-1"/>
+          <stop offset="48%" class="norx-stop-2"/>
+          <stop offset="100%" class="norx-stop-3"/>
+        </linearGradient>
+        <linearGradient id="norxOrbitGrad" x1="22" y1="16" x2="62" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" class="norx-orbit-stop-1"/>
+          <stop offset="100%" class="norx-orbit-stop-2"/>
+        </linearGradient>
+      </defs>
+      <line class="norx-energy-ray" x1="4" y1="27" x2="62" y2="27" stroke="url(#norxOrbitGrad)" stroke-width="1.8" stroke-linecap="round"/>
+      <polygon class="norx-energy-spark" points="32,19 34.8,24.5 40.5,27 34.8,29.5 32,35 29.2,29.5 23.5,27 29.2,24.5" fill="url(#norxOrbitGrad)"/>
+      <g class="norx-n-wire" stroke="url(#norxLogoGrad)" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M4.2 36.8 L15.6 22.6 L16.8 26.2 L8.0 36.2 Z"/>
+        <path d="M11.2 43.6 Q14.6 34.8 18.8 28.6 L23.4 33.4 Q19.8 39.2 17.2 43.2 Z"/>
+        <path d="M13.8 22.5 C16.2 16.0 19.2 13.8 23.6 14.2 L40.8 43.2 L35.0 43.2 L19.2 24.4 Q16.6 22.2 13.8 22.5 Z"/>
+        <path d="M18.2 17.2 C21.2 13.4 25.8 13.6 29.8 17.6 L45.6 39.2 L56.4 23.6 L46.2 44.4 Q45.2 45.4 44.0 44.2 L24.8 21.0 Q22.0 18.0 18.2 17.2 Z"/>
+        <path d="M41.8 29.8 L48.2 19.6 Q52.8 18.2 57.2 16.4 L46.2 35.8 Z"/>
+      </g>
+      <g class="norx-n-fill">
+        <path d="M4.2 36.8 L15.6 22.6 L16.8 26.2 L8.0 36.2 Z" fill="url(#norxLogoGrad)"/>
+        <path d="M11.2 43.6 Q14.6 34.8 18.8 28.6 L23.4 33.4 Q19.8 39.2 17.2 43.2 Z" fill="url(#norxLogoGrad)"/>
+        <path d="M14.2 41.2 L21.4 31.4 L23.4 33.4 Q19.8 39.2 17.2 43.2 Z" fill="rgba(15,23,42,0.12)"/>
+        <path d="M13.8 22.5 C16.2 16.0 19.2 13.8 23.6 14.2 L40.8 43.2 L35.0 43.2 L19.2 24.4 Q16.6 22.2 13.8 22.5 Z" fill="url(#norxLogoGrad)"/>
+        <path d="M19.2 24.4 L35.0 43.2 L40.8 43.2 L23.6 14.2 C21.2 14.0 19.2 15.2 17.6 18.2 L21.0 21.5 Z" fill="rgba(15,23,42,0.14)"/>
+        <path d="M18.2 17.2 C21.2 13.4 25.8 13.6 29.8 17.6 L45.6 39.2 L56.4 23.6 L46.2 44.4 Q45.2 45.4 44.0 44.2 L24.8 21.0 Q22.0 18.0 18.2 17.2 Z" fill="url(#norxOrbitGrad)"/>
+        <path d="M41.8 29.8 L48.2 19.6 Q52.8 18.2 57.2 16.4 L46.2 35.8 Z" fill="url(#norxOrbitGrad)"/>
+        <path d="M41.8 29.8 L48.2 19.6 L51.4 25.6 L46.2 35.8 Z" fill="rgba(15,23,42,0.10)"/>
+      </g>
+      <path class="norx-star-pop" d="M62.2 9.6 Q62.9 13.7 66.8 14.4 Q62.9 15.1 62.2 19.2 Q61.5 15.1 57.6 14.4 Q61.5 13.7 62.2 9.6 Z" fill="url(#norxOrbitGrad)"/>
+    </svg>
+    <span class="norx-mark-sweep"></span>
+  </span>
+  <span class="norx-logo-wordmark">
+    <span class="norx-word-norx">NORX</span><span class="norx-word-store">STORE</span>
+    <span class="norx-underline-beam" aria-hidden="true"></span>
+    <span class="norx-text-sheen" aria-hidden="true"></span>
+  </span>
+</div>
 <div class="search-bar-wrap">
   <span class="search-bar-icon">🔍</span>
   <input class="search-bar" id="searchInput" placeholder="Cari layanan joki..." oninput="handleSearch()" onfocus="handleSearchFocus()" onkeydown="handleSearchKeydown(event)" autocomplete="off">
@@ -6069,7 +6239,28 @@ body.dark-mode .genshin-region-banner.unavailable{
       <!-- Col 1: Brand & Overview -->
       <div class="footer-col footer-col-brand">
         <div class="footer-brand-title" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-          <span class="footer-brand-badge">💠</span> NORX<span>STORE</span>
+          <span class="footer-brand-badge" aria-hidden="true">
+            <svg viewBox="3.5 11.5 64 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="norxFooterGrad" x1="6" y1="36" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f0abfc"/>
+                  <stop offset="48%" stop-color="#818cf8"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+                <linearGradient id="norxFooterAccent" x1="22" y1="16" x2="62" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c4b5fd"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <path d="M4.2 36.8 L15.6 22.6 L16.8 26.2 L8.0 36.2 Z" fill="url(#norxFooterGrad)"/>
+              <path d="M11.2 43.6 Q14.6 34.8 18.8 28.6 L23.4 33.4 Q19.8 39.2 17.2 43.2 Z" fill="url(#norxFooterGrad)"/>
+              <path d="M13.8 22.5 C16.2 16.0 19.2 13.8 23.6 14.2 L40.8 43.2 L35.0 43.2 L19.2 24.4 Q16.6 22.2 13.8 22.5 Z" fill="url(#norxFooterGrad)"/>
+              <path d="M18.2 17.2 C21.2 13.4 25.8 13.6 29.8 17.6 L45.6 39.2 L56.4 23.6 L46.2 44.4 Q45.2 45.4 44.0 44.2 L24.8 21.0 Q22.0 18.0 18.2 17.2 Z" fill="url(#norxFooterAccent)"/>
+              <path d="M41.8 29.8 L48.2 19.6 Q52.8 18.2 57.2 16.4 L46.2 35.8 Z" fill="url(#norxFooterAccent)"/>
+              <path d="M62.2 9.6 Q62.9 13.7 66.8 14.4 Q62.9 15.1 62.2 19.2 Q61.5 15.1 57.6 14.4 Q61.5 13.7 62.2 9.6 Z" fill="#38bdf8"/>
+            </svg>
+          </span>
+          <span>NORX<span class="footer-brand-store">STORE</span></span>
         </div>
         <p class="footer-brand-desc" id="footerBrandDesc">
           Platform terpercaya untuk top-up game, jasa joki profesional, dan jual beli akun game amanah se-Asia Tenggara. Transaksi cepat, amanah, dan bergaransi resmi.

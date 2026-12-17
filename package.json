@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "mkdir -p public dist && cp index.html manifest.json sw.js notification.wav public/ 2>/dev/null || true && cp index.html manifest.json sw.js notification.wav dist/ 2>/dev/null || true",
+    "build": "node -c server.js && node -c api/create-payment.js && node -c api/payment-status.js && node -c api/payment-webhook.js",
     "lint": "node -c server.js"
   },
   "dependencies": {
